@@ -2,19 +2,37 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { CheckoutUseCase } from './checkout'
 import { InMemoryOrderRepository } from '../../../../../test/repo/in-memory-order-repository';
 import { InMemoryPaymentGateway } from '../../../../../test/repo/in-memory-payment-gateway';
+import { InMemoryProductsRepository } from '../../../../../test/repo/in-memory-product-repository';
+import { makeProduct } from '../../../../../test/factories/makeProduct';
+import { UniqueEntityId } from '@/core/unique-entity-id';
+import { ResourceNotFoundError } from '@/core/errors/resource-not-found-error';
+import { InsufficientStockError } from '@/core/errors/insufficient-stock-error';
+import { PriceMismatchError } from '@/core/errors/price-mismatch-error';
 
 describe('Checkout', () => {
     let orderRepository: InMemoryOrderRepository
     let paymentGateway: InMemoryPaymentGateway
+    let productRepository: InMemoryProductsRepository
     let sut: CheckoutUseCase
+
+    function seedProduct(price: number, stock = 10) {
+        const product = makeProduct(
+            { price, stock, name: 'Sample Product' },
+            new UniqueEntityId('product-1')
+        )
+        productRepository.products.push(product)
+        return product
+    }
 
     beforeEach(() => {
         orderRepository = new InMemoryOrderRepository()
         paymentGateway = new InMemoryPaymentGateway()
-        sut = new CheckoutUseCase(orderRepository, paymentGateway)
+        productRepository = new InMemoryProductsRepository()
+        sut = new CheckoutUseCase(orderRepository, paymentGateway, productRepository)
     })
 
     it('should be able to create a PENDING order when payment succeeds', async () => {
+        seedProduct(100, 10)
 
         const result = await sut.execute({
             clientId: 'client-1',
@@ -31,11 +49,14 @@ describe('Checkout', () => {
 
         expect(order).toBeDefined()
         expect(order['props'].status).toBe('PENDING')
+        expect(order.items[0].price).toBe(100)
         expect(orderRepository.items).toHaveLength(1)
         expect(orderRepository.items[0]['props'].status).toBe('PENDING')
     })
 
     it('should be able to calculate the correct total value from cart items', async () => {
+        seedProduct(100, 10)
+
         const result = await sut.execute({
             clientId: 'client-1',
             productId: 'product-1',
@@ -52,7 +73,8 @@ describe('Checkout', () => {
         expect(order.totalValue).toBe(200)
     })
 
-    it('should be able tocreate a CANCELED order and rethrow when payment fails', async () => {
+    it('should be able to create a CANCELED order and rethrow when payment fails', async () => {
+        seedProduct(200, 10)
         paymentGateway.shouldFail = true
 
         await expect(
@@ -71,6 +93,8 @@ describe('Checkout', () => {
     })
 
     it('should be able to persist the order to the repository on success', async () => {
+        seedProduct(75, 10)
+
         await sut.execute({
             clientId: 'client-1',
             productId: 'product-1',
@@ -84,6 +108,7 @@ describe('Checkout', () => {
     })
 
     it('should be able to forward the correct amount and paymentMethodId to the payment gateway', async () => {
+        seedProduct(120, 10)
         const processSpy = vi.spyOn(paymentGateway, 'processPayment')
 
         await sut.execute({
@@ -100,6 +125,7 @@ describe('Checkout', () => {
     })
 
     it('should be able to create an order with PENDING status before payment is processed', async () => {
+        seedProduct(50, 10)
         let capturedStatus: string | undefined
 
         vi.spyOn(paymentGateway, 'processPayment').mockImplementationOnce(
@@ -124,5 +150,99 @@ describe('Checkout', () => {
         expect(capturedStatus).toBe('PENDING')
         // And 'PENDING' after processPayment resolves
         expect(orderRepository.items[0]['props'].status).toBe('PENDING')
+    })
+
+    it('should not be able to checkout a non-existing product', async () => {
+        const result = await sut.execute({
+            clientId: 'client-1',
+            productId: 'product-1',
+            productName: 'Sample Product',
+            price: 100,
+            quantity: 1,
+            paymentMethodId: 'pm_card_valid'
+        })
+
+        expect(result).toBeLeft()
+        if (result.isRight()) return
+
+        expect(result.value).toBeInstanceOf(ResourceNotFoundError)
+        expect(orderRepository.items).toHaveLength(0)
+    })
+
+    it('should not be able to checkout a quantity greater than available stock', async () => {
+        seedProduct(100, 2)
+        const processSpy = vi.spyOn(paymentGateway, 'processPayment')
+
+        const result = await sut.execute({
+            clientId: 'client-1',
+            productId: 'product-1',
+            productName: 'Sample Product',
+            price: 100,
+            quantity: 3,
+            paymentMethodId: 'pm_card_valid'
+        })
+
+        expect(result).toBeLeft()
+        if (result.isRight()) return
+
+        expect(result.value).toBeInstanceOf(InsufficientStockError)
+        expect(orderRepository.items).toHaveLength(0)
+        expect(processSpy).not.toHaveBeenCalled()
+    })
+
+    it('should not be able to checkout with a manipulated price', async () => {
+        const product = seedProduct(100, 10)
+        const processSpy = vi.spyOn(paymentGateway, 'processPayment')
+
+        const result = await sut.execute({
+            clientId: 'client-1',
+            productId: 'product-1',
+            productName: 'Sample Product',
+            price: 1,
+            quantity: 1,
+            paymentMethodId: 'pm_card_valid'
+        })
+
+        expect(result).toBeLeft()
+        if (result.isRight()) return
+
+        expect(result.value).toBeInstanceOf(PriceMismatchError)
+        expect(orderRepository.items).toHaveLength(0)
+        expect(processSpy).not.toHaveBeenCalled()
+        expect(product.stock).toBe(10)
+    })
+
+    it('should decrement product stock when payment succeeds', async () => {
+        const product = seedProduct(100, 10)
+
+        const result = await sut.execute({
+            clientId: 'client-1',
+            productId: 'product-1',
+            productName: 'Sample Product',
+            price: 100,
+            quantity: 3,
+            paymentMethodId: 'pm_card_valid'
+        })
+
+        expect(result).toBeRight()
+        expect(product.stock).toBe(7)
+    })
+
+    it('should restore product stock when payment fails', async () => {
+        const product = seedProduct(100, 10)
+        paymentGateway.shouldFail = true
+
+        await expect(
+            sut.execute({
+                clientId: 'client-1',
+                productId: 'product-1',
+                productName: 'Sample Product',
+                price: 100,
+                quantity: 3,
+                paymentMethodId: 'pm_card_declined'
+            })
+        ).rejects.toThrow('Payment declined')
+
+        expect(product.stock).toBe(10)
     })
 })
