@@ -11,13 +11,16 @@ export async function approveOrderController(
   const paramsSchema = z.object({
     orderId: z.string().uuid(),
   });
+  const userIdSchema = z.string().uuid();
 
   const { orderId } = paramsSchema.parse(req.params);
+  const userId = userIdSchema.parse(req.userId);
 
   try {
     const approveOrderUseCase = makeApproveOrderUseCase();
     const result = await approveOrderUseCase.execute({
       orderId,
+      userId,
     });
 
     if (result.isLeft()) {
