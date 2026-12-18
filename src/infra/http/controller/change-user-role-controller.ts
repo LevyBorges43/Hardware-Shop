@@ -26,7 +26,7 @@ export async function changeUserRoleController(req: FastifyRequest, reply: Fasti
     }
 
     return reply.status(200).send({ message: "Change role successfuly" });
-  } catch (error) {
-    return reply.status(500).send({ message: `${error}` });
+  } catch {
+    return reply.status(500).send({ message: "Internal server error" });
   }
 }

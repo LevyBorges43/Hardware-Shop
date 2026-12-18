@@ -20,6 +20,6 @@ export async function profileController(req: FastifyRequest, reply: FastifyReply
       user: UserPresenter.toHTTP(result.value.user),
     });
   } catch {
-    return reply.status(500);
+    return reply.status(500).send({ message: "Internal server error" });
   }
 }

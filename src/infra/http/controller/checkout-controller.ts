@@ -39,10 +39,7 @@ export async function checkoutController(
     return reply.status(201).send({
       order: OrderPresenter.toHTTP(result.value.order),
     });
-  } catch (error) {
-    if (error instanceof Error) {
-      return reply.status(400).send({ message: error.message });
-    }
-    return reply.status(500).send(error);
+  } catch {
+    return reply.status(500).send({ message: "Internal server error" });
   }
 }

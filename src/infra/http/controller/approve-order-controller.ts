@@ -30,7 +30,7 @@ export async function approveOrderController(
     return reply.status(200).send({
       order: OrderPresenter.toHTTP(result.value.order),
     });
-  } catch (error) {
-    return reply.status(500).send(error);
+  } catch {
+    return reply.status(500).send({ message: "Internal server error" });
   }
 }

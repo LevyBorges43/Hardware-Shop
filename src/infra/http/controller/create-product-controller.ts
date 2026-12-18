@@ -42,8 +42,8 @@ export async function createProductController(req: FastifyRequest, reply: Fastif
          product: ProductPresenter.toHTTP(result.value.product),
     });
 
-   } catch (error) {
-     return reply.status(500).send(error)
-   }
+   } catch {
+    return reply.status(500).send({ message: "Internal server error" });
+  }
    
 }

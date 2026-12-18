@@ -19,7 +19,6 @@ const orderSchemaProperties = {
       type: "object",
       properties: {
         id: { type: "string", format: "uuid" },
-        clientId: { type: "string", format: "uuid" },
         productId: { type: "string", format: "uuid" },
         productName: { type: "string", example: "Placa de Vídeo RTX 4070" },
         quantity: { type: "integer", example: 1 },

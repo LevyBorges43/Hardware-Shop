@@ -25,7 +25,7 @@ export async function listPendingOrdersBySellerController(
     return reply.status(200).send({
       orders: result.value.orders.map(OrderPresenter.toHTTP),
     });
-  } catch (error) {
-    return reply.status(500).send(error);
+  } catch {
+    return reply.status(500).send({ message: "Internal server error" });
   }
 }

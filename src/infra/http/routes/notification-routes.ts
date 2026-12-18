@@ -6,7 +6,6 @@ import { listNewAnswerQuestionNotificationController } from "../controller/list-
 
 const notificationSchemaProperties = {
   id: { type: "string", format: "uuid", example: "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d" },
-  recipientId: { type: "string", format: "uuid", example: "8a0cda3c-2a6c-3aac-8acc-1a9c6a2cba5c" },
   title: { type: "string", example: "New question in product RTX 4070" },
   content: { type: "string", example: "Essa placa é compatível com PCI Express 4.0?" },
   eventType: { type: "string", enum: ["QUESTION_CREATED", "ANSWER_QUESTION_CREATED", "ORDER_CREATED"], example: "QUESTION_CREATED" },

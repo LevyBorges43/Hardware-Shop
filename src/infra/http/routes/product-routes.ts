@@ -527,7 +527,6 @@ export function productRoutes(app: FastifyInstance) {
                   type: "object",
                   properties: {
                     id: { type: "string", format: "uuid" },
-                    authorId: { type: "string", format: "uuid" },
                     productId: { type: "string", format: "uuid" },
                     questionId: { type: "string", format: "uuid" },
                     content: { type: "string" },

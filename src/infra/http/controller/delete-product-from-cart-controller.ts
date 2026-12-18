@@ -22,7 +22,7 @@ export async function deleteProductFromCartController(
     }
 
     return reply.status(200).send({ message: "Product removed from cart." });
-  } catch (error) {
-    return reply.status(500).send(error);
+  } catch {
+    return reply.status(500).send({ message: "Internal server error" });
   }
 }

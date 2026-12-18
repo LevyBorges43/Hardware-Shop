@@ -51,7 +51,7 @@ export async function editProductController(req: FastifyRequest, reply: FastifyR
     return reply.status(200).send({
       product: ProductPresenter.toHTTP(result.value.product),
     });
-  } catch (error) {
-    return reply.status(500).send(error);
+  } catch {
+    return reply.status(500).send({ message: "Internal server error" });
   }
 }

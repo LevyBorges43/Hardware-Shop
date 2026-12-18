@@ -31,8 +31,8 @@ export async function listAnswersByProductQuestionsController(req: FastifyReques
         return reply.status(200).send({
             answers: result.value.answers.map(AnswerPresenter.toHTTP),
         })
-    } catch (error) {
-        return reply.status(500).send(error)
-    }
+    } catch {
+    return reply.status(500).send({ message: "Internal server error" });
+  }
 
 }

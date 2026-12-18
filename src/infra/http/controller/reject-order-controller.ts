@@ -11,13 +11,16 @@ export async function rejectOrderController(
   const paramsSchema = z.object({
     orderId: z.string().uuid(),
   });
+  const userIdSchema = z.string().uuid();
 
   const { orderId } = paramsSchema.parse(req.params);
+  const userId = userIdSchema.parse(req.userId);
 
   try {
     const rejectOrderUseCase = makeRejectOrderUseCase();
     const result = await rejectOrderUseCase.execute({
       orderId,
+      userId,
     });
 
     if (result.isLeft()) {
@@ -27,7 +30,7 @@ export async function rejectOrderController(
     return reply.status(200).send({
       order: OrderPresenter.toHTTP(result.value.order),
     });
-  } catch (error) {
-    return reply.status(500).send(error);
+  } catch {
+    return reply.status(500).send({ message: "Internal server error" });
   }
 }

@@ -32,7 +32,7 @@ export async function changeUserPasswordController(
       return HttpErrorPresenter.toHTTP(result.value, reply);
     }
     return reply.status(200).send({ message: "Password change successfully" });
-  } catch (error) {
-    return reply.status(500).send({ message: `${error}` });
+  } catch {
+    return reply.status(500).send({ message: "Internal server error" });
   }
 }

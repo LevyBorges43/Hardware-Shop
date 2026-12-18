@@ -38,9 +38,7 @@ export async function uploadAttachmentController(
     return reply.status(201).send({
       attachment: AttachmentPresenter.toHTTP(result.value.attachment),
     });
-  } catch (error) {
-    return reply.status(500).send({
-      message: `${error}`,
-    });
+  } catch {
+    return reply.status(500).send({ message: "Internal server error" });
   }
 }

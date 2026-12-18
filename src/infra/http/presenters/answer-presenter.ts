@@ -4,7 +4,6 @@ export class AnswerPresenter {
   static toHTTP(answer: AnswerQuestion) {
     return {
       id: answer.id.toString(),
-      authorId: answer.authorId.toString(),
       productId: answer.productId.toString(),
       questionId: answer.questionId.toString(),
       content: answer.content,

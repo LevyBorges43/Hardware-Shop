@@ -29,7 +29,6 @@ describe("OrderPresenter", () => {
       items: [
         {
           id: item.id.toString(),
-          clientId: "client-1",
           productId: "product-1",
           productName: "AMD Ryzen 7 7800X3D",
           quantity: 2,

@@ -34,7 +34,7 @@ export async function createAnswerQuestionController(req: FastifyRequest, reply:
         }
      
         return reply.status(201).send({message:"Answer created."})
-    } catch (error) {
-        return reply.status(500).send(error)
-    }
+    } catch {
+    return reply.status(500).send({ message: "Internal server error" });
+  }
 }

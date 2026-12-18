@@ -22,7 +22,7 @@ export async function getUserProductCartController(
     return reply.status(200).send({
       cart: CartPresenter.toHTTP(result.value.cart),
     });
-  } catch (error) {
-    return reply.status(500).send(error);
+  } catch {
+    return reply.status(500).send({ message: "Internal server error" });
   }
 }

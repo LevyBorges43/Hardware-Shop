@@ -35,7 +35,7 @@ export async function changeUserEmailController(
     return reply.status(200).send({
       user: UserPresenter.toHTTP(result.value.user),
     });
-  } catch (error) {
-    return reply.status(500).send({ message: `${error}` });
+  } catch {
+    return reply.status(500).send({ message: "Internal server error" });
   }
 }

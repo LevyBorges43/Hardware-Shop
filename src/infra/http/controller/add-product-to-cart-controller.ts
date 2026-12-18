@@ -32,7 +32,7 @@ export async function addProductToCartController(
     }
 
     return reply.status(201).send({ message: "Product added to cart." });
-  } catch (error) {
-    return reply.status(500).send(error);
+  } catch {
+    return reply.status(500).send({ message: "Internal server error" });
   }
 }

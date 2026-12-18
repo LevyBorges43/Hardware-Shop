@@ -28,15 +28,14 @@ export async function loginUserController(req: FastifyRequest, reply: FastifyRep
       {
         sign: {
           sub: result.value.user.id.toString(),
+          expiresIn: "7d",
         },
       },
     );
     return reply.status(200).send({
       token,
     });
-  } catch (error) {
-    return reply.status(500).send({
-      message: `${error}`,
-    });
+  } catch {
+    return reply.status(500).send({ message: "Internal server error" });
   }
 }

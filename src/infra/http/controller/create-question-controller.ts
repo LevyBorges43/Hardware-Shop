@@ -32,7 +32,7 @@ export async function createQuestionController(req: FastifyRequest, reply: Fasti
         }
      
         return reply.status(201).send({message:"Question created."})
-    } catch (error) {
-        return reply.status(500).send(error)
-    }
+    } catch {
+    return reply.status(500).send({ message: "Internal server error" });
+  }
 }

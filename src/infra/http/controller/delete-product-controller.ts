@@ -27,7 +27,7 @@ export async function deleteProductController(req: FastifyRequest, reply: Fastif
     return reply.status(200).send({
     message: "Product deleted."
     })
-    } catch (error) {
-        return reply.status(500).send(error)
-    }
+    } catch {
+    return reply.status(500).send({ message: "Internal server error" });
+  }
 }

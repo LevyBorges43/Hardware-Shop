@@ -30,9 +30,7 @@ export async function registerUserController(req: FastifyRequest, reply: Fastify
     if (result.isLeft()) {
       return HttpErrorPresenter.toHTTP(result.value, reply);
     }
-  } catch (error) {
-    return reply.status(500).send({
-      message: `${error}`,
-    });
+  } catch {
+    return reply.status(500).send({ message: "Internal server error" });
   }
 }

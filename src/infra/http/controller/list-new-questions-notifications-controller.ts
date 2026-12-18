@@ -27,7 +27,7 @@ export async function listNewQuestionsNotificationsController(
     return reply.status(200).send({
       notifications: result.value.notifications.map(NotificationPresenter.toHTTP),
     });
-  } catch (error) {
-    return reply.status(500).send(error);
+  } catch {
+    return reply.status(500).send({ message: "Internal server error" });
   }
 }

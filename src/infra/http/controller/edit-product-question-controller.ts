@@ -31,7 +31,7 @@ export async function editProductQuestionController(req: FastifyRequest, reply: 
         }
 
         return reply.status(200).send({message: "Updated question."})
-    } catch (error) {
-        return reply.status(500).send(error)
-    }
+    } catch {
+    return reply.status(500).send({ message: "Internal server error" });
+  }
 }

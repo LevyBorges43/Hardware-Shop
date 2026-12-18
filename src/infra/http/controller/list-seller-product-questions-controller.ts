@@ -32,7 +32,7 @@ export async function listSellerProductQuestionsController(
     return reply.status(200).send({
       questions: result.value.questions.map(QuestionPresenter.toHTTP),
     });
-  } catch (error) {
-    return reply.status(500).send(error);
+  } catch {
+    return reply.status(500).send({ message: "Internal server error" });
   }
 }

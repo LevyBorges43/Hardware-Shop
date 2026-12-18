@@ -9,7 +9,6 @@ export class OrderPresenter {
       createdAt: order.createdAt?.toISOString(),
       items: order.items.map((item) => ({
         id: item.id.toString(),
-        clientId: item.clientId.toString(),
         productId: item.productId.toString(),
         productName: item.productName,
         quantity: item.quantity,
