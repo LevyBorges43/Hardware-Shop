@@ -34,7 +34,7 @@ export class PrismaOrderRepository implements OrderRepository {
       }
     });
 
-    DomainEvents.dispatchEventsForAggregate(order.id);
+    DomainEvents.clearEventsForAggregate(order.id);
   }
 
   async save(order: Order): Promise<void> {
@@ -71,7 +71,7 @@ export class PrismaOrderRepository implements OrderRepository {
       }
     });
 
-    DomainEvents.dispatchEventsForAggregate(order.id);
+    DomainEvents.clearEventsForAggregate(order.id);
   }
 
   async findById(id: string): Promise<Order | null> {

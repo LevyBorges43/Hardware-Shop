@@ -44,6 +44,15 @@ export class DomainEvents {
         }
     }
 
+    public static clearEventsForAggregate(id: UniqueEntityId) {
+        const aggregate = this.findMarkedAggregateByID(id)
+
+        if (aggregate) {
+            aggregate.clearEvents()
+            this.removeAggregateFromMarkedDispatchList(aggregate)
+        }
+    }
+
     public static register(
         callback: DomainEventCallback,
         eventClassName: string,

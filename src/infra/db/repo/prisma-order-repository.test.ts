@@ -13,7 +13,7 @@ describe("PrismaOrderRepository", () => {
     vi.restoreAllMocks();
   });
 
-  it("should create an order in database with outbox and dispatch domain events", async () => {
+  it("should create an order in database with outbox and clear domain events", async () => {
     const item = makeOrderItem({
       clientId: new UniqueEntityId("client-1"),
       productId: new UniqueEntityId("product-1"),
@@ -64,6 +64,7 @@ describe("PrismaOrderRepository", () => {
       },
     });
     expect(outboxSpy).toHaveBeenCalled();
+    expect(order.domainEvents).toHaveLength(0);
   });
 
   it("should find an order by id", async () => {

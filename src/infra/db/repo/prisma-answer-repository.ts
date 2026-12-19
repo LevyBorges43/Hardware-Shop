@@ -27,7 +27,7 @@ export class PrismaAnswerRepository implements AnswerQuestionRepository {
             }
         })
 
-        DomainEvents.dispatchEventsForAggregate(answerQuestion.id)
+        DomainEvents.clearEventsForAggregate(answerQuestion.id)
     }
     
     async findById(id: string): Promise<AnswerQuestion | null> {

@@ -45,7 +45,7 @@ describe("Outbox pattern on Question and Answer events dispatch", () => {
     vi.restoreAllMocks();
   });
 
-  it("should save Question and outbox event transactionally, then trigger notification", async () => {
+  it("should save Question and outbox event transactionally without dispatching in memory", async () => {
     const product = await makeProduct();
     inMemoryProductRepository.products.push(product);
 
@@ -87,22 +87,11 @@ describe("Outbox pattern on Question and Answer events dispatch", () => {
         eventType: "QuestionCreatedEvent",
       }),
     });
-
-    await waitFor(() => {
-      expect(inMemoryNotificationsRepository.items).toHaveLength(1);
-      expect(inMemoryNotificationsRepository.items[0].recipientId.toString()).toBe(
-        product.authorId.toString()
-      );
-      expect(inMemoryNotificationsRepository.items[0].eventType).toBe(
-        "QUESTION_CREATED"
-      );
-      expect(inMemoryNotificationsRepository.items[0].title).toBe(
-        `Nova pergunta em ${product.name}`
-      );
-    });
+    expect(question.domainEvents).toHaveLength(0);
+    expect(inMemoryNotificationsRepository.items).toHaveLength(0);
   });
 
-  it("should save Answer and outbox event transactionally, then trigger notification", async () => {
+  it("should save Answer and outbox event transactionally without dispatching in memory", async () => {
     const question = await makeQuestion();
     inMemoryQuestionRepository.items.push(question);
 
@@ -146,19 +135,8 @@ describe("Outbox pattern on Question and Answer events dispatch", () => {
         eventType: "AnswerQuestionsCreatedEvent",
       }),
     });
-
-    await waitFor(() => {
-      expect(inMemoryNotificationsRepository.items).toHaveLength(1);
-      expect(inMemoryNotificationsRepository.items[0].recipientId.toString()).toBe(
-        question.authorId.toString()
-      );
-      expect(inMemoryNotificationsRepository.items[0].eventType).toBe(
-        "ANSWER_QUESTION_CREATED"
-      );
-      expect(inMemoryNotificationsRepository.items[0].title).toBe(
-        "Nova resposta em sua pergunta"
-      );
-    });
+    expect(answer.domainEvents).toHaveLength(0);
+    expect(inMemoryNotificationsRepository.items).toHaveLength(0);
   });
 
   it("should allow OutboxRelay to process outbox records from DB and dispatch notifications", async () => {
