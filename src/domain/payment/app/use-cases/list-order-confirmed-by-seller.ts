@@ -1,6 +1,5 @@
 import { Either, right } from "@/core/either";
 import { Order } from "../../enterprise/entities/order";
-import { ProductRepository } from "@/domain/marketplace/app/repo/product-repository";
 import { OrderRepository } from "../repo/order-repository";
 
 interface ListOrderConfirmedBySellerUseCaseRequest {
@@ -13,29 +12,16 @@ type ListOrderConfirmedBySellerUseCaseResponse = Either<null, {
 
 export class ListOrderConfirmedBySellerUseCase {
     constructor(
-        private orderRepository: OrderRepository,
-        private productRepository: ProductRepository
+        private orderRepository: OrderRepository
     ) { }
 
     async execute({
         sellerId
     }: ListOrderConfirmedBySellerUseCaseRequest): Promise<ListOrderConfirmedBySellerUseCaseResponse> {
-        const products = await this.productRepository.findManyProductsBySellerId(sellerId, { page: 1 })
-
-        if (!products || products.length === 0) {
-            return right({
-                orders: []
-            })
-        }
-
-        const productIds = products.map(product => product.id.toString())
-
-        const orders = await this.orderRepository.findManyConfirmedOrdersByProductIds(productIds)
-
-        const isConfimerdOrder = orders.filter(order => order.status === 'CONFIRMED')
+        const orders = await this.orderRepository.findManyConfirmedOrdersBySellerId(sellerId)
 
         return right({
-            orders: isConfimerdOrder
+            orders
         })
     }
 }

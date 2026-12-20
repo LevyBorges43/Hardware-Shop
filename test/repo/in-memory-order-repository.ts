@@ -1,9 +1,12 @@
 import { OrderRepository } from '../../src/domain/payment/app/repo/order-repository';
 import { Order } from '../../src/domain/payment/enterprise/entities/order';
 import { DomainEvents } from '@/core/events/domain-events';
+import { InMemoryProductsRepository } from './in-memory-product-repository';
 
 export class InMemoryOrderRepository implements OrderRepository {
     public items: Order[] = [];
+
+    constructor(private productRepository?: InMemoryProductsRepository) {}
 
     async create(order: Order): Promise<void> {
         this.items.push(order);
@@ -49,6 +52,36 @@ export class InMemoryOrderRepository implements OrderRepository {
         return this.items.filter((order) =>
             order.status === 'CONFIRMED' &&
             order.items.some((item) => productIds.includes(item.productId.toString()))
+        );
+    }
+
+    async findManyConfirmedOrdersBySellerId(sellerId: string): Promise<Order[]> {
+        if (!this.productRepository) {
+            return [];
+        }
+
+        const sellerProductIds = this.productRepository.products
+            .filter((product) => product.authorId.toString() === sellerId)
+            .map((product) => product.id.toString());
+
+        return this.items.filter((order) =>
+            order.status === 'CONFIRMED' &&
+            order.items.some((item) => sellerProductIds.includes(item.productId.toString()))
+        );
+    }
+
+    async findManyPendingOrdersBySellerId(sellerId: string): Promise<Order[]> {
+        if (!this.productRepository) {
+            return [];
+        }
+
+        const sellerProductIds = this.productRepository.products
+            .filter((product) => product.authorId.toString() === sellerId)
+            .map((product) => product.id.toString());
+
+        return this.items.filter((order) =>
+            order.status === 'PENDING' &&
+            order.items.some((item) => sellerProductIds.includes(item.productId.toString()))
         );
     }
 }

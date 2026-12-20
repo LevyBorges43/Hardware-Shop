@@ -13,9 +13,9 @@ describe('List Confirmed Orders By Seller', () => {
     let sut: ListOrderConfirmedBySellerUseCase
 
     beforeEach(() => {
-        orderRepository = new InMemoryOrderRepository()
         productRepository = new InMemoryProductsRepository()
-        sut = new ListOrderConfirmedBySellerUseCase(orderRepository, productRepository)
+        orderRepository = new InMemoryOrderRepository(productRepository)
+        sut = new ListOrderConfirmedBySellerUseCase(orderRepository)
     })
 
     it('should be able to list confirmed orders for a specific seller', async () => {
@@ -117,6 +117,64 @@ describe('List Confirmed Orders By Seller', () => {
         expect(result).toBeRight()
         expect(result?.value?.orders).toHaveLength(1)
         expect(result?.value?.orders[0]).toEqual(confirmedOrder)
+    })
+
+    it('should list confirmed orders even when seller has more than 20 products', async () => {
+        const sellerId = new UniqueEntityId('seller-1')
+
+        for (let i = 1; i <= 25; i++) {
+            const product = makeProduct({ authorId: sellerId }, new UniqueEntityId(`product-${i}`))
+            await productRepository.create(product)
+        }
+
+        const confirmedOrder = Order.create({
+            items: [
+                OrderItem.create({
+                    clientId: new UniqueEntityId('client-1'),
+                    productId: new UniqueEntityId('product-25'),
+                    productName: 'Product 25',
+                    quantity: 1,
+                    price: 100,
+                })
+            ],
+            status: 'CONFIRMED'
+        })
+
+        await orderRepository.create(confirmedOrder)
+
+        const result = await sut.execute({ sellerId: 'seller-1' })
+
+        expect(result).toBeRight()
+        expect(result?.value?.orders).toHaveLength(1)
+        expect(result?.value?.orders[0]).toEqual(confirmedOrder)
+    })
+
+    it('should not list confirmed orders from other sellers', async () => {
+        const productOtherSeller = makeProduct(
+            { authorId: new UniqueEntityId('seller-2') },
+            new UniqueEntityId('product-other')
+        )
+        await productRepository.create(productOtherSeller)
+
+        const confirmedOrder = Order.create({
+            items: [
+                OrderItem.create({
+                    clientId: new UniqueEntityId('client-1'),
+                    productId: new UniqueEntityId('product-other'),
+                    productName: productOtherSeller.name,
+                    quantity: 1,
+                    price: productOtherSeller.price,
+                })
+            ],
+            status: 'CONFIRMED'
+        })
+
+        await orderRepository.create(confirmedOrder)
+
+        const result = await sut.execute({ sellerId: 'seller-1' })
+
+        expect(result).toBeRight()
+        expect(result?.value?.orders).toHaveLength(0)
     })
 
 })

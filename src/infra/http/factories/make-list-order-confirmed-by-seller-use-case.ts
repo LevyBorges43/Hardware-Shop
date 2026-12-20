@@ -1,13 +1,10 @@
 import { ListOrderConfirmedBySellerUseCase } from "@/domain/payment/app/use-cases/list-order-confirmed-by-seller";
 import { PrismaOrderRepository } from "@/infra/db/repo/prisma-order-repository";
-import { PrismaProductRepository } from "@/infra/db/repo/prisma-product-repository";
 
 export function makeListOrderConfirmedBySellerUseCase() {
   const orderRepository = new PrismaOrderRepository();
-  const productRepository = new PrismaProductRepository();
   const listOrderConfirmedBySellerUseCase = new ListOrderConfirmedBySellerUseCase(
-    orderRepository,
-    productRepository
+    orderRepository
   );
 
   return listOrderConfirmedBySellerUseCase;

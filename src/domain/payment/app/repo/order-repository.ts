@@ -7,4 +7,6 @@ export interface OrderRepository {
     findManyOrdersByClientId(clientId: string): Promise<Order[] | null>
     findManyPendingOrdersByProductIds(productIds: string[]): Promise<Order[]>
     findManyConfirmedOrdersByProductIds(productIds: string[]): Promise<Order[]>
+    findManyConfirmedOrdersBySellerId(sellerId: string): Promise<Order[]>
+    findManyPendingOrdersBySellerId(sellerId: string): Promise<Order[]>
 }

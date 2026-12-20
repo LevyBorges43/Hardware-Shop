@@ -156,4 +156,50 @@ export class PrismaOrderRepository implements OrderRepository {
 
     return orders.map(PrismaOrderMapper.toDomain);
   }
+
+  async findManyConfirmedOrdersBySellerId(sellerId: string): Promise<Order[]> {
+    const orders = await db.order.findMany({
+      where: {
+        status: "CONFIRMED",
+        items: {
+          some: {
+            product: {
+              authorId: sellerId,
+            },
+          },
+        },
+      },
+      include: {
+        items: true,
+      },
+      orderBy: {
+        createdAt: "desc",
+      },
+    });
+
+    return orders.map(PrismaOrderMapper.toDomain);
+  }
+
+  async findManyPendingOrdersBySellerId(sellerId: string): Promise<Order[]> {
+    const orders = await db.order.findMany({
+      where: {
+        status: "PENDING",
+        items: {
+          some: {
+            product: {
+              authorId: sellerId,
+            },
+          },
+        },
+      },
+      include: {
+        items: true,
+      },
+      orderBy: {
+        createdAt: "desc",
+      },
+    });
+
+    return orders.map(PrismaOrderMapper.toDomain);
+  }
 }

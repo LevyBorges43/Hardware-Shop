@@ -13,9 +13,9 @@ describe('List Pending Orders By Seller', () => {
     let sut: ListPendingOrdersBySellerUseCase
 
     beforeEach(() => {
-        orderRepository = new InMemoryOrderRepository()
         productRepository = new InMemoryProductsRepository()
-        sut = new ListPendingOrdersBySellerUseCase(orderRepository, productRepository)
+        orderRepository = new InMemoryOrderRepository(productRepository)
+        sut = new ListPendingOrdersBySellerUseCase(orderRepository)
     })
 
     it('should be able to list pending orders for a specific seller', async () => {
@@ -113,6 +113,62 @@ describe('List Pending Orders By Seller', () => {
         expect(result).toBeRight()
         expect(result?.value?.orders).toHaveLength(1)
         expect(result?.value?.orders[0]).toEqual(pendingOrder)
+    })
+
+    it('should list pending orders even when seller has more than 20 products', async () => {
+        const sellerId = new UniqueEntityId('seller-1')
+
+        for (let i = 1; i <= 25; i++) {
+            const product = makeProduct({ authorId: sellerId }, new UniqueEntityId(`product-${i}`))
+            await productRepository.create(product)
+        }
+
+        const pendingOrder = Order.create({
+            items: [
+                OrderItem.create({
+                    clientId: new UniqueEntityId('client-1'),
+                    productId: new UniqueEntityId('product-25'),
+                    productName: 'Product 25',
+                    quantity: 1,
+                    price: 100,
+                })
+            ]
+        })
+
+        await orderRepository.create(pendingOrder)
+
+        const result = await sut.execute({ sellerId: 'seller-1' })
+
+        expect(result).toBeRight()
+        expect(result?.value?.orders).toHaveLength(1)
+        expect(result?.value?.orders[0]).toEqual(pendingOrder)
+    })
+
+    it('should not list pending orders from other sellers', async () => {
+        const productOtherSeller = makeProduct(
+            { authorId: new UniqueEntityId('seller-2') },
+            new UniqueEntityId('product-other')
+        )
+        await productRepository.create(productOtherSeller)
+
+        const pendingOrder = Order.create({
+            items: [
+                OrderItem.create({
+                    clientId: new UniqueEntityId('client-1'),
+                    productId: new UniqueEntityId('product-other'),
+                    productName: productOtherSeller.name,
+                    quantity: 1,
+                    price: productOtherSeller.price,
+                })
+            ]
+        })
+
+        await orderRepository.create(pendingOrder)
+
+        const result = await sut.execute({ sellerId: 'seller-1' })
+
+        expect(result).toBeRight()
+        expect(result?.value?.orders).toHaveLength(0)
     })
 
 })
