@@ -37,16 +37,12 @@ export function orderRoutes(app: FastifyInstance) {
         tags: ["Orders & Checkout"],
         summary: "Realizar checkout e criar pedido",
         description:
-          "Cria um novo pedido com os itens, processa o pagamento via Stripe Gateway e dispara o OrderCreatedEvent (Domain Event persistido no Transactional Outbox e enviado aos ouvintes).",
+          "Cria um novo pedido com os itens do carrinho do usuário autenticado, processa o pagamento via Stripe Gateway e dispara o OrderCreatedEvent (Domain Event persistido no Transactional Outbox e enviado aos ouvintes).",
         security: [{ bearerAuth: [] }],
         body: {
           type: "object",
-          required: ["productId", "productName", "quantity", "price", "paymentMethodId"],
+          required: ["paymentMethodId"],
           properties: {
-            productId: { type: "string", format: "uuid", example: "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d" },
-            productName: { type: "string", example: "Placa de Vídeo RTX 4070" },
-            quantity: { type: "integer", minimum: 1, example: 1 },
-            price: { type: "integer", minimum: 1, example: 450000, description: "Preço em centavos (deve corresponder ao preço cadastrado do produto)" },
             paymentMethodId: { type: "string", example: "pm_card_visa", description: "Identificador do método de pagamento no Stripe" },
           },
         },
@@ -69,7 +65,7 @@ export function orderRoutes(app: FastifyInstance) {
             },
           },
           401: { description: "Não autorizado", type: "object", properties: { message: { type: "string" } } },
-          404: { description: "Produto não encontrado", type: "object", properties: { message: { type: "string" } } },
+          404: { description: "Carrinho não encontrado/vazio ou produto não encontrado", type: "object", properties: { message: { type: "string" } } },
         },
       },
     },
@@ -236,4 +232,3 @@ export function orderRoutes(app: FastifyInstance) {
     listOrderConfirmedBySellerController,
   );
 }
-

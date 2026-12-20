@@ -5,16 +5,15 @@ import { OrderItem } from "../../enterprise/entities/order-item";
 import { Either, left, right } from "@/core/either";
 import { UniqueEntityId } from "@/core/unique-entity-id";
 import { ProductRepository } from "@/domain/marketplace/app/repo/product-repository";
+import { CartRepository } from "@/domain/marketplace/app/repo/cart-repository";
+import { Product } from "@/domain/marketplace/enterprise/entities/product";
+import { CartProduct } from "@/domain/marketplace/enterprise/entities/cart-product";
 import { ResourceNotFoundError } from "@/core/errors/resource-not-found-error";
 import { InsufficientStockError } from "@/core/errors/insufficient-stock-error";
 import { PriceMismatchError } from "@/core/errors/price-mismatch-error";
 
 interface CheckoutUseCaseRequest {
     clientId: string;
-    productId: string;
-    productName: string;
-    quantity: number;
-    price: number;
     paymentMethodId: string;
 }
 
@@ -27,49 +26,66 @@ export class CheckoutUseCase {
     constructor(
         private orderRepository: OrderRepository,
         private paymentGateway: PaymentGateway,
-        private productRepository: ProductRepository
+        private productRepository: ProductRepository,
+        private cartRepository: CartRepository
     ) { }
 
     async execute({
         clientId,
-        productId,
-        productName,
-        quantity,
-        price,
         paymentMethodId
     }: CheckoutUseCaseRequest): Promise<CheckoutUseCaseResponse> {
+        const cart = await this.cartRepository.findByExistingCart(clientId)
 
-        const product = await this.productRepository.findById(productId)
-
-        if (!product) {
+        if (!cart || cart.items.getItems().length === 0) {
             return left(new ResourceNotFoundError())
         }
 
-        if (product.stock < quantity) {
-            return left(new InsufficientStockError(product.stock))
+        const validatedItems: { product: Product; cartItem: CartProduct }[] = []
+
+        for (const cartItem of cart.items.getItems()) {
+            const product = await this.productRepository.findById(
+                cartItem.productId.toString()
+            )
+
+            if (!product) {
+                return left(new ResourceNotFoundError())
+            }
+
+            if (product.stock < cartItem.quantity) {
+                return left(new InsufficientStockError(product.stock))
+            }
+
+            if (cartItem.price !== product.price) {
+                return left(new PriceMismatchError())
+            }
+
+            validatedItems.push({ product, cartItem })
         }
 
-        if (price !== product.price) {
-            return left(new PriceMismatchError())
-        }
-
-        const orderItem = OrderItem.create({
-            clientId: new UniqueEntityId(clientId),
-            productId: product.id,
-            productName,
-            quantity,
-            price: product.price
-        })
+        const orderItems = validatedItems.map(({ product, cartItem }) =>
+            OrderItem.create({
+                clientId: new UniqueEntityId(clientId),
+                productId: product.id,
+                productName: product.name,
+                quantity: cartItem.quantity,
+                price: product.price
+            })
+        )
 
         const order = Order.create({
-            items: [orderItem],
+            items: orderItems,
         })
 
         await this.orderRepository.create(order)
 
+        const decrementedItems: { product: Product; quantity: number }[] = []
+
         try {
-            product.stock -= quantity
-            await this.productRepository.save(product)
+            for (const { product, cartItem } of validatedItems) {
+                product.stock -= cartItem.quantity
+                await this.productRepository.save(product)
+                decrementedItems.push({ product, quantity: cartItem.quantity })
+            }
 
             await this.paymentGateway.processPayment(
                 order.totalValue,
@@ -83,8 +99,10 @@ export class CheckoutUseCase {
             });
 
         } catch (error) {
-            product.stock += quantity
-            await this.productRepository.save(product)
+            for (const { product, quantity } of decrementedItems) {
+                product.stock += quantity
+                await this.productRepository.save(product)
+            }
 
             order.cancel()
             await this.orderRepository.save(order)

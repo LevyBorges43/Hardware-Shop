@@ -3,43 +3,71 @@ import { CheckoutUseCase } from './checkout'
 import { InMemoryOrderRepository } from '../../../../../test/repo/in-memory-order-repository';
 import { InMemoryPaymentGateway } from '../../../../../test/repo/in-memory-payment-gateway';
 import { InMemoryProductsRepository } from '../../../../../test/repo/in-memory-product-repository';
+import { InMemoryCartRepository } from '../../../../../test/repo/in-memory-cart-repository';
 import { makeProduct } from '../../../../../test/factories/makeProduct';
 import { UniqueEntityId } from '@/core/unique-entity-id';
 import { ResourceNotFoundError } from '@/core/errors/resource-not-found-error';
 import { InsufficientStockError } from '@/core/errors/insufficient-stock-error';
 import { PriceMismatchError } from '@/core/errors/price-mismatch-error';
+import { Cart } from '@/domain/marketplace/enterprise/entities/cart';
+import { CartProduct } from '@/domain/marketplace/enterprise/entities/cart-product';
 
 describe('Checkout', () => {
     let orderRepository: InMemoryOrderRepository
     let paymentGateway: InMemoryPaymentGateway
     let productRepository: InMemoryProductsRepository
+    let cartRepository: InMemoryCartRepository
     let sut: CheckoutUseCase
 
-    function seedProduct(price: number, stock = 10) {
+    function seedProduct(price: number, stock = 10, id = 'product-1', name = 'Sample Product') {
         const product = makeProduct(
-            { price, stock, name: 'Sample Product' },
-            new UniqueEntityId('product-1')
+            { price, stock, name },
+            new UniqueEntityId(id)
         )
         productRepository.products.push(product)
         return product
+    }
+
+    function seedCart(
+        items: { productId: string; name?: string; price: number; quantity: number }[],
+        userId = 'client-1'
+    ) {
+        const cart = Cart.create({
+            userId: new UniqueEntityId(userId),
+        })
+        for (const item of items) {
+            cart.addItem(
+                CartProduct.create({
+                    productId: new UniqueEntityId(item.productId),
+                    name: item.name ?? 'Sample Product',
+                    price: item.price,
+                    quantity: item.quantity,
+                })
+            )
+        }
+        cartRepository.carts.push(cart)
+        return cart
     }
 
     beforeEach(() => {
         orderRepository = new InMemoryOrderRepository()
         paymentGateway = new InMemoryPaymentGateway()
         productRepository = new InMemoryProductsRepository()
-        sut = new CheckoutUseCase(orderRepository, paymentGateway, productRepository)
+        cartRepository = new InMemoryCartRepository()
+        sut = new CheckoutUseCase(
+            orderRepository,
+            paymentGateway,
+            productRepository,
+            cartRepository
+        )
     })
 
     it('should be able to create a PENDING order when payment succeeds', async () => {
         seedProduct(100, 10)
+        seedCart([{ productId: 'product-1', price: 100, quantity: 2 }])
 
         const result = await sut.execute({
             clientId: 'client-1',
-            productId: 'product-1',
-            productName: 'Sample Product',
-            price: 100,
-            quantity: 2,
             paymentMethodId: 'pm_card_valid',
         })
 
@@ -54,15 +82,35 @@ describe('Checkout', () => {
         expect(orderRepository.items[0]['props'].status).toBe('PENDING')
     })
 
-    it('should be able to calculate the correct total value from cart items', async () => {
-        seedProduct(100, 10)
+    it('should be able to checkout multiple items from the cart', async () => {
+        const product1 = seedProduct(100, 10, 'product-1', 'Keyboard')
+        const product2 = seedProduct(50, 5, 'product-2', 'Mouse')
+        seedCart([
+            { productId: 'product-1', name: 'Keyboard', price: 100, quantity: 2 },
+            { productId: 'product-2', name: 'Mouse', price: 50, quantity: 3 },
+        ])
 
         const result = await sut.execute({
             clientId: 'client-1',
-            productId: 'product-1',
-            productName: 'Sample Product',
-            price: 100,
-            quantity: 2, // total should be 200
+            paymentMethodId: 'pm_card_valid',
+        })
+
+        expect(result).toBeRight()
+        if (result.isLeft()) return
+        const { order } = result.value
+
+        expect(order.items).toHaveLength(2)
+        expect(order.totalValue).toBe(350)
+        expect(product1.stock).toBe(8)
+        expect(product2.stock).toBe(2)
+    })
+
+    it('should be able to calculate the correct total value from cart items', async () => {
+        seedProduct(100, 10)
+        seedCart([{ productId: 'product-1', price: 100, quantity: 2 }])
+
+        const result = await sut.execute({
+            clientId: 'client-1',
             paymentMethodId: 'pm_card_valid',
         })
 
@@ -75,15 +123,12 @@ describe('Checkout', () => {
 
     it('should be able to create a CANCELED order and rethrow when payment fails', async () => {
         seedProduct(200, 10)
+        seedCart([{ productId: 'product-1', price: 200, quantity: 1 }])
         paymentGateway.shouldFail = true
 
         await expect(
             sut.execute({
                 clientId: 'client-1',
-                productId: 'product-1',
-                productName: 'Sample Product',
-                price: 200,
-                quantity: 1,
                 paymentMethodId: 'pm_card_declined'
             })
         ).rejects.toThrow('Payment declined')
@@ -94,13 +139,10 @@ describe('Checkout', () => {
 
     it('should be able to persist the order to the repository on success', async () => {
         seedProduct(75, 10)
+        seedCart([{ productId: 'product-1', price: 75, quantity: 4 }])
 
         await sut.execute({
             clientId: 'client-1',
-            productId: 'product-1',
-            productName: 'Sample Product',
-            price: 75,
-            quantity: 4,
             paymentMethodId: 'pm_card_valid'
         })
 
@@ -109,14 +151,11 @@ describe('Checkout', () => {
 
     it('should be able to forward the correct amount and paymentMethodId to the payment gateway', async () => {
         seedProduct(120, 10)
+        seedCart([{ productId: 'product-1', price: 120, quantity: 2 }])
         const processSpy = vi.spyOn(paymentGateway, 'processPayment')
 
         await sut.execute({
             clientId: 'client-1',
-            productId: 'product-1',
-            productName: 'Sample Product',
-            price: 120,
-            quantity: 2, // total = 240
             paymentMethodId: 'pm_test_123'
         })
 
@@ -126,6 +165,7 @@ describe('Checkout', () => {
 
     it('should be able to create an order with PENDING status before payment is processed', async () => {
         seedProduct(50, 10)
+        seedCart([{ productId: 'product-1', price: 50, quantity: 1 }])
         let capturedStatus: string | undefined
 
         vi.spyOn(paymentGateway, 'processPayment').mockImplementationOnce(
@@ -139,10 +179,6 @@ describe('Checkout', () => {
         // The order should be saved with PENDING status before payment is processed
         await sut.execute({
             clientId: 'client-1',
-            productId: 'product-1',
-            productName: 'Sample Product',
-            price: 50,
-            quantity: 1,
             paymentMethodId: 'pm_card_valid'
         })
 
@@ -152,13 +188,39 @@ describe('Checkout', () => {
         expect(orderRepository.items[0]['props'].status).toBe('PENDING')
     })
 
-    it('should not be able to checkout a non-existing product', async () => {
+    it('should not be able to checkout when cart does not exist', async () => {
         const result = await sut.execute({
             clientId: 'client-1',
-            productId: 'product-1',
-            productName: 'Sample Product',
-            price: 100,
-            quantity: 1,
+            paymentMethodId: 'pm_card_valid'
+        })
+
+        expect(result).toBeLeft()
+        if (result.isRight()) return
+
+        expect(result.value).toBeInstanceOf(ResourceNotFoundError)
+        expect(orderRepository.items).toHaveLength(0)
+    })
+
+    it('should not be able to checkout when cart is empty', async () => {
+        seedCart([])
+
+        const result = await sut.execute({
+            clientId: 'client-1',
+            paymentMethodId: 'pm_card_valid'
+        })
+
+        expect(result).toBeLeft()
+        if (result.isRight()) return
+
+        expect(result.value).toBeInstanceOf(ResourceNotFoundError)
+        expect(orderRepository.items).toHaveLength(0)
+    })
+
+    it('should not be able to checkout a non-existing product', async () => {
+        seedCart([{ productId: 'product-1', price: 100, quantity: 1 }])
+
+        const result = await sut.execute({
+            clientId: 'client-1',
             paymentMethodId: 'pm_card_valid'
         })
 
@@ -171,14 +233,11 @@ describe('Checkout', () => {
 
     it('should not be able to checkout a quantity greater than available stock', async () => {
         seedProduct(100, 2)
+        seedCart([{ productId: 'product-1', price: 100, quantity: 3 }])
         const processSpy = vi.spyOn(paymentGateway, 'processPayment')
 
         const result = await sut.execute({
             clientId: 'client-1',
-            productId: 'product-1',
-            productName: 'Sample Product',
-            price: 100,
-            quantity: 3,
             paymentMethodId: 'pm_card_valid'
         })
 
@@ -192,14 +251,11 @@ describe('Checkout', () => {
 
     it('should not be able to checkout with a manipulated price', async () => {
         const product = seedProduct(100, 10)
+        seedCart([{ productId: 'product-1', price: 1, quantity: 1 }])
         const processSpy = vi.spyOn(paymentGateway, 'processPayment')
 
         const result = await sut.execute({
             clientId: 'client-1',
-            productId: 'product-1',
-            productName: 'Sample Product',
-            price: 1,
-            quantity: 1,
             paymentMethodId: 'pm_card_valid'
         })
 
@@ -214,13 +270,10 @@ describe('Checkout', () => {
 
     it('should decrement product stock when payment succeeds', async () => {
         const product = seedProduct(100, 10)
+        seedCart([{ productId: 'product-1', price: 100, quantity: 3 }])
 
         const result = await sut.execute({
             clientId: 'client-1',
-            productId: 'product-1',
-            productName: 'Sample Product',
-            price: 100,
-            quantity: 3,
             paymentMethodId: 'pm_card_valid'
         })
 
@@ -228,21 +281,23 @@ describe('Checkout', () => {
         expect(product.stock).toBe(7)
     })
 
-    it('should restore product stock when payment fails', async () => {
-        const product = seedProduct(100, 10)
+    it('should restore stock for all products when payment fails', async () => {
+        const product1 = seedProduct(100, 10, 'product-1', 'Keyboard')
+        const product2 = seedProduct(50, 5, 'product-2', 'Mouse')
+        seedCart([
+            { productId: 'product-1', name: 'Keyboard', price: 100, quantity: 3 },
+            { productId: 'product-2', name: 'Mouse', price: 50, quantity: 2 },
+        ])
         paymentGateway.shouldFail = true
 
         await expect(
             sut.execute({
                 clientId: 'client-1',
-                productId: 'product-1',
-                productName: 'Sample Product',
-                price: 100,
-                quantity: 3,
                 paymentMethodId: 'pm_card_declined'
             })
         ).rejects.toThrow('Payment declined')
 
-        expect(product.stock).toBe(10)
+        expect(product1.stock).toBe(10)
+        expect(product2.stock).toBe(5)
     })
 })

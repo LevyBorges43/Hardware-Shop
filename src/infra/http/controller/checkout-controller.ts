@@ -10,25 +10,16 @@ export async function checkoutController(
 ) {
   const userIdSchema = z.string().uuid();
   const bodySchema = z.object({
-    productId: z.string().uuid(),
-    productName: z.string().min(1),
-    quantity: z.number().int().positive(),
-    price: z.number().int().positive(),
     paymentMethodId: z.string().min(1),
   });
 
   const clientId = userIdSchema.parse(req.userId);
-  const { productId, productName, quantity, price, paymentMethodId } =
-    bodySchema.parse(req.body);
+  const { paymentMethodId } = bodySchema.parse(req.body);
 
   try {
     const checkoutUseCase = makeCheckoutUseCase();
     const result = await checkoutUseCase.execute({
       clientId,
-      productId,
-      productName,
-      quantity,
-      price,
       paymentMethodId,
     });
 
