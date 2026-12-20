@@ -11,6 +11,7 @@ import { Role } from '@/domain/marketplace/enterprise/value-objects/role'
 import { ResourceNotFoundError } from '@/core/errors/resource-not-found-error'
 import { UserNotAllowedError } from '@/core/errors/user-not-allowed-error'
 import { ResourceDoesNotBelongError } from '@/core/errors/resource-does-not-belong-error'
+import { OrderNotPendingError } from '@/core/errors/order-not-pending-error'
 
 describe('Approve Order Use Case', () => {
     let orderRepository: InMemoryOrderRepository
@@ -151,5 +152,36 @@ describe('Approve Order Use Case', () => {
 
         expect(result.isLeft()).toBe(true)
         expect(result.value).toBeInstanceOf(ResourceDoesNotBelongError)
+    })
+
+    it('should not be able to approve a canceled order', async () => {
+        const seller = await makeUser({
+            role: Role.fromString('seller'),
+        })
+        await usersRepository.create(seller)
+
+        const product = makeProduct({
+            authorId: seller.id,
+        })
+        await productRepository.create(product)
+
+        const order = makeOrder({
+            items: [
+                makeOrderItem({
+                    productId: product.id,
+                }),
+            ],
+            status: 'CANCELED',
+        })
+        orderRepository.items.push(order)
+
+        const result = await sut.execute({
+            orderId: order.id.toString(),
+            userId: seller.id.toString(),
+        })
+
+        expect(result.isLeft()).toBe(true)
+        expect(result.value).toBeInstanceOf(OrderNotPendingError)
+        expect(orderRepository.items[0].status).toBe('CANCELED')
     })
 })

@@ -5,6 +5,7 @@ import { UsersRepository } from "@/domain/marketplace/app/repo/users-repository"
 import { ProductRepository } from "@/domain/marketplace/app/repo/product-repository";
 import { ResourceNotFoundError } from "@/core/errors/resource-not-found-error";
 import { ResourceDoesNotBelongError } from "@/core/errors/resource-does-not-belong-error";
+import { OrderNotPendingError } from "@/core/errors/order-not-pending-error";
 
 interface RejectOrderUseCaseRequest {
     orderId: string;
@@ -12,7 +13,9 @@ interface RejectOrderUseCaseRequest {
 }
 
 type RejectOrderUseCaseResponse = Either<
-    ResourceNotFoundError | ResourceDoesNotBelongError,
+    | ResourceNotFoundError
+    | ResourceDoesNotBelongError
+    | OrderNotPendingError,
     { order: Order }
 >
 
@@ -65,6 +68,10 @@ export class RejectOrderUseCase {
                     return left(new ResourceDoesNotBelongError())
                 }
             }
+        }
+
+        if (order.status !== "PENDING") {
+            return left(new OrderNotPendingError('Only pending orders can be canceled.'))
         }
 
         order.cancel()

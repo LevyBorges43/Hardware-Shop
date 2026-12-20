@@ -9,6 +9,7 @@ import { makeUser } from '../../../../../test/factories/makeUser'
 import { makeProduct } from '../../../../../test/factories/makeProduct'
 import { ResourceDoesNotBelongError } from '@/core/errors/resource-does-not-belong-error'
 import { ResourceNotFoundError } from '@/core/errors/resource-not-found-error'
+import { OrderNotPendingError } from '@/core/errors/order-not-pending-error'
 import { Role } from '@/domain/marketplace/enterprise/value-objects/role'
 
 describe('Reject Order Use Case', () => {
@@ -102,5 +103,25 @@ describe('Reject Order Use Case', () => {
 
         expect(result.isLeft()).toBe(true)
         expect(result.value).toBeInstanceOf(ResourceNotFoundError)
+    })
+
+    it('should not be able to reject a confirmed order', async () => {
+        const client = await makeUser()
+        await usersRepository.create(client)
+
+        const order = makeOrder({
+            items: [makeOrderItem({ clientId: client.id })],
+            status: 'CONFIRMED',
+        })
+        orderRepository.items.push(order)
+
+        const result = await sut.execute({
+            orderId: order.id.toString(),
+            userId: client.id.toString(),
+        })
+
+        expect(result.isLeft()).toBe(true)
+        expect(result.value).toBeInstanceOf(OrderNotPendingError)
+        expect(orderRepository.items[0].status).toBe('CONFIRMED')
     })
 })

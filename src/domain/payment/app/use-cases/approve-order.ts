@@ -6,6 +6,7 @@ import { ProductRepository } from "@/domain/marketplace/app/repo/product-reposit
 import { ResourceNotFoundError } from "@/core/errors/resource-not-found-error";
 import { UserNotAllowedError } from "@/core/errors/user-not-allowed-error";
 import { ResourceDoesNotBelongError } from "@/core/errors/resource-does-not-belong-error";
+import { OrderNotPendingError } from "@/core/errors/order-not-pending-error";
 
 interface ApproveOrderUseCaseRequest {
     orderId: string;
@@ -13,7 +14,10 @@ interface ApproveOrderUseCaseRequest {
 }
 
 type ApproveOrderUseCaseResponse = Either<
-    ResourceNotFoundError | UserNotAllowedError | ResourceDoesNotBelongError,
+    | ResourceNotFoundError
+    | UserNotAllowedError
+    | ResourceDoesNotBelongError
+    | OrderNotPendingError,
     { order: Order }
 >
 
@@ -58,6 +62,10 @@ export class ApproveOrderUseCase {
             if (product.authorId.toString() !== user.id.toString()) {
                 return left(new ResourceDoesNotBelongError())
             }
+        }
+
+        if (order.status !== 'PENDING') {
+            return left(new OrderNotPendingError('Only pending orders can be approved.'))
         }
 
         order.confirm()

@@ -8,6 +8,7 @@ import { SameOldCredentialsError } from "./same-old-credentials-error";
 import { PaymentDeclinedError } from "./payment-declined-error";
 import { InsufficientStockError } from "./insufficient-stock-error";
 import { PriceMismatchError } from "./price-mismatch-error";
+import { OrderNotPendingError } from "./order-not-pending-error";
 
 export const errorStatusMap = new Map<Function, number>([
   [ResourceNotFoundError, 404],
@@ -16,6 +17,7 @@ export const errorStatusMap = new Map<Function, number>([
   [ResourceDoesNotBelongError, 403],
   [InvalidCredentialError, 401],
   [UserAlreadyExistsError, 409],
+  [OrderNotPendingError, 409],
   [SameOldCredentialsError, 400],
   [PaymentDeclinedError, 400],
   [InsufficientStockError, 400],
