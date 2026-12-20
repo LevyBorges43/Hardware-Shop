@@ -42,7 +42,7 @@ export class ChangeUserEmailUseCase {
       return left(new ResourceNotFoundError());
     }
 
-    const isCorrectPassword = this.bcrypt.compare(password, user.password);
+    const isCorrectPassword = await this.bcrypt.compare(password, user.password);
 
     if (!isCorrectPassword) {
       return left(new InvalidCredentialError());
