@@ -1,6 +1,8 @@
 import { FastifyReply, FastifyRequest } from "fastify";
+import z from "zod";
 import { makeUploadAttachmentUseCase } from "../factories/make-upload-attachment-use-case";
 import { AttachmentPresenter } from "../presenters/attachment-presenter";
+import { HttpErrorPresenter } from "../presenters/error/http-error-presenter";
 
 const ACCEPTED_MIME_TYPES = new Set([
   "image/jpeg",
@@ -12,6 +14,9 @@ export async function uploadAttachmentController(
   req: FastifyRequest,
   reply: FastifyReply,
 ) {
+  const idSchema = z.string().uuid();
+  const userId = idSchema.parse(req.userId);
+
   try {
     const file = await req.file();
 
@@ -30,10 +35,15 @@ export async function uploadAttachmentController(
     const buffer = await file.toBuffer();
     const uploadAttachmentUseCase = makeUploadAttachmentUseCase();
     const result = await uploadAttachmentUseCase.execute({
+      userId,
       fileName: file.filename,
       fileType: file.mimetype,
       body: buffer,
     });
+
+    if (result.isLeft()) {
+      return HttpErrorPresenter.toHTTP(result.value, reply);
+    }
 
     return reply.status(201).send({
       attachment: AttachmentPresenter.toHTTP(result.value.attachment),
