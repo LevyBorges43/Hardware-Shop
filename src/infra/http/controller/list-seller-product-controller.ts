@@ -2,6 +2,7 @@ import { FastifyReply, FastifyRequest } from "fastify";
 import z from "zod";
 import { ProductPresenter } from "../presenters/product-presenter";
 import { makeListSellerProductUseCase } from "../factories/make-list-seller-product"
+import { HttpErrorPresenter } from "../presenters/error/http-error-presenter";
 
 export async function listSellerProductController(
   req: FastifyRequest,
@@ -26,9 +27,7 @@ export async function listSellerProductController(
     });
 
     if (result.isLeft()) {
-      return reply.status(400).send({
-        message: "Unable to list products.",
-      });
+      return HttpErrorPresenter.toHTTP(result.value, reply);
     }
 
     return reply.status(200).send({

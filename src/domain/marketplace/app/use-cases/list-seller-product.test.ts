@@ -5,6 +5,8 @@ import { ListSellerPoductsUseCase } from "./list-seller-products";
 import { makeUser } from "test/factories/makeUser";
 import { InMemoryUsersRepository } from "test/repo/in-memory-users-repository";
 import { makeProduct } from "test/factories/makeProduct";
+import { ResourceNotFoundError } from "@/core/errors/resource-not-found-error";
+import { UserNotAllowedError } from "@/core/errors/user-not-allowed-error";
 
 let inMemoryUsersRepository: InMemoryUsersRepository
 let inMemoryProductsRepository: InMemoryProductsRepository
@@ -14,7 +16,7 @@ describe('List Seller Products Use Case', () => {
     beforeEach(() => {
         inMemoryUsersRepository = new InMemoryUsersRepository()
         inMemoryProductsRepository = new InMemoryProductsRepository()
-        sut = new ListSellerPoductsUseCase(inMemoryProductsRepository)
+        sut = new ListSellerPoductsUseCase(inMemoryUsersRepository, inMemoryProductsRepository)
     })
 
     it('should be able to list seller products', async () => {
@@ -37,7 +39,9 @@ describe('List Seller Products Use Case', () => {
         })
 
         expect(result).toBeRight()
-        expect(result.value?.products).toHaveLength(3)
+        if (result.isRight()) {
+            expect(result.value.products).toHaveLength(3)
+        }
     })
 
     it('should be able to list pagineted seller products', async () => {
@@ -61,6 +65,34 @@ describe('List Seller Products Use Case', () => {
         })
 
         expect(result.isRight()).toBe(true)
-        expect(result.value?.products).toHaveLength(2)
+        if (result.isRight()) {
+            expect(result.value.products).toHaveLength(2)
+        }
+    })
+
+    it('should not be able to list products if user does not exist', async () => {
+        const result = await sut.execute({
+            userId: 'non-existent-user',
+            page: 1
+        })
+
+        expect(result).toBeLeft()
+        expect(result.value).toBeInstanceOf(ResourceNotFoundError)
+    })
+
+    it('should not be able to list products if user is not a seller', async () => {
+        const user = await makeUser({
+            role: Role.fromString('client')
+        })
+
+        await inMemoryUsersRepository.create(user)
+
+        const result = await sut.execute({
+            userId: user.id.toString(),
+            page: 1
+        })
+
+        expect(result).toBeLeft()
+        expect(result.value).toBeInstanceOf(UserNotAllowedError)
     })
 })
