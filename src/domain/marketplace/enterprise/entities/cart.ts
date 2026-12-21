@@ -50,6 +50,10 @@ export class Cart extends AggregateRoot<CartProps> {
         }
     }
 
+    clear() {
+        this.items.update([])
+    }
+
     static create(props: Optional<CartProps, 'items'>, id?: UniqueEntityId) {
         return new Cart({
             ...props,
