@@ -2,6 +2,7 @@ import { Either, left, right } from "@/core/either";
 import { QuestionRepository } from "../repo/question-repository";
 import { ProductRepository } from "../repo/product-repository";
 import { ResourceNotFoundError } from "@/core/errors/resource-not-found-error";
+import { UserNotAllowedError } from "@/core/errors/user-not-allowed-error";
 import { Question } from "../../enterprise/entities/question";
 import { UniqueEntityId } from "@/core/unique-entity-id";
 
@@ -11,7 +12,7 @@ interface CreateQuestionUseCaseRequest {
     content: string;
 }
 
-type CreateQuestiontUseCaseResponse = Either<ResourceNotFoundError, {
+type CreateQuestiontUseCaseResponse = Either<ResourceNotFoundError | UserNotAllowedError, {
     question: Question
 }>
 
@@ -31,6 +32,10 @@ export class CreateQuestionUseCase {
 
         if (!product) {
             return left(new ResourceNotFoundError())
+        }
+
+        if (product.authorId.toString() === authorId) {
+            return left(new UserNotAllowedError())
         }
 
         const question = Question.create({
