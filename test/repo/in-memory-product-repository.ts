@@ -24,6 +24,24 @@ export class InMemoryProductsRepository implements ProductRepository {
         this.products[itemIndex] = product
     }
 
+    // Correção 4: implementação em memória das operações atômicas de estoque
+    async decrementStock(productId: string, quantity: number): Promise<boolean> {
+        const product = this.products.find(item => item.id.toString() === productId)
+        if (!product || product.stock < quantity) {
+            return false
+        }
+
+        product.stock -= quantity
+        return true
+    }
+
+    async incrementStock(productId: string, quantity: number): Promise<void> {
+        const product = this.products.find(item => item.id.toString() === productId)
+        if (product) {
+            product.stock += quantity
+        }
+    }
+
     async delete(product: string): Promise<void> {
         const productIndex = this.products.findIndex(item => item.id.toString() === product)
         this.products.splice(productIndex, 1)

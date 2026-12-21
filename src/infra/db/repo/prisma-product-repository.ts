@@ -26,6 +26,39 @@ export class PrismaProductRepository implements ProductRepository {
       })
     }
 
+    // Correção 4: decremento condicional atômico no banco (evita race condition e estoque negativo)
+    async decrementStock(productId: string, quantity: number): Promise<boolean> {
+      const result = await db.product.updateMany({
+        where: {
+          id: productId,
+          stock: {
+            gte: quantity,
+          },
+        },
+        data: {
+          stock: {
+            decrement: quantity,
+          },
+        },
+      })
+
+      return result.count > 0
+    }
+
+    // Correção 4: incremento atômico no banco para rollback seguro de estoque sem sobrescrever compras concorrentes
+    async incrementStock(productId: string, quantity: number): Promise<void> {
+      await db.product.update({
+        where: {
+          id: productId,
+        },
+        data: {
+          stock: {
+            increment: quantity,
+          },
+        },
+      })
+    }
+
     async create(product: Product): Promise<Product> {
         const createProduct = await db.product.create({
            data: {
