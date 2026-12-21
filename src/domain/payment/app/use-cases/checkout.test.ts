@@ -9,6 +9,7 @@ import { UniqueEntityId } from '@/core/unique-entity-id';
 import { ResourceNotFoundError } from '@/core/errors/resource-not-found-error';
 import { InsufficientStockError } from '@/core/errors/insufficient-stock-error';
 import { PriceMismatchError } from '@/core/errors/price-mismatch-error';
+import { PaymentConfigurationError } from '@/core/errors/payment-configuration-error';
 import { Cart } from '@/domain/marketplace/enterprise/entities/cart';
 import { CartProduct } from '@/domain/marketplace/enterprise/entities/cart-product';
 
@@ -299,5 +300,30 @@ describe('Checkout', () => {
 
         expect(product1.stock).toBe(10)
         expect(product2.stock).toBe(5)
+    })
+
+    it('should return PaymentConfigurationError, cancel order and restore stock when payment gateway has a configuration error', async () => {
+        const product = seedProduct(100, 10)
+        seedCart([{ productId: 'product-1', price: 100, quantity: 2 }])
+
+        vi.spyOn(paymentGateway, 'processPayment').mockRejectedValueOnce(
+            new PaymentConfigurationError()
+        )
+
+        const result = await sut.execute({
+            clientId: 'client-1',
+            paymentMethodId: 'pm_card_valid',
+        })
+
+        expect(result).toBeLeft()
+        if (result.isRight()) return
+
+        expect(result.value).toBeInstanceOf(PaymentConfigurationError)
+        expect(result.value.message).toBe(
+            'Payment processing failed due to a missing or invalid Stripe API key.'
+        )
+        expect(orderRepository.items).toHaveLength(1)
+        expect(orderRepository.items[0]['props'].status).toBe('CANCELED')
+        expect(product.stock).toBe(10)
     })
 })

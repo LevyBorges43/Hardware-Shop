@@ -9,6 +9,7 @@ import { PaymentDeclinedError } from "./payment-declined-error";
 import { InsufficientStockError } from "./insufficient-stock-error";
 import { PriceMismatchError } from "./price-mismatch-error";
 import { OrderNotPendingError } from "./order-not-pending-error";
+import { PaymentConfigurationError } from "./payment-configuration-error";
 
 export const errorStatusMap = new Map<Function, number>([
   [ResourceNotFoundError, 404],
@@ -22,4 +23,5 @@ export const errorStatusMap = new Map<Function, number>([
   [PaymentDeclinedError, 400],
   [InsufficientStockError, 400],
   [PriceMismatchError, 400],
+  [PaymentConfigurationError, 500],
 ]);

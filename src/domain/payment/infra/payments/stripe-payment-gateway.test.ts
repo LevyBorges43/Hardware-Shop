@@ -1,0 +1,49 @@
+import { describe, it, expect, vi } from 'vitest'
+import Stripe, { type Stripe as StripeClient } from 'stripe'
+import { StripePaymentGateway } from './stripe-payment-gateway'
+import { PaymentConfigurationError } from '@/core/errors/payment-configuration-error'
+
+describe('StripePaymentGateway', () => {
+    function makeStripeMock(createImpl: ReturnType<typeof vi.fn>) {
+        return {
+            paymentIntents: {
+                create: createImpl,
+            },
+        } as unknown as StripeClient
+    }
+
+    it('should throw PaymentConfigurationError when Stripe throws StripeAuthenticationError', async () => {
+        const createMock = vi.fn().mockRejectedValueOnce(
+            new Stripe.errors.StripeAuthenticationError({
+                message: 'Invalid API Key provided',
+                type: 'invalid_request_error',
+            })
+        )
+        const sut = new StripePaymentGateway(makeStripeMock(createMock))
+
+        await expect(
+            sut.processPayment(1000, 'pm_card_valid')
+        ).rejects.toBeInstanceOf(PaymentConfigurationError)
+    })
+
+    it('should throw PaymentConfigurationError when Stripe API key is missing', async () => {
+        const createMock = vi.fn().mockRejectedValueOnce(
+            new Error('Neither apiKey nor config.authenticator provided')
+        )
+        const sut = new StripePaymentGateway(makeStripeMock(createMock))
+
+        await expect(
+            sut.processPayment(1000, 'pm_card_valid')
+        ).rejects.toBeInstanceOf(PaymentConfigurationError)
+    })
+
+    it('should rethrow non-authentication errors from Stripe', async () => {
+        const genericError = new Error('Card declined')
+        const createMock = vi.fn().mockRejectedValueOnce(genericError)
+        const sut = new StripePaymentGateway(makeStripeMock(createMock))
+
+        await expect(
+            sut.processPayment(1000, 'pm_card_declined')
+        ).rejects.toBe(genericError)
+    })
+})

@@ -11,6 +11,7 @@ import { CartProduct } from "@/domain/marketplace/enterprise/entities/cart-produ
 import { ResourceNotFoundError } from "@/core/errors/resource-not-found-error";
 import { InsufficientStockError } from "@/core/errors/insufficient-stock-error";
 import { PriceMismatchError } from "@/core/errors/price-mismatch-error";
+import { PaymentConfigurationError } from "@/core/errors/payment-configuration-error";
 
 interface CheckoutUseCaseRequest {
     clientId: string;
@@ -18,7 +19,10 @@ interface CheckoutUseCaseRequest {
 }
 
 type CheckoutUseCaseResponse = Either<
-    ResourceNotFoundError | InsufficientStockError | PriceMismatchError,
+    | ResourceNotFoundError
+    | InsufficientStockError
+    | PriceMismatchError
+    | PaymentConfigurationError,
     { order: Order }
 >
 
@@ -106,6 +110,11 @@ export class CheckoutUseCase {
 
             order.cancel()
             await this.orderRepository.save(order)
+
+            if (error instanceof PaymentConfigurationError) {
+                return left(error)
+            }
+
             throw error
         }
     }
