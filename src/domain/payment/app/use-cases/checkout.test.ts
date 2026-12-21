@@ -10,6 +10,7 @@ import { ResourceNotFoundError } from '@/core/errors/resource-not-found-error';
 import { InsufficientStockError } from '@/core/errors/insufficient-stock-error';
 import { PriceMismatchError } from '@/core/errors/price-mismatch-error';
 import { PaymentConfigurationError } from '@/core/errors/payment-configuration-error';
+import { PaymentDeclinedError } from '@/core/errors/payment-declined-error';
 import { Cart } from '@/domain/marketplace/enterprise/entities/cart';
 import { CartProduct } from '@/domain/marketplace/enterprise/entities/cart-product';
 
@@ -165,20 +166,21 @@ describe('Checkout', () => {
         expect(orders[0].totalValue).toBe(200)
     })
 
-    it('should be able to create a CANCELED order and rethrow when payment fails', async () => {
+    it('should return PaymentDeclinedError and not persist orders when payment is declined', async () => {
         seedProduct(200, 10)
         seedCart([{ productId: 'product-1', price: 200, quantity: 1 }])
         paymentGateway.shouldFail = true
 
-        await expect(
-            sut.execute({
-                clientId: 'client-1',
-                paymentMethodId: 'pm_card_declined'
-            })
-        ).rejects.toThrow('Payment declined')
+        const result = await sut.execute({
+            clientId: 'client-1',
+            paymentMethodId: 'pm_card_declined'
+        })
 
-        expect(orderRepository.items).toHaveLength(1)
-        expect(orderRepository.items[0]['props'].status).toBe('CANCELED')
+        expect(result).toBeLeft()
+        if (result.isRight()) return
+
+        expect(result.value).toBeInstanceOf(PaymentDeclinedError)
+        expect(orderRepository.items).toHaveLength(0)
     })
 
     it('should be able to persist the order to the repository on success', async () => {
@@ -207,28 +209,25 @@ describe('Checkout', () => {
         expect(processSpy).toHaveBeenCalledWith(240, 'pm_test_123')
     })
 
-    it('should be able to create an order with PENDING status before payment is processed', async () => {
+    it('should only persist orders after payment succeeds', async () => {
         seedProduct(50, 10)
         seedCart([{ productId: 'product-1', price: 50, quantity: 1 }])
-        let capturedStatus: string | undefined
+        let ordersDuringPayment = -1
 
         vi.spyOn(paymentGateway, 'processPayment').mockImplementationOnce(
             async (_amount, _paymentMethodId) => {
-                // Inspect status right before payment resolves
-                capturedStatus = orderRepository.items[0]?.['props'].status
+                ordersDuringPayment = orderRepository.items.length
                 return { transactionId: 'txn_spy' }
             }
         )
 
-        // The order should be saved with PENDING status before payment is processed
         await sut.execute({
             clientId: 'client-1',
             paymentMethodId: 'pm_card_valid'
         })
 
-        // Check that it was 'PENDING' during processPayment
-        expect(capturedStatus).toBe('PENDING')
-        // And 'PENDING' after processPayment resolves
+        expect(ordersDuringPayment).toBe(0)
+        expect(orderRepository.items).toHaveLength(1)
         expect(orderRepository.items[0]['props'].status).toBe('PENDING')
     })
 
@@ -334,18 +333,20 @@ describe('Checkout', () => {
         ])
         paymentGateway.shouldFail = true
 
-        await expect(
-            sut.execute({
-                clientId: 'client-1',
-                paymentMethodId: 'pm_card_declined'
-            })
-        ).rejects.toThrow('Payment declined')
+        const result = await sut.execute({
+            clientId: 'client-1',
+            paymentMethodId: 'pm_card_declined'
+        })
 
+        expect(result).toBeLeft()
+        if (result.isRight()) return
+
+        expect(result.value).toBeInstanceOf(PaymentDeclinedError)
         expect(product1.stock).toBe(10)
         expect(product2.stock).toBe(5)
     })
 
-    it('should return PaymentConfigurationError, cancel order and restore stock when payment gateway has a configuration error', async () => {
+    it('should return PaymentConfigurationError and restore stock without persisting orders when payment gateway has a configuration error', async () => {
         const product = seedProduct(100, 10)
         seedCart([{ productId: 'product-1', price: 100, quantity: 2 }])
 
@@ -365,8 +366,93 @@ describe('Checkout', () => {
         expect(result.value.message).toBe(
             'Payment processing failed due to a missing or invalid Stripe API key.'
         )
-        expect(orderRepository.items).toHaveLength(1)
-        expect(orderRepository.items[0]['props'].status).toBe('CANCELED')
+        expect(orderRepository.items).toHaveLength(0)
         expect(product.stock).toBe(10)
+    })
+
+    it('should clear cart items when payment succeeds', async () => {
+        seedProduct(100, 10, 'product-1', 'Keyboard')
+        seedProduct(50, 5, 'product-2', 'Mouse')
+        seedCart([
+            { productId: 'product-1', name: 'Keyboard', price: 100, quantity: 2 },
+            { productId: 'product-2', name: 'Mouse', price: 50, quantity: 1 },
+        ])
+        const saveSpy = vi.spyOn(cartRepository, 'save')
+
+        const result = await sut.execute({
+            clientId: 'client-1',
+            paymentMethodId: 'pm_card_valid',
+        })
+
+        expect(result).toBeRight()
+        const cart = await cartRepository.findByExistingCart('client-1')
+        expect(cart?.items.getItems()).toHaveLength(0)
+        expect(saveSpy).toHaveBeenCalledOnce()
+    })
+
+    it('should keep cart items when payment fails', async () => {
+        seedProduct(100, 10, 'product-1', 'Keyboard')
+        seedCart([{ productId: 'product-1', name: 'Keyboard', price: 100, quantity: 2 }])
+        paymentGateway.shouldFail = true
+
+        const result = await sut.execute({
+            clientId: 'client-1',
+            paymentMethodId: 'pm_card_declined',
+        })
+
+        expect(result).toBeLeft()
+        const cart = await cartRepository.findByExistingCart('client-1')
+        expect(cart?.items.getItems()).toHaveLength(1)
+    })
+
+    it('should not cancel orders or rollback stock if clearing cart fails after payment succeeds', async () => {
+        const product = seedProduct(100, 10, 'product-1', 'Keyboard')
+        seedCart([{ productId: 'product-1', name: 'Keyboard', price: 100, quantity: 2 }])
+        vi.spyOn(cartRepository, 'save').mockRejectedValueOnce(new Error('DB error'))
+        const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
+
+        const result = await sut.execute({
+            clientId: 'client-1',
+            paymentMethodId: 'pm_card_valid',
+        })
+
+        expect(result).toBeRight()
+        expect(orderRepository.items).toHaveLength(1)
+        expect(orderRepository.items[0]['props'].status).toBe('PENDING')
+        expect(product.stock).toBe(8)
+        expect(consoleErrorSpy).toHaveBeenCalledOnce()
+        consoleErrorSpy.mockRestore()
+    })
+
+    it('should rollback already decremented stock if a concurrent checkout depletes stock mid-reservation', async () => {
+        const product1 = seedProduct(100, 10, 'product-1', 'Keyboard')
+        const product2 = seedProduct(50, 5, 'product-2', 'Mouse')
+        seedCart([
+            { productId: 'product-1', name: 'Keyboard', price: 100, quantity: 3 },
+            { productId: 'product-2', name: 'Mouse', price: 50, quantity: 2 },
+        ])
+        const processSpy = vi.spyOn(paymentGateway, 'processPayment')
+
+        const originalDecrement = productRepository.decrementStock.bind(productRepository)
+        vi.spyOn(productRepository, 'decrementStock').mockImplementation(async (productId, quantity) => {
+            if (productId === 'product-2') {
+                product2.stock = 1
+            }
+            return originalDecrement(productId, quantity)
+        })
+
+        const result = await sut.execute({
+            clientId: 'client-1',
+            paymentMethodId: 'pm_card_valid',
+        })
+
+        expect(result).toBeLeft()
+        if (result.isRight()) return
+
+        expect(result.value).toBeInstanceOf(InsufficientStockError)
+        expect(product1.stock).toBe(10)
+        expect(product2.stock).toBe(1)
+        expect(processSpy).not.toHaveBeenCalled()
+        expect(orderRepository.items).toHaveLength(0)
     })
 })

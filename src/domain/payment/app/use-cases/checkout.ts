@@ -1,17 +1,18 @@
-import { OrderRepository } from "../repo/order-repository";
-import { PaymentGateway } from "../gateways/payment-gateway";
-import { Order } from "../../enterprise/entities/order";
-import { OrderItem } from "../../enterprise/entities/order-item";
 import { Either, left, right } from "@/core/either";
-import { UniqueEntityId } from "@/core/unique-entity-id";
-import { ProductRepository } from "@/domain/marketplace/app/repo/product-repository";
-import { CartRepository } from "@/domain/marketplace/app/repo/cart-repository";
-import { Product } from "@/domain/marketplace/enterprise/entities/product";
-import { CartProduct } from "@/domain/marketplace/enterprise/entities/cart-product";
-import { ResourceNotFoundError } from "@/core/errors/resource-not-found-error";
 import { InsufficientStockError } from "@/core/errors/insufficient-stock-error";
-import { PriceMismatchError } from "@/core/errors/price-mismatch-error";
 import { PaymentConfigurationError } from "@/core/errors/payment-configuration-error";
+import { PaymentDeclinedError } from "@/core/errors/payment-declined-error";
+import { PriceMismatchError } from "@/core/errors/price-mismatch-error";
+import { ResourceNotFoundError } from "@/core/errors/resource-not-found-error";
+import { CartRepository } from "@/domain/marketplace/app/repo/cart-repository";
+import { ProductRepository } from "@/domain/marketplace/app/repo/product-repository";
+import { Cart } from "@/domain/marketplace/enterprise/entities/cart";
+import { Order } from "../../enterprise/entities/order";
+import { OrderSplitter } from "../../enterprise/services/order-splitter";
+import { PaymentGateway } from "../gateways/payment-gateway";
+import { OrderRepository } from "../repo/order-repository";
+import { CartCheckoutValidator } from "../services/cart-checkout-validator";
+import { StockReservationService } from "../services/stock-reservation-service";
 
 interface CheckoutUseCaseRequest {
     clientId: string;
@@ -22,17 +23,26 @@ type CheckoutUseCaseResponse = Either<
     | ResourceNotFoundError
     | InsufficientStockError
     | PriceMismatchError
-    | PaymentConfigurationError,
+    | PaymentConfigurationError
+    | PaymentDeclinedError,
     { orders: Order[] }
 >
 
 export class CheckoutUseCase {
+    private cartValidator: CartCheckoutValidator
+    private stockReservation: StockReservationService
+
     constructor(
         private orderRepository: OrderRepository,
         private paymentGateway: PaymentGateway,
-        private productRepository: ProductRepository,
-        private cartRepository: CartRepository
-    ) { }
+        productRepository: ProductRepository,
+        private cartRepository: CartRepository,
+        cartValidator?: CartCheckoutValidator,
+        stockReservation?: StockReservationService
+    ) {
+        this.cartValidator = cartValidator ?? new CartCheckoutValidator(productRepository)
+        this.stockReservation = stockReservation ?? new StockReservationService(productRepository)
+    }
 
     async execute({
         clientId,
@@ -44,99 +54,58 @@ export class CheckoutUseCase {
             return left(new ResourceNotFoundError())
         }
 
-        const validatedItems: { product: Product; cartItem: CartProduct }[] = []
+       const validationResult = await this.cartValidator.validate(cart.items.getItems())
 
-        for (const cartItem of cart.items.getItems()) {
-            const product = await this.productRepository.findById(
-                cartItem.productId.toString()
-            )
-
-            if (!product) {
-                return left(new ResourceNotFoundError())
-            }
-
-            if (product.stock < cartItem.quantity) {
-                return left(new InsufficientStockError(product.stock))
-            }
-
-            if (cartItem.price !== product.price) {
-                return left(new PriceMismatchError())
-            }
-
-            validatedItems.push({ product, cartItem })
+        if (validationResult.isLeft()) {
+            return left(validationResult.value)
         }
 
-        const itemsBySeller = new Map<string, OrderItem[]>()
+       const validatedItems = validationResult.value
 
-        for (const { product, cartItem } of validatedItems) {
-            const sellerId = product.authorId.toString()
-            const sellerItems = itemsBySeller.get(sellerId) ?? []
+       const { drafts, totalAmount } = OrderSplitter.splitBySeller(clientId, validatedItems)
 
-            sellerItems.push(
-                OrderItem.create({
-                    clientId: new UniqueEntityId(clientId),
-                    productId: product.id,
-                    productName: product.name,
-                    quantity: cartItem.quantity,
-                    price: product.price
-                })
-            )
-
-            itemsBySeller.set(sellerId, sellerItems)
+        const reservationResult = await this.stockReservation.reserve(
+            validatedItems.map(({ product, cartItem }) => ({
+                productId: product.id.toString(),
+                quantity: cartItem.quantity,
+            }))
+        )
+        if (reservationResult.isLeft()) {
+            return left(reservationResult.value)
         }
-
-        const orders: Order[] = []
-
-        for (const [sellerId, items] of Array.from(itemsBySeller.entries())) {
-            const order = Order.create({
-                sellerId: new UniqueEntityId(sellerId),
-                items,
-            })
-
-            await this.orderRepository.create(order)
-            orders.push(order)
-        }
-
-        const totalAmount = orders.reduce((acc, order) => acc + order.totalValue, 0)
-
-        const decrementedItems: { product: Product; quantity: number }[] = []
 
         try {
-            for (const { product, cartItem } of validatedItems) {
-                product.stock -= cartItem.quantity
-                await this.productRepository.save(product)
-                decrementedItems.push({ product, quantity: cartItem.quantity })
-            }
-
-            await this.paymentGateway.processPayment(
-                totalAmount,
-                paymentMethodId
-            );
-
-            for (const order of orders) {
-                await this.orderRepository.save(order)
-            }
-
-            return right({
-                orders
-            });
-
+            await this.paymentGateway.processPayment(totalAmount, paymentMethodId)
         } catch (error) {
-            for (const { product, quantity } of decrementedItems) {
-                product.stock += quantity
-                await this.productRepository.save(product)
-            }
+            await this.stockReservation.release(reservationResult.value)
 
-            for (const order of orders) {
-                order.cancel()
-                await this.orderRepository.save(order)
-            }
-
-            if (error instanceof PaymentConfigurationError) {
+            if (
+                error instanceof PaymentDeclinedError ||
+                error instanceof PaymentConfigurationError
+            ) {
                 return left(error)
             }
 
             throw error
+        }
+
+      const orders = OrderSplitter.buildOrders(drafts)
+
+        for (const order of orders) {
+            await this.orderRepository.create(order)
+        }
+
+        await this.clearCartSafely(cart)
+
+        return right({ orders })
+    }
+
+    private async clearCartSafely(cart: Cart): Promise<void> {
+        try {
+            cart.clear()
+            await this.cartRepository.save(cart)
+        } catch (error) {
+            console.error('Failed to clear cart after successful checkout:', error)
         }
     }
 }
