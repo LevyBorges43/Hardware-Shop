@@ -2,10 +2,8 @@ import { describe, it, expect, beforeEach } from 'vitest'
 import { ApproveOrderUseCase } from './approve-order'
 import { InMemoryOrderRepository } from '../../../../../test/repo/in-memory-order-repository'
 import { InMemoryUsersRepository } from '../../../../../test/repo/in-memory-users-repository'
-import { InMemoryProductsRepository } from '../../../../../test/repo/in-memory-product-repository'
 import { makeOrder } from '../../../../../test/factories/make-order'
 import { makeOrderItem } from '../../../../../test/factories/make-order-item'
-import { makeProduct } from '../../../../../test/factories/makeProduct'
 import { makeUser } from '../../../../../test/factories/makeUser'
 import { Role } from '@/domain/marketplace/enterprise/value-objects/role'
 import { ResourceNotFoundError } from '@/core/errors/resource-not-found-error'
@@ -16,17 +14,14 @@ import { OrderNotPendingError } from '@/core/errors/order-not-pending-error'
 describe('Approve Order Use Case', () => {
     let orderRepository: InMemoryOrderRepository
     let usersRepository: InMemoryUsersRepository
-    let productRepository: InMemoryProductsRepository
     let sut: ApproveOrderUseCase
 
     beforeEach(() => {
         orderRepository = new InMemoryOrderRepository()
         usersRepository = new InMemoryUsersRepository()
-        productRepository = new InMemoryProductsRepository()
         sut = new ApproveOrderUseCase(
             orderRepository,
             usersRepository,
-            productRepository,
         )
     })
 
@@ -36,17 +31,9 @@ describe('Approve Order Use Case', () => {
         })
         await usersRepository.create(seller)
 
-        const product = makeProduct({
-            authorId: seller.id,
-        })
-        await productRepository.create(product)
-
         const order = makeOrder({
-            items: [
-                makeOrderItem({
-                    productId: product.id,
-                }),
-            ],
+            sellerId: seller.id,
+            items: [makeOrderItem()],
         })
         orderRepository.items.push(order)
 
@@ -83,16 +70,7 @@ describe('Approve Order Use Case', () => {
         })
         await usersRepository.create(client)
 
-        const product = makeProduct()
-        await productRepository.create(product)
-
-        const order = makeOrder({
-            items: [
-                makeOrderItem({
-                    productId: product.id,
-                }),
-            ],
-        })
+        const order = makeOrder()
         orderRepository.items.push(order)
 
         const result = await sut.execute({
@@ -119,7 +97,7 @@ describe('Approve Order Use Case', () => {
         expect(result.value).toBeInstanceOf(ResourceNotFoundError)
     })
 
-    it('should not be able to approve an order for a product of another seller', async () => {
+    it('should not be able to approve an order belonging to another seller', async () => {
         const seller = await makeUser({
             role: Role.fromString('seller'),
         })
@@ -131,17 +109,8 @@ describe('Approve Order Use Case', () => {
         })
         await usersRepository.create(anotherSeller)
 
-        const product = makeProduct({
-            authorId: anotherSeller.id,
-        })
-        await productRepository.create(product)
-
         const order = makeOrder({
-            items: [
-                makeOrderItem({
-                    productId: product.id,
-                }),
-            ],
+            sellerId: anotherSeller.id,
         })
         orderRepository.items.push(order)
 
@@ -160,17 +129,8 @@ describe('Approve Order Use Case', () => {
         })
         await usersRepository.create(seller)
 
-        const product = makeProduct({
-            authorId: seller.id,
-        })
-        await productRepository.create(product)
-
         const order = makeOrder({
-            items: [
-                makeOrderItem({
-                    productId: product.id,
-                }),
-            ],
+            sellerId: seller.id,
             status: 'CANCELED',
         })
         orderRepository.items.push(order)

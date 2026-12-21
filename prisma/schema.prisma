@@ -31,6 +31,7 @@ model User {
   cart      Cart?
   notifications Notification[]
   orderItems OrderItem[]
+  sellerOrders Order[] @relation("SellerOrders")
 }
 
 model Attachment {
@@ -152,9 +153,11 @@ enum OrderStatus {
 
 model Order {
   id        String      @id @default(uuid())
+  sellerId  String
   status    OrderStatus @default(PENDING)
   createdAt DateTime    @default(now())
 
+  seller    User        @relation("SellerOrders", fields: [sellerId], references: [id], onDelete: Cascade)
   items     OrderItem[]
 }
 

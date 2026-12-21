@@ -2,11 +2,9 @@ import { describe, it, expect, beforeEach } from 'vitest'
 import { RejectOrderUseCase } from './reject-order'
 import { InMemoryOrderRepository } from '../../../../../test/repo/in-memory-order-repository'
 import { InMemoryUsersRepository } from '../../../../../test/repo/in-memory-users-repository'
-import { InMemoryProductsRepository } from '../../../../../test/repo/in-memory-product-repository'
 import { makeOrder } from '../../../../../test/factories/make-order'
 import { makeOrderItem } from '../../../../../test/factories/make-order-item'
 import { makeUser } from '../../../../../test/factories/makeUser'
-import { makeProduct } from '../../../../../test/factories/makeProduct'
 import { ResourceDoesNotBelongError } from '@/core/errors/resource-does-not-belong-error'
 import { ResourceNotFoundError } from '@/core/errors/resource-not-found-error'
 import { OrderNotPendingError } from '@/core/errors/order-not-pending-error'
@@ -15,14 +13,12 @@ import { Role } from '@/domain/marketplace/enterprise/value-objects/role'
 describe('Reject Order Use Case', () => {
     let orderRepository: InMemoryOrderRepository
     let usersRepository: InMemoryUsersRepository
-    let productRepository: InMemoryProductsRepository
     let sut: RejectOrderUseCase
 
     beforeEach(() => {
         orderRepository = new InMemoryOrderRepository()
         usersRepository = new InMemoryUsersRepository()
-        productRepository = new InMemoryProductsRepository()
-        sut = new RejectOrderUseCase(orderRepository, usersRepository, productRepository)
+        sut = new RejectOrderUseCase(orderRepository, usersRepository)
     })
 
     it('should be able to reject an order as the client who placed it', async () => {
@@ -48,15 +44,12 @@ describe('Reject Order Use Case', () => {
         }
     })
 
-    it('should be able to reject an order as the seller who owns the product', async () => {
+    it('should be able to reject an order as the seller who owns the order', async () => {
         const seller = await makeUser({ role: Role.fromString('seller') })
         await usersRepository.create(seller)
 
-        const product = makeProduct({ authorId: seller.id })
-        await productRepository.create(product)
-
         const order = makeOrder({
-            items: [makeOrderItem({ productId: product.id })],
+            sellerId: seller.id,
         })
         orderRepository.items.push(order)
 

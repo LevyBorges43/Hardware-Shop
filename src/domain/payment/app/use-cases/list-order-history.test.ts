@@ -16,6 +16,7 @@ describe('List Order History', () => {
 
     it('should be able to list order history for a specific client', async () => {
         const order1 = Order.create({
+            sellerId: new UniqueEntityId('seller-1'),
             items: [
                 OrderItem.create({
                     clientId: new UniqueEntityId('client-1'),
@@ -28,6 +29,7 @@ describe('List Order History', () => {
         })
 
         const order2 = Order.create({
+            sellerId: new UniqueEntityId('seller-1'),
             items: [
                 OrderItem.create({
                     clientId: new UniqueEntityId('client-1'),
@@ -40,6 +42,7 @@ describe('List Order History', () => {
         })
 
         const order3 = Order.create({
+            sellerId: new UniqueEntityId('seller-1'),
             items: [
                 OrderItem.create({
                     clientId: new UniqueEntityId('client-2'),

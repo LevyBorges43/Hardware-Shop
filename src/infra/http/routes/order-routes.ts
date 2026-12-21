@@ -10,6 +10,7 @@ import { listOrderConfirmedBySellerController } from "../controller/list-order-c
 
 const orderSchemaProperties = {
   id: { type: "string", format: "uuid", example: "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d" },
+  sellerId: { type: "string", format: "uuid", example: "7c9e6679-7425-40de-944b-e07fc1f90ae7" },
   status: { type: "string", enum: ["PENDING", "CONFIRMED", "CANCELED"], example: "PENDING" },
   totalValue: { type: "number", example: 450000 },
   createdAt: { type: "string", format: "date-time" },
@@ -48,12 +49,15 @@ export function orderRoutes(app: FastifyInstance) {
         },
         response: {
           201: {
-            description: "Pedido criado e pagamento processado com sucesso",
+            description: "Pedidos criados (um por vendedor) e pagamento processado com sucesso",
             type: "object",
             properties: {
-              order: {
-                type: "object",
-                properties: orderSchemaProperties,
+              orders: {
+                type: "array",
+                items: {
+                  type: "object",
+                  properties: orderSchemaProperties,
+                },
               },
             },
           },

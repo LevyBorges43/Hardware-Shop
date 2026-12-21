@@ -17,7 +17,7 @@ export function registerNotificationSubscribers() {
 
   new OnQuestionCreated(productRepository, sendNotificationUseCase);
   new OnAnswerQuestionCreated(questionRepository, sendNotificationUseCase);
-  new OnOrderCreated(orderRepository, productRepository, sendNotificationUseCase);
+  new OnOrderCreated(orderRepository, sendNotificationUseCase);
 }
 
 export { outboxRelay };

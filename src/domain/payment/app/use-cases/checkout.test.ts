@@ -20,9 +20,15 @@ describe('Checkout', () => {
     let cartRepository: InMemoryCartRepository
     let sut: CheckoutUseCase
 
-    function seedProduct(price: number, stock = 10, id = 'product-1', name = 'Sample Product') {
+    function seedProduct(
+        price: number,
+        stock = 10,
+        id = 'product-1',
+        name = 'Sample Product',
+        authorId = 'seller-1'
+    ) {
         const product = makeProduct(
-            { price, stock, name },
+            { price, stock, name, authorId: new UniqueEntityId(authorId) },
             new UniqueEntityId(id)
         )
         productRepository.products.push(product)
@@ -74,11 +80,12 @@ describe('Checkout', () => {
 
         expect(result).toBeRight()
         if (result.isLeft()) return
-        const { order } = result.value
+        const { orders } = result.value
 
-        expect(order).toBeDefined()
-        expect(order['props'].status).toBe('PENDING')
-        expect(order.items[0].price).toBe(100)
+        expect(orders).toHaveLength(1)
+        expect(orders[0].sellerId.toString()).toBe('seller-1')
+        expect(orders[0]['props'].status).toBe('PENDING')
+        expect(orders[0].items[0].price).toBe(100)
         expect(orderRepository.items).toHaveLength(1)
         expect(orderRepository.items[0]['props'].status).toBe('PENDING')
     })
@@ -98,10 +105,46 @@ describe('Checkout', () => {
 
         expect(result).toBeRight()
         if (result.isLeft()) return
-        const { order } = result.value
+        const { orders } = result.value
 
-        expect(order.items).toHaveLength(2)
-        expect(order.totalValue).toBe(350)
+        expect(orders).toHaveLength(1)
+        expect(orders[0].items).toHaveLength(2)
+        expect(orders[0].totalValue).toBe(350)
+        expect(product1.stock).toBe(8)
+        expect(product2.stock).toBe(2)
+    })
+
+    it('should split checkout into one order per seller when cart has products from multiple sellers', async () => {
+        const product1 = seedProduct(100, 10, 'product-1', 'Keyboard', 'seller-1')
+        const product2 = seedProduct(50, 5, 'product-2', 'Mouse', 'seller-2')
+        const processSpy = vi.spyOn(paymentGateway, 'processPayment')
+
+        seedCart([
+            { productId: 'product-1', name: 'Keyboard', price: 100, quantity: 2 },
+            { productId: 'product-2', name: 'Mouse', price: 50, quantity: 3 },
+        ])
+
+        const result = await sut.execute({
+            clientId: 'client-1',
+            paymentMethodId: 'pm_card_valid',
+        })
+
+        expect(result).toBeRight()
+        if (result.isLeft()) return
+        const { orders } = result.value
+
+        expect(orders).toHaveLength(2)
+        expect(orderRepository.items).toHaveLength(2)
+        expect(processSpy).toHaveBeenCalledOnce()
+        expect(processSpy).toHaveBeenCalledWith(350, 'pm_card_valid')
+
+        const seller1Order = orders.find((o) => o.sellerId.toString() === 'seller-1')
+        const seller2Order = orders.find((o) => o.sellerId.toString() === 'seller-2')
+
+        expect(seller1Order?.items).toHaveLength(1)
+        expect(seller1Order?.totalValue).toBe(200)
+        expect(seller2Order?.items).toHaveLength(1)
+        expect(seller2Order?.totalValue).toBe(150)
         expect(product1.stock).toBe(8)
         expect(product2.stock).toBe(2)
     })
@@ -117,9 +160,9 @@ describe('Checkout', () => {
 
         expect(result).toBeRight()
         if (result.isLeft()) return
-        const { order } = result.value
+        const { orders } = result.value
 
-        expect(order.totalValue).toBe(200)
+        expect(orders[0].totalValue).toBe(200)
     })
 
     it('should be able to create a CANCELED order and rethrow when payment fails', async () => {

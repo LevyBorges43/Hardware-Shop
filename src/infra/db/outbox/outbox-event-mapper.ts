@@ -52,6 +52,7 @@ export class OutboxEventMapper {
         eventType: OrderCreatedEvent.name,
         payload: {
           id: event.order.id.toString(),
+          sellerId: event.order.sellerId.toString(),
           status: event.order.status,
           createdAt: event.order.createdAt?.toISOString(),
           items: event.order.items.map((item) => ({
@@ -123,6 +124,7 @@ export class OutboxEventMapper {
 
       const order = Order.create(
         {
+          sellerId: new UniqueEntityId(payload.sellerId),
           items,
           status: payload.status,
           createdAt: payload.createdAt ? new Date(payload.createdAt) : undefined,

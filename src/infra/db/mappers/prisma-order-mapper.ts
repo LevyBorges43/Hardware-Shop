@@ -27,6 +27,7 @@ export class PrismaOrderMapper {
 
     return Order.create(
       {
+        sellerId: new UniqueEntityId(raw.sellerId),
         items,
         status: raw.status as "PENDING" | "CONFIRMED" | "CANCELED",
         createdAt: raw.createdAt,
@@ -38,6 +39,7 @@ export class PrismaOrderMapper {
   static toPrisma(order: Order) {
     return {
       id: order.id.toString(),
+      sellerId: order.sellerId.toString(),
       status: order.status,
       createdAt: order.createdAt,
     };

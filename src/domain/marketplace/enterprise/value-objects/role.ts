@@ -9,6 +9,14 @@ export class Role {
     Object.freeze(this);
   }
 
+  public isSeller(): boolean {
+    return this.value === Role.Seller.value;
+  }
+
+  public isClient(): boolean {
+    return this.value === Role.Client.value;
+  }
+
   public static fromString(roleReceived: string) {
     const role = roleReceived.toLowerCase();
     if (role === "client") {

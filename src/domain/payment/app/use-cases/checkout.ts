@@ -23,7 +23,7 @@ type CheckoutUseCaseResponse = Either<
     | InsufficientStockError
     | PriceMismatchError
     | PaymentConfigurationError,
-    { order: Order }
+    { orders: Order[] }
 >
 
 export class CheckoutUseCase {
@@ -66,21 +66,38 @@ export class CheckoutUseCase {
             validatedItems.push({ product, cartItem })
         }
 
-        const orderItems = validatedItems.map(({ product, cartItem }) =>
-            OrderItem.create({
-                clientId: new UniqueEntityId(clientId),
-                productId: product.id,
-                productName: product.name,
-                quantity: cartItem.quantity,
-                price: product.price
+        const itemsBySeller = new Map<string, OrderItem[]>()
+
+        for (const { product, cartItem } of validatedItems) {
+            const sellerId = product.authorId.toString()
+            const sellerItems = itemsBySeller.get(sellerId) ?? []
+
+            sellerItems.push(
+                OrderItem.create({
+                    clientId: new UniqueEntityId(clientId),
+                    productId: product.id,
+                    productName: product.name,
+                    quantity: cartItem.quantity,
+                    price: product.price
+                })
+            )
+
+            itemsBySeller.set(sellerId, sellerItems)
+        }
+
+        const orders: Order[] = []
+
+        for (const [sellerId, items] of Array.from(itemsBySeller.entries())) {
+            const order = Order.create({
+                sellerId: new UniqueEntityId(sellerId),
+                items,
             })
-        )
 
-        const order = Order.create({
-            items: orderItems,
-        })
+            await this.orderRepository.create(order)
+            orders.push(order)
+        }
 
-        await this.orderRepository.create(order)
+        const totalAmount = orders.reduce((acc, order) => acc + order.totalValue, 0)
 
         const decrementedItems: { product: Product; quantity: number }[] = []
 
@@ -92,14 +109,16 @@ export class CheckoutUseCase {
             }
 
             await this.paymentGateway.processPayment(
-                order.totalValue,
+                totalAmount,
                 paymentMethodId
             );
 
-            await this.orderRepository.save(order)
+            for (const order of orders) {
+                await this.orderRepository.save(order)
+            }
 
             return right({
-                order
+                orders
             });
 
         } catch (error) {
@@ -108,8 +127,10 @@ export class CheckoutUseCase {
                 await this.productRepository.save(product)
             }
 
-            order.cancel()
-            await this.orderRepository.save(order)
+            for (const order of orders) {
+                order.cancel()
+                await this.orderRepository.save(order)
+            }
 
             if (error instanceof PaymentConfigurationError) {
                 return left(error)

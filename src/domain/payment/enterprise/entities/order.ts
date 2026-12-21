@@ -4,12 +4,17 @@ import { OrderItem } from "./order-item";
 import { OrderCreatedEvent } from "../events/order-created-event";
 
 export interface OrderProps {
+    sellerId: UniqueEntityId;
     items: OrderItem[];
     status?: 'PENDING' | 'CONFIRMED' | 'CANCELED';
     createdAt?: Date;
 }
 
 export class Order extends AggregateRoot<OrderProps> {
+    get sellerId() {
+        return this.props.sellerId
+    }
+
     get items() {
         return this.props.items
     }
@@ -34,6 +39,10 @@ export class Order extends AggregateRoot<OrderProps> {
 
     get createdAt() {
         return this.props.createdAt
+    }
+
+    isPending() {
+        return this.props.status === 'PENDING'
     }
 
     cancel() {

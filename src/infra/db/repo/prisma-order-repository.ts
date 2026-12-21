@@ -161,13 +161,7 @@ export class PrismaOrderRepository implements OrderRepository {
     const orders = await db.order.findMany({
       where: {
         status: "CONFIRMED",
-        items: {
-          some: {
-            product: {
-              authorId: sellerId,
-            },
-          },
-        },
+        sellerId,
       },
       include: {
         items: true,
@@ -184,13 +178,7 @@ export class PrismaOrderRepository implements OrderRepository {
     const orders = await db.order.findMany({
       where: {
         status: "PENDING",
-        items: {
-          some: {
-            product: {
-              authorId: sellerId,
-            },
-          },
-        },
+        sellerId,
       },
       include: {
         items: true,

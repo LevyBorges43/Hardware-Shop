@@ -14,6 +14,7 @@ describe("OrderPresenter", () => {
       price: 2500,
     });
     const order = makeOrder({
+      sellerId: new UniqueEntityId("seller-1"),
       status: "PENDING",
       createdAt: new Date("2026-08-25T12:00:00Z"),
       items: [item],
@@ -23,6 +24,7 @@ describe("OrderPresenter", () => {
 
     expect(httpResponse).toEqual({
       id: order.id.toString(),
+      sellerId: "seller-1",
       status: "PENDING",
       totalValue: 5000,
       createdAt: new Date("2026-08-25T12:00:00Z").toISOString(),

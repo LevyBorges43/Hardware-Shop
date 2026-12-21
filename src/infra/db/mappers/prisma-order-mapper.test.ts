@@ -7,6 +7,7 @@ import { UniqueEntityId } from "@/core/unique-entity-id";
 describe("PrismaOrderMapper", () => {
   it("should map domain Order to Prisma Order object", () => {
     const order = makeOrder({
+      sellerId: new UniqueEntityId("seller-1"),
       status: "PENDING",
       createdAt: new Date("2026-08-25T10:00:00Z"),
     });
@@ -15,6 +16,7 @@ describe("PrismaOrderMapper", () => {
 
     expect(prismaOrder).toEqual({
       id: order.id.toString(),
+      sellerId: "seller-1",
       status: "PENDING",
       createdAt: new Date("2026-08-25T10:00:00Z"),
     });
@@ -23,6 +25,7 @@ describe("PrismaOrderMapper", () => {
   it("should map raw Prisma Order with items to domain Order entity", () => {
     const raw = {
       id: "order-1",
+      sellerId: "seller-1",
       status: "CONFIRMED" as const,
       createdAt: new Date("2026-08-25T10:00:00Z"),
       items: [
@@ -41,6 +44,7 @@ describe("PrismaOrderMapper", () => {
     const order = PrismaOrderMapper.toDomain(raw);
 
     expect(order.id.toString()).toBe("order-1");
+    expect(order.sellerId.toString()).toBe("seller-1");
     expect(order.status).toBe("CONFIRMED");
     expect(order.createdAt).toEqual(new Date("2026-08-25T10:00:00Z"));
     expect(order.items).toHaveLength(1);

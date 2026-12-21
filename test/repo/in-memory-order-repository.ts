@@ -56,32 +56,16 @@ export class InMemoryOrderRepository implements OrderRepository {
     }
 
     async findManyConfirmedOrdersBySellerId(sellerId: string): Promise<Order[]> {
-        if (!this.productRepository) {
-            return [];
-        }
-
-        const sellerProductIds = this.productRepository.products
-            .filter((product) => product.authorId.toString() === sellerId)
-            .map((product) => product.id.toString());
-
         return this.items.filter((order) =>
             order.status === 'CONFIRMED' &&
-            order.items.some((item) => sellerProductIds.includes(item.productId.toString()))
+            order.sellerId.toString() === sellerId
         );
     }
 
     async findManyPendingOrdersBySellerId(sellerId: string): Promise<Order[]> {
-        if (!this.productRepository) {
-            return [];
-        }
-
-        const sellerProductIds = this.productRepository.products
-            .filter((product) => product.authorId.toString() === sellerId)
-            .map((product) => product.id.toString());
-
         return this.items.filter((order) =>
             order.status === 'PENDING' &&
-            order.items.some((item) => sellerProductIds.includes(item.productId.toString()))
+            order.sellerId.toString() === sellerId
         );
     }
 }

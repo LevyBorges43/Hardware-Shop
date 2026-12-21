@@ -2,7 +2,6 @@ import { OrderRepository } from "../repo/order-repository";
 import { Either, left, right } from "@/core/either";
 import { Order } from "../../enterprise/entities/order";
 import { UsersRepository } from "@/domain/marketplace/app/repo/users-repository";
-import { ProductRepository } from "@/domain/marketplace/app/repo/product-repository";
 import { ResourceNotFoundError } from "@/core/errors/resource-not-found-error";
 import { UserNotAllowedError } from "@/core/errors/user-not-allowed-error";
 import { ResourceDoesNotBelongError } from "@/core/errors/resource-does-not-belong-error";
@@ -25,7 +24,6 @@ export class ApproveOrderUseCase {
     constructor(
         private orderRepository: OrderRepository,
         private usersRepository: UsersRepository,
-        private productRepository: ProductRepository,
     ) {}
 
     async execute({
@@ -38,7 +36,7 @@ export class ApproveOrderUseCase {
             return left(new ResourceNotFoundError())
         }
 
-        if (user.role.value !== 'Seller') {
+        if (!user.role.isSeller()) {
             return left(new UserNotAllowedError())
         }
 
@@ -48,23 +46,11 @@ export class ApproveOrderUseCase {
             return left(new ResourceNotFoundError())
         }
 
-        if (order.items.length === 0) {
+        if (!order.sellerId.equals(user.id)) {
             return left(new ResourceDoesNotBelongError())
         }
 
-        for (const item of order.items) {
-            const product = await this.productRepository.findById(item.productId.toString())
-
-            if (!product) {
-                return left(new ResourceNotFoundError())
-            }
-
-            if (product.authorId.toString() !== user.id.toString()) {
-                return left(new ResourceDoesNotBelongError())
-            }
-        }
-
-        if (order.status !== 'PENDING') {
+        if (!order.isPending()) {
             return left(new OrderNotPendingError('Only pending orders can be approved.'))
         }
 

@@ -27,6 +27,7 @@ describe('List Pending Orders By Seller', () => {
         await productRepository.create(product2)
 
         const pendingOrder1 = Order.create({
+            sellerId,
             items: [
                 OrderItem.create({
                     clientId: new UniqueEntityId('client-1'),
@@ -39,6 +40,7 @@ describe('List Pending Orders By Seller', () => {
         })
 
         const pendingOrder2 = Order.create({
+            sellerId,
             items: [
                 OrderItem.create({
                     clientId: new UniqueEntityId('client-2'),
@@ -67,6 +69,7 @@ describe('List Pending Orders By Seller', () => {
         await productRepository.create(product)
 
         const pendingOrder = Order.create({
+            sellerId,
             items: [
                 OrderItem.create({
                     clientId: new UniqueEntityId('client-1'),
@@ -79,6 +82,7 @@ describe('List Pending Orders By Seller', () => {
         })
 
         const confirmedOrder = Order.create({
+            sellerId,
             items: [
                 OrderItem.create({
                     clientId: new UniqueEntityId('client-2'),
@@ -92,6 +96,7 @@ describe('List Pending Orders By Seller', () => {
         })
 
         const canceledOrder = Order.create({
+            sellerId,
             items: [
                 OrderItem.create({
                     clientId: new UniqueEntityId('client-3'),
@@ -124,6 +129,7 @@ describe('List Pending Orders By Seller', () => {
         }
 
         const pendingOrder = Order.create({
+            sellerId,
             items: [
                 OrderItem.create({
                     clientId: new UniqueEntityId('client-1'),
@@ -152,6 +158,7 @@ describe('List Pending Orders By Seller', () => {
         await productRepository.create(productOtherSeller)
 
         const pendingOrder = Order.create({
+            sellerId: new UniqueEntityId('seller-2'),
             items: [
                 OrderItem.create({
                     clientId: new UniqueEntityId('client-1'),

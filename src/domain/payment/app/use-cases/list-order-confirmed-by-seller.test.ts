@@ -27,6 +27,7 @@ describe('List Confirmed Orders By Seller', () => {
         await productRepository.create(product2)
 
         const confirmedOrder1 = Order.create({
+            sellerId,
             items: [
                 OrderItem.create({
                     clientId: new UniqueEntityId('client-1'),
@@ -40,6 +41,7 @@ describe('List Confirmed Orders By Seller', () => {
         })
 
         const confirmedOrder2 = Order.create({
+            sellerId,
             items: [
                 OrderItem.create({
                     clientId: new UniqueEntityId('client-2'),
@@ -70,6 +72,7 @@ describe('List Confirmed Orders By Seller', () => {
 
 
         const pendingOrder = Order.create({
+            sellerId,
             items: [
                 OrderItem.create({
                     clientId: new UniqueEntityId('client-2'),
@@ -83,6 +86,7 @@ describe('List Confirmed Orders By Seller', () => {
         })
 
         const canceledOrder = Order.create({
+            sellerId,
             items: [
                 OrderItem.create({
                     clientId: new UniqueEntityId('client-3'),
@@ -96,6 +100,7 @@ describe('List Confirmed Orders By Seller', () => {
         })
 
         const confirmedOrder = Order.create({
+            sellerId,
             items: [
                 OrderItem.create({
                     clientId: new UniqueEntityId('client-4'),
@@ -128,6 +133,7 @@ describe('List Confirmed Orders By Seller', () => {
         }
 
         const confirmedOrder = Order.create({
+            sellerId,
             items: [
                 OrderItem.create({
                     clientId: new UniqueEntityId('client-1'),
@@ -157,6 +163,7 @@ describe('List Confirmed Orders By Seller', () => {
         await productRepository.create(productOtherSeller)
 
         const confirmedOrder = Order.create({
+            sellerId: new UniqueEntityId('seller-2'),
             items: [
                 OrderItem.create({
                     clientId: new UniqueEntityId('client-1'),

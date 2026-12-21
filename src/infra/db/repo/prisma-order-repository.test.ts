@@ -22,11 +22,13 @@ describe("PrismaOrderRepository", () => {
       price: 15000,
     });
     const order = makeOrder({
+      sellerId: new UniqueEntityId("seller-1"),
       items: [item],
     });
 
     const createSpy = vi.fn().mockResolvedValue({
       id: order.id.toString(),
+      sellerId: "seller-1",
       status: "PENDING",
       createdAt: order.createdAt,
     });
@@ -47,6 +49,7 @@ describe("PrismaOrderRepository", () => {
     expect(createSpy).toHaveBeenCalledWith({
       data: {
         id: order.id.toString(),
+        sellerId: "seller-1",
         status: "PENDING",
         createdAt: order.createdAt,
         items: {

@@ -56,6 +56,7 @@ describe("OutboxEventMapper", () => {
       price: 15000,
     });
     const order = makeOrder({
+      sellerId: new UniqueEntityId("seller-1"),
       items: [item],
     });
     const event = new OrderCreatedEvent(order);
@@ -65,6 +66,7 @@ describe("OutboxEventMapper", () => {
     expect(outboxData.aggregateId).toBe(order.id.toString());
     expect(outboxData.eventType).toBe("OrderCreatedEvent");
     expect(outboxData.payload.id).toBe(order.id.toString());
+    expect(outboxData.payload.sellerId).toBe("seller-1");
     expect(outboxData.payload.status).toBe("PENDING");
     expect(outboxData.payload.items).toHaveLength(1);
     expect(outboxData.payload.items[0].productName).toBe("RTX 4090");
@@ -127,6 +129,7 @@ describe("OutboxEventMapper", () => {
       eventType: "OrderCreatedEvent",
       payload: {
         id: "order-1",
+        sellerId: "seller-1",
         status: "PENDING",
         createdAt: new Date("2026-08-15T18:00:00Z").toISOString(),
         items: [
@@ -148,6 +151,7 @@ describe("OutboxEventMapper", () => {
 
     expect(domainEvent).toBeInstanceOf(OrderCreatedEvent);
     expect(domainEvent.order.id.toString()).toBe("order-1");
+    expect(domainEvent.order.sellerId.toString()).toBe("seller-1");
     expect(domainEvent.order.status).toBe("PENDING");
     expect(domainEvent.order.items).toHaveLength(1);
     expect(domainEvent.order.items[0].productName).toBe("RTX 4090");

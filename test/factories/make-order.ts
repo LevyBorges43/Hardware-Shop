@@ -8,6 +8,7 @@ export function makeOrder(
 ) {
     const order = Order.create(
         {
+            sellerId: override.sellerId ?? new UniqueEntityId(),
             items: override.items ?? [makeOrderItem()],
             ...override,
         },

@@ -4,6 +4,7 @@ export class OrderPresenter {
   static toHTTP(order: Order) {
     return {
       id: order.id.toString(),
+      sellerId: order.sellerId.toString(),
       status: order.status,
       totalValue: order.totalValue,
       createdAt: order.createdAt?.toISOString(),
