@@ -1,5 +1,6 @@
 import { PaymentGateway } from "../../app/gateways/payment-gateway";
 import { PaymentConfigurationError } from "@/core/errors/payment-configuration-error";
+import { PaymentDeclinedError } from "@/core/errors/payment-declined-error";
 import Stripe, { type Stripe as StripeClient } from "stripe";
 
 export class StripePaymentGateway implements PaymentGateway {
@@ -15,7 +16,7 @@ export class StripePaymentGateway implements PaymentGateway {
             })
 
             if (paymentIntent.status !== 'succeeded') {
-                throw new Error('Payment processing failed.')
+                throw new PaymentDeclinedError()
             }
 
             return {
@@ -27,6 +28,10 @@ export class StripePaymentGateway implements PaymentGateway {
                 (error instanceof Error && /api\s?key/i.test(error.message))
             ) {
                 throw new PaymentConfigurationError()
+            }
+
+            if (error instanceof Stripe.errors.StripeCardError) {
+                throw new PaymentDeclinedError(error.message)
             }
 
             throw error

@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from 'vitest'
 import Stripe, { type Stripe as StripeClient } from 'stripe'
 import { StripePaymentGateway } from './stripe-payment-gateway'
 import { PaymentConfigurationError } from '@/core/errors/payment-configuration-error'
+import { PaymentDeclinedError } from '@/core/errors/payment-declined-error'
 
 describe('StripePaymentGateway', () => {
     function makeStripeMock(createImpl: ReturnType<typeof vi.fn>) {
@@ -35,6 +36,32 @@ describe('StripePaymentGateway', () => {
         await expect(
             sut.processPayment(1000, 'pm_card_valid')
         ).rejects.toBeInstanceOf(PaymentConfigurationError)
+    })
+
+    it('should throw PaymentDeclinedError when Stripe throws StripeCardError', async () => {
+        const createMock = vi.fn().mockRejectedValueOnce(
+            new Stripe.errors.StripeCardError({
+                message: 'Your card was declined.',
+                type: 'card_error',
+            })
+        )
+        const sut = new StripePaymentGateway(makeStripeMock(createMock))
+
+        await expect(
+            sut.processPayment(1000, 'pm_card_declined')
+        ).rejects.toBeInstanceOf(PaymentDeclinedError)
+    })
+
+    it('should throw PaymentDeclinedError when PaymentIntent status is not succeeded', async () => {
+        const createMock = vi.fn().mockResolvedValueOnce({
+            id: 'pi_123',
+            status: 'requires_payment_method',
+        })
+        const sut = new StripePaymentGateway(makeStripeMock(createMock))
+
+        await expect(
+            sut.processPayment(1000, 'pm_card_declined')
+        ).rejects.toBeInstanceOf(PaymentDeclinedError)
     })
 
     it('should rethrow non-authentication errors from Stripe', async () => {
