@@ -2,7 +2,7 @@ import { AggregateRoot } from "../entities/aggregate-root.ts";
 import { UniqueEntityId } from "../unique-entity-id.ts";
 import type { DomainEvent } from "./domain-event.ts";
 
-type DomainEventCallback = (event: any) => void
+type DomainEventCallback = (event: any) => void | Promise<void>
 
 export class DomainEvents {
     private static handlersMap: Record<string, DomainEventCallback[]> = {}
@@ -74,7 +74,7 @@ export class DomainEvents {
         this.markedAggregates = []
     }
 
-    public static dispatch(event: DomainEvent) {
+    public static async dispatch(event: DomainEvent): Promise<void> {
         const eventClassName: string = event.constructor.name
 
         const isEventRegistered = eventClassName in this.handlersMap
@@ -83,7 +83,7 @@ export class DomainEvents {
             const handlers = this.handlersMap[eventClassName]
 
             for (const handler of handlers) {
-                handler(event)
+                await handler(event)
             }
         }
     }

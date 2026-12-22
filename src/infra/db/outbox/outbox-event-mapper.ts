@@ -74,7 +74,9 @@ export class OutboxEventMapper {
     };
   }
 
-  static toDomainEvent(raw: PrismaOutbox): DomainEvent | null {
+  static toDomainEvent(
+    raw: Pick<PrismaOutbox, "eventType" | "payload">
+  ): DomainEvent | null {
     const payload = raw.payload as any;
 
     if (raw.eventType === QuestionCreatedEvent.name) {

@@ -139,10 +139,13 @@ model Outbox {
   aggregateId String
   eventType   String
   payload     Json
+  attempts    Int       @default(0)
+  lastError   String?
+  failedAt    DateTime?
   publishedAt DateTime?
   createdAt   DateTime  @default(now())
 
-  @@index([publishedAt])
+  @@index([publishedAt, failedAt, createdAt])
 }
 
 enum OrderStatus {

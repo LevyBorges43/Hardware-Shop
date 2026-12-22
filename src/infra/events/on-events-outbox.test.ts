@@ -154,14 +154,24 @@ describe("Outbox pattern on Question and Answer events dispatch", () => {
         content: "Vocês entregam para o Nordeste?",
         createdAt: new Date().toISOString(),
       },
+      attempts: 0,
+      lastError: null,
+      failedAt: null,
       publishedAt: null,
       createdAt: new Date(),
     };
 
-    vi.spyOn(db.outbox, "findMany").mockResolvedValue([rawOutboxQuestion]);
-    vi.spyOn(db.outbox, "update").mockResolvedValue({
+    const queryRawSpy = vi.fn().mockResolvedValue([rawOutboxQuestion]);
+    const outboxUpdateSpy = vi.fn().mockResolvedValue({
       ...rawOutboxQuestion,
       publishedAt: new Date(),
+    });
+
+    vi.spyOn(db, "$transaction").mockImplementation(async (callback: any) => {
+      return callback({
+        $queryRaw: queryRawSpy,
+        outbox: { update: outboxUpdateSpy },
+      });
     });
 
     const publishedCount = await outboxRelay.publishPendingEvents();
