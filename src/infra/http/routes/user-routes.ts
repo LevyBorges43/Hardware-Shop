@@ -3,7 +3,7 @@ import { registerUserController } from "../controller/register-user-controller";
 import { loginUserController } from "../controller/login-user-controller";
 import { changeUserPasswordController } from "../controller/change-user-password-controller";
 import { changeUserEmailController } from "../controller/change-user-email-controller";
-import { changeUserRoleController } from "../controller/change-user-role-controller";
+import { upgradeAccountToSellerController } from "../controller/upgrade-account-to-seller-controller";
 import { profileController } from "../controller/profile-controller";
 import { verifyJwt } from "../middleware/verify-jwt";
 import { loginRequired } from "../middleware/login-required";
@@ -194,27 +194,24 @@ export function userRoutes(app: FastifyInstance) {
   );
 
   app.patch(
-    "/users/change-role",
+    "/users/upgrade-to-seller",
     {
       onRequest: [verifyJwt, loginRequired],
       schema: {
         tags: ["Users"],
-        summary: "Alterar perfil de acesso (Role)",
-        description: "Atualiza o papel do usuário (Client ou Seller).",
+        summary: "Promover conta para Seller",
+        description:
+          "Promove a conta do usuário autenticado de Client para Seller. A promoção é unidirecional e não permite regressão para Client.",
         security: [{ bearerAuth: [] }],
-        body: {
-          type: "object",
-          required: ["role"],
-          properties: {
-            role: { type: "string", enum: ["Client", "Seller"], example: "Seller" },
-          },
-        },
         response: {
           200: {
-            description: "Perfil alterado com sucesso",
+            description: "Conta promovida para Seller com sucesso",
             type: "object",
             properties: {
-              message: { type: "string", example: "Change role successfuly" },
+              message: {
+                type: "string",
+                example: "Account upgraded to seller successfully",
+              },
             },
           },
           401: {
@@ -224,10 +221,27 @@ export function userRoutes(app: FastifyInstance) {
               message: { type: "string", example: "Unauthorized" },
             },
           },
+          404: {
+            description: "Usuário não encontrado",
+            type: "object",
+            properties: {
+              message: { type: "string", example: "Resource not found." },
+            },
+          },
+          409: {
+            description: "Usuário já possui perfil de Seller",
+            type: "object",
+            properties: {
+              message: {
+                type: "string",
+                example: "User is already a seller.",
+              },
+            },
+          },
         },
       },
     },
-    changeUserRoleController,
+    upgradeAccountToSellerController,
   );
 
   app.get(

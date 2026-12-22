@@ -1,28 +1,34 @@
 import { UsersRepository } from "../repo/users-repository";
 import { Either, left, right } from "@/core/either";
 import { ResourceNotFoundError } from "@/core/errors/resource-not-found-error";
+import { UserAlreadySellerError } from "@/core/errors/user-already-seller-error";
 
-interface ModifyUserRoleUseCaseRequest {
+interface UpgradeAccountToSellerUseCaseRequest {
   userId: string;
-  role: string;
 }
 
-type ModifyUserRoleUseCaseResponse = Either<ResourceNotFoundError, {}>;
+type UpgradeAccountToSellerUseCaseResponse = Either<
+  ResourceNotFoundError | UserAlreadySellerError,
+  {}
+>;
 
-export class ModifyUserRoleUseCase {
+export class UpgradeAccountToSellerUseCase {
   constructor(private usersRepository: UsersRepository) {}
 
   async execute({
     userId,
-    role,
-  }: ModifyUserRoleUseCaseRequest): Promise<ModifyUserRoleUseCaseResponse> {
+  }: UpgradeAccountToSellerUseCaseRequest): Promise<UpgradeAccountToSellerUseCaseResponse> {
     const user = await this.usersRepository.findById(userId);
 
     if (!user) {
       return left(new ResourceNotFoundError());
     }
 
-    user.modifyUserRole(role);
+    if (user.role.isSeller()) {
+      return left(new UserAlreadySellerError());
+    }
+
+    user.upgradeToSeller();
 
     await this.usersRepository.save(user);
 

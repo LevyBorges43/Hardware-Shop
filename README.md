@@ -265,7 +265,7 @@ sequenceDiagram
   - Consulta aos dados do usuário logado (`/me`).
   - Atualização segura de senha (`/users/change-password`) com verificação de credencial antiga.
   - Atualização de e-mail (`/users/change-email`) com revalidação de senha.
-  - Promoção de papel de usuário (`/users/change-role`) entre `Client` e `Seller`.
+  - Promoção unidirecional de conta (`/users/upgrade-to-seller`) de `Client` para `Seller`.
 
 ### 2. Catálogo de Produtos e Imagens
 - **Upload de Imagens (`/attachments`)**: Suporte a upload multipart (JPEG, PNG, WEBP) processado e hospedado no **Cloudinary**.
@@ -341,7 +341,7 @@ A interface do Swagger UI oferece:
 | `POST` | `/user/login` | Não | Realiza login e retorna o token JWT |
 | `PATCH` | `/users/change-password` | Sim (JWT) | Altera a senha do usuário logado |
 | `PATCH` | `/users/change-email` | Sim (JWT) | Altera o e-mail do usuário logado |
-| `PATCH` | `/users/change-role` | Sim (JWT) | Alterna a role entre `Client` e `Seller` |
+| `PATCH` | `/users/upgrade-to-seller` | Sim (JWT) | Promove a conta do usuário de `Client` para `Seller` (unidirecional) |
 | `GET` | `/me` | Sim (JWT) | Retorna os dados do perfil logado |
 
 ### 📦 Produtos (`/product`)

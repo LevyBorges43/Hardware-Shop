@@ -33,13 +33,12 @@ export class User extends Entity<UserProps> {
     this.props.password = newPassword;
   }
 
-  public modifyUserRole(role: string) {
-    const roleInstance = Role.fromString(role);
-
-    if (!roleInstance) {
-      throw new Error(`Invalid role ${role}`);
+  public upgradeToSeller() {
+    if (!this.props.role.isClient()) {
+      throw new Error("Role upgrade is only allowed from Client to Seller.");
     }
-    this.props.role = roleInstance;
+
+    this.props.role = Role.Seller;
   }
 
   get role() {
