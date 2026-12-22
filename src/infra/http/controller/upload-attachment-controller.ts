@@ -1,8 +1,8 @@
-import { FastifyReply, FastifyRequest } from "fastify";
+import type { FastifyReply, FastifyRequest } from "fastify";
 import z from "zod";
-import { makeUploadAttachmentUseCase } from "../factories/make-upload-attachment-use-case";
-import { AttachmentPresenter } from "../presenters/attachment-presenter";
-import { HttpErrorPresenter } from "../presenters/error/http-error-presenter";
+import { makeUploadAttachmentUseCase } from "../factories/make-upload-attachment-use-case.ts";
+import { AttachmentPresenter } from "../presenters/attachment-presenter.ts";
+import { HttpErrorPresenter } from "../presenters/error/http-error-presenter.ts";
 
 const ACCEPTED_MIME_TYPES = new Set([
   "image/jpeg",

@@ -1,4 +1,4 @@
-import { Notification } from "@/domain/notification/enterprise/entities/notification";
+import { Notification } from "#src/domain/notification/enterprise/entities/notification.ts";
 
 export class NotificationPresenter {
   static toHTTP(notification: Notification) {

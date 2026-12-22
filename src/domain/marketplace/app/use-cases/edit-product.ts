@@ -1,12 +1,12 @@
-import { Either, left, right } from "@/core/either";
-import { UserNotAllowedError } from "@/core/errors/user-not-allowed-error";
-import { ResourceNotFoundError } from "@/core/errors/resource-not-found-error";
-import { RequiredUpdateFieldError } from "@/core/errors/required-update-field-error";
-import { Product } from "../../enterprise/entities/product";
-import { UsersRepository } from "../repo/users-repository";
-import { ProductRepository } from "../repo/product-repository";
-import { SpecInput } from "../../enterprise/value-objects/product-specs";
-import { ProductAttachmentRepository } from "../repo/product-attachment-repository";
+import { type Either, left, right } from "#src/core/either.ts";
+import { UserNotAllowedError } from "#src/core/errors/user-not-allowed-error.ts";
+import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
+import { RequiredUpdateFieldError } from "#src/core/errors/required-update-field-error.ts";
+import { Product } from "../../enterprise/entities/product.ts";
+import type { UsersRepository } from "../repo/users-repository.ts";
+import type { ProductRepository } from "../repo/product-repository.ts";
+import type { SpecInput } from "../../enterprise/value-objects/product-specs.ts";
+import type { ProductAttachmentRepository } from "../repo/product-attachment-repository.ts";
 
 interface EditProductUseCaseRequest {
   authorId: string;
@@ -26,11 +26,19 @@ type EditProductUseCaseResponse = Either<
 >;
 
 export class EditProductUseCase {
+  private usersRepository: UsersRepository;
+  private productAttachmentRepository: ProductAttachmentRepository;
+  private productsRepository: ProductRepository;
+
   constructor(
-    private usersRepository: UsersRepository,
-    private productAttachmentRepository: ProductAttachmentRepository,
-    private productsRepository: ProductRepository,
-  ) { }
+    usersRepository: UsersRepository,
+    productAttachmentRepository: ProductAttachmentRepository,
+    productsRepository: ProductRepository,
+  ) {
+    this.usersRepository = usersRepository;
+    this.productAttachmentRepository = productAttachmentRepository;
+    this.productsRepository = productsRepository;
+  }
 
   async execute({
     productId,

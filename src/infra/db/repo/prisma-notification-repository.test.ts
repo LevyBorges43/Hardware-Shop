@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { PrismaNotificationRepository } from "./prisma-notification-repository";
-import { makeNotification } from "test/factories/make-notification";
-import { db } from "../libs/prisma";
-import { UniqueEntityId } from "@/core/unique-entity-id";
+import { PrismaNotificationRepository } from "./prisma-notification-repository.ts";
+import { makeNotification } from "#test/factories/make-notification.ts";
+import { db } from "../libs/prisma.ts";
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
 
 describe("PrismaNotificationRepository", () => {
   let sut: PrismaNotificationRepository;

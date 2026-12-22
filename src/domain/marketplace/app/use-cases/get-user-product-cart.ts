@@ -1,7 +1,7 @@
-import { Either, left, right } from "@/core/either";
-import { ResourceNotFoundError } from "@/core/errors/resource-not-found-error";
-import { Cart } from "../../enterprise/entities/cart";
-import { CartRepository } from "../repo/cart-repository";
+import { type Either, left, right } from "#src/core/either.ts";
+import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
+import { Cart } from "../../enterprise/entities/cart.ts";
+import type { CartRepository } from "../repo/cart-repository.ts";
 
 interface GetUserProductCartUseCaseRequest {
   userId: string;
@@ -13,7 +13,11 @@ type GetUserProductCartUseCaseResponse = Either<
 >;
 
 export class GetUserProductCartUseCase {
-  constructor(private cartRepository: CartRepository) {}
+  private cartRepository: CartRepository;
+
+  constructor(cartRepository: CartRepository) {
+    this.cartRepository = cartRepository;
+  }
 
   async execute({
     userId,

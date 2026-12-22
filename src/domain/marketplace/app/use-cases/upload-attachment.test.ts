@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { InMemoryAttachmentRepository } from "test/repo/in-memory-attachment-repository";
-import { InMemoryUsersRepository } from "test/repo/in-memory-users-repository";
-import { FakeUploader } from "test/repo/fake-uploader";
-import { makeUser } from "test/factories/makeUser";
-import { Role } from "../../enterprise/value-objects/role";
-import { UserNotAllowedError } from "@/core/errors/user-not-allowed-error";
-import { ResourceNotFoundError } from "@/core/errors/resource-not-found-error";
-import { UploadAttachmentUseCase } from "./upload-attachment";
+import { InMemoryAttachmentRepository } from "#test/repo/in-memory-attachment-repository.ts";
+import { InMemoryUsersRepository } from "#test/repo/in-memory-users-repository.ts";
+import { FakeUploader } from "#test/repo/fake-uploader.ts";
+import { makeUser } from "#test/factories/makeUser.ts";
+import { Role } from "../../enterprise/value-objects/role.ts";
+import { UserNotAllowedError } from "#src/core/errors/user-not-allowed-error.ts";
+import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
+import { UploadAttachmentUseCase } from "./upload-attachment.ts";
 
 let inMemoryAttachmentRepository: InMemoryAttachmentRepository;
 let inMemoryUsersRepository: InMemoryUsersRepository;

@@ -1,11 +1,11 @@
 import { describe, it, expect, beforeEach } from 'vitest'
-import { ListPendingOrdersBySellerUseCase } from './list-pending-orders-by-seller'
-import { InMemoryOrderRepository } from '../../../../../test/repo/in-memory-order-repository';
-import { InMemoryProductsRepository } from '../../../../../test/repo/in-memory-product-repository';
-import { Order } from '../../enterprise/entities/order';
-import { OrderItem } from '../../enterprise/entities/order-item';
-import { UniqueEntityId } from '@/core/unique-entity-id';
-import { makeProduct } from '../../../../../test/factories/makeProduct';
+import { ListPendingOrdersBySellerUseCase } from './list-pending-orders-by-seller.ts'
+import { InMemoryOrderRepository } from '../../../../../test/repo/in-memory-order-repository.ts';
+import { InMemoryProductsRepository } from '../../../../../test/repo/in-memory-product-repository.ts';
+import { Order } from '../../enterprise/entities/order.ts';
+import { OrderItem } from '../../enterprise/entities/order-item.ts';
+import { UniqueEntityId } from '#src/core/unique-entity-id.ts';
+import { makeProduct } from '../../../../../test/factories/makeProduct.ts';
 
 describe('List Pending Orders By Seller', () => {
     let orderRepository: InMemoryOrderRepository

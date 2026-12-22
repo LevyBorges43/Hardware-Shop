@@ -1,6 +1,6 @@
-import { ListAnswersByProductQuestionsUseCase } from "@/domain/marketplace/app/use-cases/list-answers-by-product-questions";
-import { PrismaQuestionRepository } from "@/infra/db/repo/prisma-question-repository";
-import { PrismaAnswerRepository } from "@/infra/db/repo/prisma-answer-repository";
+import { ListAnswersByProductQuestionsUseCase } from "#src/domain/marketplace/app/use-cases/list-answers-by-product-questions.ts";
+import { PrismaQuestionRepository } from "#src/infra/db/repo/prisma-question-repository.ts";
+import { PrismaAnswerRepository } from "#src/infra/db/repo/prisma-answer-repository.ts";
 
 export function makeListAnswersByProductQuestionsUseCase(){
     const questionsRepository = new PrismaQuestionRepository()

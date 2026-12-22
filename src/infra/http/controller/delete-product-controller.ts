@@ -1,7 +1,7 @@
-import { FastifyReply, FastifyRequest } from "fastify";
+import type { FastifyReply, FastifyRequest } from "fastify";
 import z from "zod";
-import { makeDeleteProductUseCase } from "../factories/make-delete-product-use-case";
-import { HttpErrorPresenter } from "../presenters/error/http-error-presenter";
+import { makeDeleteProductUseCase } from "../factories/make-delete-product-use-case.ts";
+import { HttpErrorPresenter } from "../presenters/error/http-error-presenter.ts";
 
 export async function deleteProductController(req: FastifyRequest, reply: FastifyReply){
     const authorIdSchema = z.string().uuid()

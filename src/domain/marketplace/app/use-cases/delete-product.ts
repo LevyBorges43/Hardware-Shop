@@ -1,8 +1,8 @@
-import { Either, left , right} from "@/core/either";
-import { ProductRepository } from "../repo/product-repository";
-import { UsersRepository } from "../repo/users-repository";
-import { ResourceNotFoundError } from "@/core/errors/resource-not-found-error";
-import { UserNotAllowedError } from "@/core/errors/user-not-allowed-error";
+import { type Either, left , right} from "#src/core/either.ts";
+import type { ProductRepository } from "../repo/product-repository.ts";
+import type { UsersRepository } from "../repo/users-repository.ts";
+import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
+import { UserNotAllowedError } from "#src/core/errors/user-not-allowed-error.ts";
 
 interface  DeleteProductUseCaseRequest {
     authorId: string;
@@ -12,10 +12,16 @@ interface  DeleteProductUseCaseRequest {
 type DeleteProductUseCaseResponse = Either<ResourceNotFoundError | UserNotAllowedError, {}>
 
 export class DeleteProductUseCase {
+  private usersRepository: UsersRepository;
+  private productsRepository: ProductRepository;
+
   constructor(
-    private usersRepository: UsersRepository,
-    private  productsRepository: ProductRepository
-  ){}
+    usersRepository: UsersRepository,
+    productsRepository: ProductRepository
+  ){
+    this.usersRepository = usersRepository;
+    this.productsRepository = productsRepository;
+  }
 
   async execute({
     authorId,

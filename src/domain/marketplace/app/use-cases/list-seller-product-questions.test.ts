@@ -1,10 +1,10 @@
-import { InMemoryUsersRepository } from "test/repo/in-memory-users-repository";
-import { InMemoryQuestionRepository } from "test/repo/in-memory-question-repository";
+import { InMemoryUsersRepository } from "#test/repo/in-memory-users-repository.ts";
+import { InMemoryQuestionRepository } from "#test/repo/in-memory-question-repository.ts";
 import { beforeEach, describe, expect, it } from "vitest";
-import { ListSellerProductQuestionsUseCase } from "./list-seller-product-questions";
-import { makeUser } from "test/factories/makeUser";
-import { Role } from "../../enterprise/value-objects/role";
-import { makeQuestion } from "test/factories/makeQuestion";
+import { ListSellerProductQuestionsUseCase } from "./list-seller-product-questions.ts";
+import { makeUser } from "#test/factories/makeUser.ts";
+import { Role } from "../../enterprise/value-objects/role.ts";
+import { makeQuestion } from "#test/factories/makeQuestion.ts";
 
 let inMemoryUserRepository: InMemoryUsersRepository
 let inMemoryQuestionRepository: InMemoryQuestionRepository

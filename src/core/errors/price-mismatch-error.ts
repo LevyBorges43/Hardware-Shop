@@ -1,4 +1,4 @@
-import { UseCaseError } from "../use-case-error";
+import type { UseCaseError } from "../use-case-error.ts";
 
 export class PriceMismatchError extends Error implements UseCaseError {
     constructor() {

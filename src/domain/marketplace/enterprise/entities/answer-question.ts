@@ -1,7 +1,7 @@
-import { UniqueEntityId } from "@/core/unique-entity-id";
-import { Optional } from "@/core/types/optional";
-import { AggregateRoot } from "@/core/entities/aggregate-root";
-import { AnswerQuestionsCreatedEvent } from "../events/answer-question-created";
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
+import type { Optional } from "#src/core/types/optional.ts";
+import { AggregateRoot } from "#src/core/entities/aggregate-root.ts";
+import { AnswerQuestionsCreatedEvent } from "../events/answer-question-created.ts";
 
 export interface AnswerQuestionProps {
     id?: UniqueEntityId;

@@ -1,12 +1,16 @@
-import { OrderRepository } from '../../src/domain/payment/app/repo/order-repository';
-import { Order } from '../../src/domain/payment/enterprise/entities/order';
-import { DomainEvents } from '@/core/events/domain-events';
-import { InMemoryProductsRepository } from './in-memory-product-repository';
+import type { OrderRepository } from '../../src/domain/payment/app/repo/order-repository.ts';
+import { Order } from '../../src/domain/payment/enterprise/entities/order.ts';
+import { DomainEvents } from '#src/core/events/domain-events.ts';
+import { InMemoryProductsRepository } from './in-memory-product-repository.ts';
 
 export class InMemoryOrderRepository implements OrderRepository {
     public items: Order[] = [];
 
-    constructor(private productRepository?: InMemoryProductsRepository) {}
+    private productRepository?: InMemoryProductsRepository;
+
+    constructor(productRepository?: InMemoryProductsRepository) {
+      this.productRepository = productRepository;
+    }
 
     async create(order: Order): Promise<void> {
         this.items.push(order);

@@ -1,5 +1,5 @@
-import { UniqueEntityId } from "@/core/unique-entity-id";
-import { OrderItem } from "@/domain/payment/enterprise/entities/order-item";
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
+import { OrderItem } from "#src/domain/payment/enterprise/entities/order-item.ts";
 
 export function makeOrderItem(
     override: Partial<{

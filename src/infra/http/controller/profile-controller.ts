@@ -1,7 +1,6 @@
-import { FastifyReply } from "fastify/types/reply";
-import { FastifyRequest } from "fastify/types/request";
-import { makeGetUserProfileUseCase } from "../factories/make-get-user-profile-use-case";
-import { UserPresenter } from "../presenters/user-presenter";
+import type { FastifyReply, FastifyRequest } from "fastify";
+import { makeGetUserProfileUseCase } from "../factories/make-get-user-profile-use-case.ts";
+import { UserPresenter } from "../presenters/user-presenter.ts";
 
 export async function profileController(req: FastifyRequest, reply: FastifyReply) {
   await req.jwtVerify();

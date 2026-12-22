@@ -1,6 +1,6 @@
-import { CreateQuestionUseCase } from "@/domain/marketplace/app/use-cases/create-question";
-import { PrismaProductRepository } from "@/infra/db/repo/prisma-product-repository";
-import { PrismaQuestionRepository } from "@/infra/db/repo/prisma-question-repository";
+import { CreateQuestionUseCase } from "#src/domain/marketplace/app/use-cases/create-question.ts";
+import { PrismaProductRepository } from "#src/infra/db/repo/prisma-product-repository.ts";
+import { PrismaQuestionRepository } from "#src/infra/db/repo/prisma-question-repository.ts";
 
 export function makeCreateQuestionUseCase(){
     const questionRepository = new PrismaQuestionRepository()

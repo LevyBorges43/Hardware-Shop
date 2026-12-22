@@ -1,7 +1,7 @@
-import { Either } from "@/core/either";
-import { Order } from "../../enterprise/entities/order";
-import { OrderRepository } from "../repo/order-repository";
-import { right } from "@/core/either";
+import type { Either } from "#src/core/either.ts";
+import { Order } from "../../enterprise/entities/order.ts";
+import type { OrderRepository } from "../repo/order-repository.ts";
+import { right } from "#src/core/either.ts";
 
 interface ListOrderHistoryUseCaseRequest {
     clientId: string;
@@ -12,9 +12,13 @@ type ListOrderHistoryUseCaseResponse = Either<null, {
 }>
 
 export class ListOrderHistoryUseCase {
+    private orderRepository: OrderRepository;
+
     constructor(
-        private orderRepository: OrderRepository
-    ) { }
+        orderRepository: OrderRepository
+    ) {
+      this.orderRepository = orderRepository;
+    }
 
     async execute({
         clientId

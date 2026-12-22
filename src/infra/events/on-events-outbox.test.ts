@@ -1,19 +1,19 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { PrismaQuestionRepository } from "@/infra/db/repo/prisma-question-repository";
-import { PrismaAnswerRepository } from "@/infra/db/repo/prisma-answer-repository";
-import { OnQuestionCreated } from "@/domain/notification/app/subscriber/on-question-created";
-import { OnAnswerQuestionCreated } from "@/domain/notification/app/subscriber/on-answer-question-created";
-import { SendNotificationUseCase } from "@/domain/notification/app/use-case/send-notification";
-import { InMemoryNotificationsRepository } from "test/repo/in-memory-notification-repository";
-import { InMemoryProductsRepository } from "test/repo/in-memory-product-repository";
-import { InMemoryQuestionRepository } from "test/repo/in-memory-question-repository";
-import { makeProduct } from "test/factories/makeProduct";
-import { makeQuestion } from "test/factories/makeQuestion";
-import { makeAnswerQuestion } from "test/factories/make-answer";
-import { db } from "@/infra/db/libs/prisma";
-import { waitFor } from "test/utils/wait-for";
-import { DomainEvents } from "@/core/events/domain-events";
-import { outboxRelay } from "@/infra/db/outbox/outbox-relay";
+import { PrismaQuestionRepository } from "#src/infra/db/repo/prisma-question-repository.ts";
+import { PrismaAnswerRepository } from "#src/infra/db/repo/prisma-answer-repository.ts";
+import { OnQuestionCreated } from "#src/domain/notification/app/subscriber/on-question-created.ts";
+import { OnAnswerQuestionCreated } from "#src/domain/notification/app/subscriber/on-answer-question-created.ts";
+import { SendNotificationUseCase } from "#src/domain/notification/app/use-case/send-notification.ts";
+import { InMemoryNotificationsRepository } from "#test/repo/in-memory-notification-repository.ts";
+import { InMemoryProductsRepository } from "#test/repo/in-memory-product-repository.ts";
+import { InMemoryQuestionRepository } from "#test/repo/in-memory-question-repository.ts";
+import { makeProduct } from "#test/factories/makeProduct.ts";
+import { makeQuestion } from "#test/factories/makeQuestion.ts";
+import { makeAnswerQuestion } from "#test/factories/make-answer.ts";
+import { db } from "#src/infra/db/libs/prisma.ts";
+import { waitFor } from "#test/utils/wait-for.ts";
+import { DomainEvents } from "#src/core/events/domain-events.ts";
+import { outboxRelay } from "#src/infra/db/outbox/outbox-relay.ts";
 
 describe("Outbox pattern on Question and Answer events dispatch", () => {
   let inMemoryNotificationsRepository: InMemoryNotificationsRepository;

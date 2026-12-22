@@ -1,6 +1,6 @@
-import { UniqueEntityId } from "@/core/unique-entity-id";
-import { AnswerQuestion } from "@/domain/marketplace/enterprise/entities/answer-question";
-import { Answer as PrismaAnswer } from "generated/prisma";
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
+import { AnswerQuestion } from "#src/domain/marketplace/enterprise/entities/answer-question.ts";
+import type { Answer as PrismaAnswer } from "#generated/prisma";
 
 export class PrismaAnswerMapper {
   static toDomain(raw: PrismaAnswer): AnswerQuestion {

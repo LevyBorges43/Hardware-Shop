@@ -1,7 +1,7 @@
-import { FastifyReply, FastifyRequest } from "fastify";
+import type { FastifyReply, FastifyRequest } from "fastify";
 import z from "zod";
-import { makeAddProductToCartUseCase } from "../factories/make-add-product-to-cart-use-case";
-import { HttpErrorPresenter } from "../presenters/error/http-error-presenter";
+import { makeAddProductToCartUseCase } from "../factories/make-add-product-to-cart-use-case.ts";
+import { HttpErrorPresenter } from "../presenters/error/http-error-presenter.ts";
 
 export async function addProductToCartController(
   req: FastifyRequest,

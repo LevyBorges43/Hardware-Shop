@@ -1,4 +1,4 @@
-import { UniqueEntityId } from "../unique-entity-id";
+import { UniqueEntityId } from "../unique-entity-id.ts";
 
 export interface DomainEvent {
     ocurredAt: Date

@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { PrismaOrderRepository } from "./prisma-order-repository";
-import { makeOrder } from "test/factories/make-order";
-import { makeOrderItem } from "test/factories/make-order-item";
-import { db } from "../libs/prisma";
-import { UniqueEntityId } from "@/core/unique-entity-id";
+import { PrismaOrderRepository } from "./prisma-order-repository.ts";
+import { makeOrder } from "#test/factories/make-order.ts";
+import { makeOrderItem } from "#test/factories/make-order-item.ts";
+import { db } from "../libs/prisma.ts";
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
 
 describe("PrismaOrderRepository", () => {
   let sut: PrismaOrderRepository;

@@ -1,7 +1,7 @@
-import { AttachmentRepository } from "@/domain/marketplace/app/repo/attachment-repository";
-import { Attachment } from "@/domain/marketplace/enterprise/entities/attachment";
-import { db } from "../libs/prisma";
-import { PrismaAttachmentMapper } from "../mappers/prisma-attachment-mapper";
+import type { AttachmentRepository } from "#src/domain/marketplace/app/repo/attachment-repository.ts";
+import { Attachment } from "#src/domain/marketplace/enterprise/entities/attachment.ts";
+import { db } from "../libs/prisma.ts";
+import { PrismaAttachmentMapper } from "../mappers/prisma-attachment-mapper.ts";
 
 export class PrismaAttachmentRepository implements AttachmentRepository {
   async create(attachment: Attachment): Promise<Attachment> {

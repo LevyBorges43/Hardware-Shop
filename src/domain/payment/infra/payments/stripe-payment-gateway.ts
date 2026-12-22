@@ -1,10 +1,14 @@
-import { PaymentGateway } from "../../app/gateways/payment-gateway";
-import { PaymentConfigurationError } from "@/core/errors/payment-configuration-error";
-import { PaymentDeclinedError } from "@/core/errors/payment-declined-error";
+import type { PaymentGateway } from "../../app/gateways/payment-gateway.ts";
+import { PaymentConfigurationError } from "#src/core/errors/payment-configuration-error.ts";
+import { PaymentDeclinedError } from "#src/core/errors/payment-declined-error.ts";
 import Stripe, { type Stripe as StripeClient } from "stripe";
 
 export class StripePaymentGateway implements PaymentGateway {
-    constructor(private stripe: StripeClient) { }
+    private stripe: StripeClient;
+
+    constructor(stripe: StripeClient) {
+      this.stripe = stripe;
+    }
 
     async processPayment(amount: number, paymentMethodId: string): Promise<{ transactionId: string }> {
         try {

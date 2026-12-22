@@ -1,4 +1,4 @@
-import { Order } from "../../enterprise/entities/order"
+import { Order } from "../../enterprise/entities/order.ts"
 
 export interface OrderRepository {
     create(order: Order): Promise<void>

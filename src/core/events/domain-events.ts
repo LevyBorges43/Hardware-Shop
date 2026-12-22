@@ -1,6 +1,6 @@
-import { AggregateRoot } from "../entities/aggregate-root";
-import { UniqueEntityId } from "../unique-entity-id";
-import { DomainEvent } from "./domain-event";
+import { AggregateRoot } from "../entities/aggregate-root.ts";
+import { UniqueEntityId } from "../unique-entity-id.ts";
+import type { DomainEvent } from "./domain-event.ts";
 
 type DomainEventCallback = (event: any) => void
 

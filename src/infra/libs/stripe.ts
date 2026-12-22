@@ -1,5 +1,5 @@
 import Stripe from "stripe";
-import { env } from "../http/env";
+import { env } from "../http/env/index.ts";
 
 export const stripe = new Stripe(env.STRIPE_SECRET_KEY, {
   apiVersion: "2025-02-24.acacia" as any,

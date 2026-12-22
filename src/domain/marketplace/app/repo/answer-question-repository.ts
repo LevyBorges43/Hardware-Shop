@@ -1,5 +1,5 @@
-import { AnswerQuestion } from "../../enterprise/entities/answer-question";
-import { PaginationParams } from "@/core/repo/pagination-params";
+import { AnswerQuestion } from "../../enterprise/entities/answer-question.ts";
+import type { PaginationParams } from "#src/core/repo/pagination-params.ts";
 
 export interface AnswerQuestionRepository {
     findById(id: string): Promise<AnswerQuestion | null>

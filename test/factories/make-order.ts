@@ -1,6 +1,6 @@
-import { Order, OrderProps } from "@/domain/payment/enterprise/entities/order"
-import { UniqueEntityId } from "@/core/unique-entity-id"
-import { makeOrderItem } from "./make-order-item"
+import { Order, type OrderProps } from "#src/domain/payment/enterprise/entities/order.ts"
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts"
+import { makeOrderItem } from "./make-order-item.ts"
 
 export function makeOrder(
     override: Partial<OrderProps> = {},

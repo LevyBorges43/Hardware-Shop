@@ -1,10 +1,10 @@
-import { DomainEvents } from "@/core/events/domain-events";
-import { QuestionRepository } from "@/domain/marketplace/app/repo/question-repository";
-import { Question } from "@/domain/marketplace/enterprise/entities/question";
-import { db } from "../libs/prisma";
-import { PrismaQuestionMapper } from "../mappers/prisma-question-mapper";
-import { OutboxEventMapper } from "../outbox/outbox-event-mapper";
-import { PaginationParams } from "@/core/repo/pagination-params";
+import { DomainEvents } from "#src/core/events/domain-events.ts";
+import type { QuestionRepository } from "#src/domain/marketplace/app/repo/question-repository.ts";
+import { Question } from "#src/domain/marketplace/enterprise/entities/question.ts";
+import { db } from "../libs/prisma.ts";
+import { PrismaQuestionMapper } from "../mappers/prisma-question-mapper.ts";
+import { OutboxEventMapper } from "../outbox/outbox-event-mapper.ts";
+import type { PaginationParams } from "#src/core/repo/pagination-params.ts";
 
 export class PrismaQuestionRepository implements QuestionRepository {
     async save(question: Question): Promise<void> {

@@ -1,8 +1,8 @@
-import { FastifyReply, FastifyRequest } from "fastify";
+import type { FastifyReply, FastifyRequest } from "fastify";
 import z from "zod";
-import { makeListPendingOrdersBySellerUseCase } from "../factories/make-list-pending-orders-by-seller-use-case";
-import { HttpErrorPresenter } from "../presenters/error/http-error-presenter";
-import { OrderPresenter } from "../presenters/order-presenter";
+import { makeListPendingOrdersBySellerUseCase } from "../factories/make-list-pending-orders-by-seller-use-case.ts";
+import { HttpErrorPresenter } from "../presenters/error/http-error-presenter.ts";
+import { OrderPresenter } from "../presenters/order-presenter.ts";
 
 export async function listPendingOrdersBySellerController(
   req: FastifyRequest,

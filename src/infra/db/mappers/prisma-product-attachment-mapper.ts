@@ -1,6 +1,6 @@
-import { UniqueEntityId } from "@/core/unique-entity-id";
-import { ProductAttachment } from "@/domain/marketplace/enterprise/entities/product-attachment";
-import { ProductAttachment as PrismaProductAttachment } from "generated/prisma";
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
+import { ProductAttachment } from "#src/domain/marketplace/enterprise/entities/product-attachment.ts";
+import type { ProductAttachment as PrismaProductAttachment } from "#generated/prisma";
 
 export class PrismaProductAttachmentMapper {
   static toDomain(raw: PrismaProductAttachment): ProductAttachment {

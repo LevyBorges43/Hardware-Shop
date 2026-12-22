@@ -1,5 +1,5 @@
-import { UniqueEntityId } from "@/core/unique-entity-id";
-import { User } from "../../enterprise/entities/user";
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
+import { User } from "../../enterprise/entities/user.ts";
 
 export interface UsersRepository {
   create(user: User): Promise<User>;

@@ -1,10 +1,10 @@
-import { InMemoryUsersRepository } from "../../../../../test/repo/in-memory-users-repository";
+import { InMemoryUsersRepository } from "../../../../../test/repo/in-memory-users-repository.ts";
 import { beforeEach, describe } from "vitest";
-import { InMemoryProductsRepository } from "test/repo/in-memory-product-repository";
-import { DeleteProductUseCase } from "./delete-product";
+import { InMemoryProductsRepository } from "#test/repo/in-memory-product-repository.ts";
+import { DeleteProductUseCase } from "./delete-product.ts";
 import { it, expect } from "vitest";
-import { makeUser } from "test/factories/makeUser";
-import { makeProduct } from "test/factories/makeProduct";
+import { makeUser } from "#test/factories/makeUser.ts";
+import { makeProduct } from "#test/factories/makeProduct.ts";
 
 let inMemoryUsersRepository: InMemoryUsersRepository
 let inMemoryProductsRepository: InMemoryProductsRepository

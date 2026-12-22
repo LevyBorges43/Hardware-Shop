@@ -1,7 +1,7 @@
-import { CartRepository } from "@/domain/marketplace/app/repo/cart-repository";
-import { Cart } from "@/domain/marketplace/enterprise/entities/cart";
-import { db } from "../libs/prisma";
-import { PrismaCartMapper } from "../mappers/prisma-cart-mapper";
+import type { CartRepository } from "#src/domain/marketplace/app/repo/cart-repository.ts";
+import { Cart } from "#src/domain/marketplace/enterprise/entities/cart.ts";
+import { db } from "../libs/prisma.ts";
+import { PrismaCartMapper } from "../mappers/prisma-cart-mapper.ts";
 
 export class PrismaCartRepository implements CartRepository {
     async save(cart: Cart): Promise<void> {

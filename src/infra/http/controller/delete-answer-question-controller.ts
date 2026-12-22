@@ -1,7 +1,7 @@
-import { FastifyReply, FastifyRequest } from "fastify";
+import type { FastifyReply, FastifyRequest } from "fastify";
 import z from "zod";
-import { makeDeleteAnswerQuestionUseCase } from "../factories/make-delete-answer-question-use-case";
-import { HttpErrorPresenter } from "../presenters/error/http-error-presenter";
+import { makeDeleteAnswerQuestionUseCase } from "../factories/make-delete-answer-question-use-case.ts";
+import { HttpErrorPresenter } from "../presenters/error/http-error-presenter.ts";
 
 export async function deleteAnswerQuestionController(
   req: FastifyRequest,

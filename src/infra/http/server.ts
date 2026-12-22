@@ -1,6 +1,6 @@
-import { env } from "./env"
-import { app } from "./app"
-import { outboxRelay } from "../events"
+import { env } from "./env/index.ts"
+import { app } from "./app.ts"
+import { outboxRelay } from "../events/index.ts"
 
 app.listen({
     host: '::',

@@ -1,7 +1,7 @@
-import { QuestionRepository } from "@/domain/marketplace/app/repo/question-repository";
-import { Question } from "@/domain/marketplace/enterprise/entities/question";
-import { PaginationParams } from "@/core/repo/pagination-params";
-import { DomainEvents } from "@/core/events/domain-events";
+import type { QuestionRepository } from "#src/domain/marketplace/app/repo/question-repository.ts";
+import { Question } from "#src/domain/marketplace/enterprise/entities/question.ts";
+import type { PaginationParams } from "#src/core/repo/pagination-params.ts";
+import { DomainEvents } from "#src/core/events/domain-events.ts";
 
 export class InMemoryQuestionRepository implements QuestionRepository {
     items: Question[] = []

@@ -1,5 +1,5 @@
-import { UsersRepository } from "@/domain/marketplace/app/repo/users-repository";
-import { User } from "../../src/domain/marketplace/enterprise/entities/user";
+import type { UsersRepository } from "#src/domain/marketplace/app/repo/users-repository.ts";
+import { User } from "../../src/domain/marketplace/enterprise/entities/user.ts";
 
 export class InMemoryUsersRepository implements UsersRepository {
   public user: User[] = [];

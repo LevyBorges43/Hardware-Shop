@@ -1,8 +1,8 @@
-import { InMemoryUsersRepository } from "../../../../../test/repo/in-memory-users-repository";
+import { InMemoryUsersRepository } from "../../../../../test/repo/in-memory-users-repository.ts";
 import { beforeEach, describe, expect, it } from "vitest";
-import { makeUser } from "test/factories/makeUser";
-import { LoginUseCase } from "./login";
-import { FakeBcrypt } from "test/repo/fake-bcrypt";
+import { makeUser } from "#test/factories/makeUser.ts";
+import { LoginUseCase } from "./login.ts";
+import { FakeBcrypt } from "#test/repo/fake-bcrypt.ts";
 
 let inMemoryUsersRepository: InMemoryUsersRepository;
 let fakeHashComparer: FakeBcrypt;

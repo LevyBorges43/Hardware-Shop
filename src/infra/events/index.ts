@@ -1,12 +1,12 @@
-import { OnQuestionCreated } from "@/domain/notification/app/subscriber/on-question-created";
-import { OnAnswerQuestionCreated } from "@/domain/notification/app/subscriber/on-answer-question-created";
-import { OnOrderCreated } from "@/domain/notification/app/subscriber/on-order-created-event";
-import { PrismaProductRepository } from "@/infra/db/repo/prisma-product-repository";
-import { PrismaQuestionRepository } from "@/infra/db/repo/prisma-question-repository";
-import { PrismaOrderRepository } from "@/infra/db/repo/prisma-order-repository";
-import { SendNotificationUseCase } from "@/domain/notification/app/use-case/send-notification";
-import { PrismaNotificationRepository } from "@/infra/db/repo/prisma-notification-repository";
-import { outboxRelay } from "../db/outbox/outbox-relay";
+import { OnQuestionCreated } from "#src/domain/notification/app/subscriber/on-question-created.ts";
+import { OnAnswerQuestionCreated } from "#src/domain/notification/app/subscriber/on-answer-question-created.ts";
+import { OnOrderCreated } from "#src/domain/notification/app/subscriber/on-order-created-event.ts";
+import { PrismaProductRepository } from "#src/infra/db/repo/prisma-product-repository.ts";
+import { PrismaQuestionRepository } from "#src/infra/db/repo/prisma-question-repository.ts";
+import { PrismaOrderRepository } from "#src/infra/db/repo/prisma-order-repository.ts";
+import { SendNotificationUseCase } from "#src/domain/notification/app/use-case/send-notification.ts";
+import { PrismaNotificationRepository } from "#src/infra/db/repo/prisma-notification-repository.ts";
+import { outboxRelay } from "../db/outbox/outbox-relay.ts";
 
 export function registerNotificationSubscribers() {
   const notificationRepository = new PrismaNotificationRepository();

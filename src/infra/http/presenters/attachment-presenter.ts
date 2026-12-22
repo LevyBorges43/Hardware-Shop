@@ -1,4 +1,4 @@
-import { Attachment } from "@/domain/marketplace/enterprise/entities/attachment";
+import { Attachment } from "#src/domain/marketplace/enterprise/entities/attachment.ts";
 
 export class AttachmentPresenter {
   static toHTTP(attachment: Attachment) {

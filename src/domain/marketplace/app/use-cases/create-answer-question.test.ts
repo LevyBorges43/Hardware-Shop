@@ -1,13 +1,13 @@
-import { InMemoryQuestionRepository } from "test/repo/in-memory-question-repository"
+import { InMemoryQuestionRepository } from "#test/repo/in-memory-question-repository.ts"
 import { beforeEach, describe, it, expect } from "vitest"
-import { CreateAnswerQuestionUseCase } from "./create-answer-question"
-import { InMemoryAnswerQuestionsRepository } from "test/repo/in-memory-answer-questions-repository"
-import { InMemoryUsersRepository } from "test/repo/in-memory-users-repository"
-import { InMemoryProductsRepository } from "test/repo/in-memory-product-repository"
-import { Role } from "../../enterprise/value-objects/role"
-import { makeUser } from "test/factories/makeUser"
-import { makeProduct } from "test/factories/makeProduct"
-import { makeQuestion } from "test/factories/makeQuestion"
+import { CreateAnswerQuestionUseCase } from "./create-answer-question.ts"
+import { InMemoryAnswerQuestionsRepository } from "#test/repo/in-memory-answer-questions-repository.ts"
+import { InMemoryUsersRepository } from "#test/repo/in-memory-users-repository.ts"
+import { InMemoryProductsRepository } from "#test/repo/in-memory-product-repository.ts"
+import { Role } from "../../enterprise/value-objects/role.ts"
+import { makeUser } from "#test/factories/makeUser.ts"
+import { makeProduct } from "#test/factories/makeProduct.ts"
+import { makeQuestion } from "#test/factories/makeQuestion.ts"
 
 let inMemoryUserRepository: InMemoryUsersRepository
 let inMemoryProductsRepository: InMemoryProductsRepository

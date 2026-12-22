@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { ResourceNotFoundError } from "@/core/errors/resource-not-found-error";
-import { Cart } from "../../enterprise/entities/cart";
-import { InMemoryCartRepository } from "test/repo/in-memory-cart-repository";
-import { GetUserProductCartUseCase } from "./get-user-product-cart";
-import { UniqueEntityId } from "@/core/unique-entity-id";
+import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
+import { Cart } from "../../enterprise/entities/cart.ts";
+import { InMemoryCartRepository } from "#test/repo/in-memory-cart-repository.ts";
+import { GetUserProductCartUseCase } from "./get-user-product-cart.ts";
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
 
 describe("Get User Product Cart Use Case", () => {
   it("should be able to get a user's cart", async () => {

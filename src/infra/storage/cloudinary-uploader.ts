@@ -1,11 +1,11 @@
 import { v2 as cloudinary } from "cloudinary";
 
-import {
+import type {
   Uploader,
   UploadParams,
   UploadResult,
-} from "@/domain/marketplace/app/storage/uploader";
-import { env } from "@/infra/http/env";
+} from "#src/domain/marketplace/app/storage/uploader.ts";
+import { env } from "#src/infra/http/env/index.ts";
 
 cloudinary.config({
   cloud_name: env.CLOUDINARY_CLOUD_NAME,

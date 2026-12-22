@@ -1,9 +1,9 @@
-import { InMemoryProductsRepository } from "test/repo/in-memory-product-repository";
-import { InMemoryQuestionRepository } from "test/repo/in-memory-question-repository";
+import { InMemoryProductsRepository } from "#test/repo/in-memory-product-repository.ts";
+import { InMemoryQuestionRepository } from "#test/repo/in-memory-question-repository.ts";
 import { beforeEach, describe, expect, it } from "vitest";
-import { ListProductQuestionsUseCase } from "./list-product-questions";
-import { makeProduct } from "test/factories/makeProduct";
-import { makeQuestion } from "test/factories/makeQuestion";
+import { ListProductQuestionsUseCase } from "./list-product-questions.ts";
+import { makeProduct } from "#test/factories/makeProduct.ts";
+import { makeQuestion } from "#test/factories/makeQuestion.ts";
 
 let inMemoryProductRepository: InMemoryProductsRepository
 let inMemoryQuestionRepository: InMemoryQuestionRepository

@@ -1,5 +1,5 @@
-import { Question } from "../../enterprise/entities/question";
-import { PaginationParams } from "@/core/repo/pagination-params";
+import { Question } from "../../enterprise/entities/question.ts";
+import type { PaginationParams } from "#src/core/repo/pagination-params.ts";
 
 export interface QuestionRepository {
     save(commennt: Question): Promise<void>

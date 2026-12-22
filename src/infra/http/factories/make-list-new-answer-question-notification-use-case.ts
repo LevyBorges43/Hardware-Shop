@@ -1,5 +1,5 @@
-import { ListNewAnswerQuestionNotificationUseCase } from "@/domain/notification/app/use-case/list-new-answer-question-notification";
-import { PrismaNotificationRepository } from "@/infra/db/repo/prisma-notification-repository";
+import { ListNewAnswerQuestionNotificationUseCase } from "#src/domain/notification/app/use-case/list-new-answer-question-notification.ts";
+import { PrismaNotificationRepository } from "#src/infra/db/repo/prisma-notification-repository.ts";
 
 export function makeListNewAnswerQuestionNotificationUseCase() {
   const notificationRepository = new PrismaNotificationRepository();

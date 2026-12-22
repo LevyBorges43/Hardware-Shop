@@ -1,6 +1,6 @@
-import { RejectOrderUseCase } from "@/domain/payment/app/use-cases/reject-order";
-import { PrismaOrderRepository } from "@/infra/db/repo/prisma-order-repository";
-import { PrismaUsersRepository } from "@/infra/db/repo/prisma-users-repository";
+import { RejectOrderUseCase } from "#src/domain/payment/app/use-cases/reject-order.ts";
+import { PrismaOrderRepository } from "#src/infra/db/repo/prisma-order-repository.ts";
+import { PrismaUsersRepository } from "#src/infra/db/repo/prisma-users-repository.ts";
 
 export function makeRejectOrderUseCase() {
   const orderRepository = new PrismaOrderRepository();

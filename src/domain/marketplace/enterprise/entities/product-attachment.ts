@@ -1,5 +1,5 @@
-import { Entity } from "@/core/entity";
-import { UniqueEntityId } from "@/core/unique-entity-id";
+import { Entity } from "#src/core/entity.ts";
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
 
 export interface ProductAttachmentProps {
     productId: UniqueEntityId;

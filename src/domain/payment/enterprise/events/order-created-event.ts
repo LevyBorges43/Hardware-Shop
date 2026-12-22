@@ -1,5 +1,5 @@
-import { DomainEvent } from "@/core/events/domain-event";
-import { Order } from "../entities/order";
+import type { DomainEvent } from "#src/core/events/domain-event.ts";
+import { Order } from "../entities/order.ts";
 
 export class OrderCreatedEvent implements DomainEvent {
     public ocurredAt: Date;

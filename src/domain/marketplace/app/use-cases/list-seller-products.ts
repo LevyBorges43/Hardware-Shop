@@ -1,9 +1,9 @@
-import { Product } from "../../enterprise/entities/product";
-import { ProductRepository } from "../repo/product-repository";
-import { UsersRepository } from "../repo/users-repository";
-import { Either, left, right } from "@/core/either";
-import { ResourceNotFoundError } from "@/core/errors/resource-not-found-error";
-import { UserNotAllowedError } from "@/core/errors/user-not-allowed-error";
+import { Product } from "../../enterprise/entities/product.ts";
+import type { ProductRepository } from "../repo/product-repository.ts";
+import type { UsersRepository } from "../repo/users-repository.ts";
+import { type Either, left, right } from "#src/core/either.ts";
+import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
+import { UserNotAllowedError } from "#src/core/errors/user-not-allowed-error.ts";
 
 interface ListSellerPoductsUseCaseRequest {
     userId: string;
@@ -18,10 +18,16 @@ type ListSellerPoductsUseCaseResponse = Either<
 >
 
 export class ListSellerPoductsUseCase {
+    private usersRepository: UsersRepository;
+    private productsRepository: ProductRepository;
+
     constructor(
-        private usersRepository: UsersRepository,
-        private productsRepository: ProductRepository
-    ) { }
+        usersRepository: UsersRepository,
+        productsRepository: ProductRepository
+    ) {
+      this.usersRepository = usersRepository;
+      this.productsRepository = productsRepository;
+    }
 
     async execute({
         page,

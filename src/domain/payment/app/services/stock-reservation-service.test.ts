@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { UniqueEntityId } from '@/core/unique-entity-id'
-import { InsufficientStockError } from '@/core/errors/insufficient-stock-error'
-import { makeProduct } from '../../../../../test/factories/makeProduct'
-import { InMemoryProductsRepository } from '../../../../../test/repo/in-memory-product-repository'
-import { StockReservationService } from './stock-reservation-service'
+import { UniqueEntityId } from '#src/core/unique-entity-id.ts'
+import { InsufficientStockError } from '#src/core/errors/insufficient-stock-error.ts'
+import { makeProduct } from '../../../../../test/factories/makeProduct.ts'
+import { InMemoryProductsRepository } from '../../../../../test/repo/in-memory-product-repository.ts'
+import { StockReservationService } from './stock-reservation-service.ts'
 
 describe('StockReservationService', () => {
     let productRepository: InMemoryProductsRepository

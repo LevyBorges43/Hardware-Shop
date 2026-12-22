@@ -1,11 +1,11 @@
-import { InMemoryUsersRepository } from "../../../../../test/repo/in-memory-users-repository";
+import { InMemoryUsersRepository } from "../../../../../test/repo/in-memory-users-repository.ts";
 import { beforeEach, describe, expect, it } from "vitest";
-import { InMemoryProductsRepository } from "test/repo/in-memory-product-repository";
-import { makeUser } from "test/factories/makeUser";
-import { InMemoryQuestionRepository } from "test/repo/in-memory-question-repository";
-import { makeProduct } from "test/factories/makeProduct";
-import { makeQuestion } from "test/factories/makeQuestion";
-import { DeleteQuestionUseCase } from "./delete-question";
+import { InMemoryProductsRepository } from "#test/repo/in-memory-product-repository.ts";
+import { makeUser } from "#test/factories/makeUser.ts";
+import { InMemoryQuestionRepository } from "#test/repo/in-memory-question-repository.ts";
+import { makeProduct } from "#test/factories/makeProduct.ts";
+import { makeQuestion } from "#test/factories/makeQuestion.ts";
+import { DeleteQuestionUseCase } from "./delete-question.ts";
 import { randomUUID } from "node:crypto";
 
 let inMemoryUserRepository: InMemoryUsersRepository

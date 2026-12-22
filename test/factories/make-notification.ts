@@ -1,5 +1,5 @@
-import { Notification, NotificationProps } from "@/domain/notification/enterprise/entities/notification";
-import { UniqueEntityId } from "@/core/unique-entity-id";
+import { Notification, type NotificationProps } from "#src/domain/notification/enterprise/entities/notification.ts";
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
 
 export function makeNotification(
     override: Partial<NotificationProps> = {},

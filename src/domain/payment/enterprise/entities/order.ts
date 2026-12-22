@@ -1,7 +1,7 @@
-import { AggregateRoot } from "@/core/entities/aggregate-root";
-import { UniqueEntityId } from "@/core/unique-entity-id";
-import { OrderItem } from "./order-item";
-import { OrderCreatedEvent } from "../events/order-created-event";
+import { AggregateRoot } from "#src/core/entities/aggregate-root.ts";
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
+import { OrderItem } from "./order-item.ts";
+import { OrderCreatedEvent } from "../events/order-created-event.ts";
 
 export interface OrderProps {
     sellerId: UniqueEntityId;

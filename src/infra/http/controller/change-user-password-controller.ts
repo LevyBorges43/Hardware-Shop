@@ -1,7 +1,7 @@
-import { FastifyReply, FastifyRequest } from "fastify";
+import type { FastifyReply, FastifyRequest } from "fastify";
 import z from "zod";
-import { makeChangeUserPasswordUseCase } from "../factories/make-change-user-password-use-case";
-import { HttpErrorPresenter } from "../presenters/error/http-error-presenter";
+import { makeChangeUserPasswordUseCase } from "../factories/make-change-user-password-use-case.ts";
+import { HttpErrorPresenter } from "../presenters/error/http-error-presenter.ts";
 
 export async function changeUserPasswordController(
   req: FastifyRequest,

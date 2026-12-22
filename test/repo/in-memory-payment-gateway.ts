@@ -1,5 +1,5 @@
-import { PaymentDeclinedError } from '@/core/errors/payment-declined-error';
-import { PaymentGateway } from '../../src/domain/payment/app/gateways/payment-gateway';
+import { PaymentDeclinedError } from '#src/core/errors/payment-declined-error.ts';
+import type { PaymentGateway } from '../../src/domain/payment/app/gateways/payment-gateway.ts';
 
 export class InMemoryPaymentGateway implements PaymentGateway {
     public shouldFail = false;

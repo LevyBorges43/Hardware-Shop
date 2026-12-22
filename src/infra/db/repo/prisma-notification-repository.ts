@@ -1,8 +1,8 @@
-import { NotificationsRepository } from "@/domain/notification/app/repo/notification-repository";
-import { Notification } from "@/domain/notification/enterprise/entities/notification";
-import { EventType } from "@/domain/notification/app/events-types";
-import { db } from "../libs/prisma";
-import { PrismaNotificationMapper } from "../mappers/prisma-notification-mapper";
+import type { NotificationsRepository } from "#src/domain/notification/app/repo/notification-repository.ts";
+import { Notification } from "#src/domain/notification/enterprise/entities/notification.ts";
+import type { EventType } from "#src/domain/notification/app/events-types.ts";
+import { db } from "../libs/prisma.ts";
+import { PrismaNotificationMapper } from "../mappers/prisma-notification-mapper.ts";
 
 export class PrismaNotificationRepository implements NotificationsRepository {
   async create(notification: Notification): Promise<void> {

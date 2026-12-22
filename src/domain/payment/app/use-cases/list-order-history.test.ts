@@ -1,9 +1,9 @@
 import { describe, it, expect, beforeEach } from 'vitest'
-import { ListOrderHistoryUseCase } from './list-order-history'
-import { InMemoryOrderRepository } from '../../../../../test/repo/in-memory-order-repository';
-import { Order } from '../../enterprise/entities/order';
-import { OrderItem } from '../../enterprise/entities/order-item';
-import { UniqueEntityId } from '@/core/unique-entity-id';
+import { ListOrderHistoryUseCase } from './list-order-history.ts'
+import { InMemoryOrderRepository } from '../../../../../test/repo/in-memory-order-repository.ts';
+import { Order } from '../../enterprise/entities/order.ts';
+import { OrderItem } from '../../enterprise/entities/order-item.ts';
+import { UniqueEntityId } from '#src/core/unique-entity-id.ts';
 
 describe('List Order History', () => {
     let orderRepository: InMemoryOrderRepository

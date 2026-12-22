@@ -1,9 +1,9 @@
-import { InMemoryProductsRepository } from "test/repo/in-memory-product-repository";
+import { InMemoryProductsRepository } from "#test/repo/in-memory-product-repository.ts";
 import { beforeEach, describe, it } from "vitest";
-import { SearchProductUseCase } from "./search-product";
-import { makeUser } from "test/factories/makeUser";
-import { makeProduct } from "test/factories/makeProduct";
-import { InMemoryUsersRepository } from "test/repo/in-memory-users-repository";
+import { SearchProductUseCase } from "./search-product.ts";
+import { makeUser } from "#test/factories/makeUser.ts";
+import { makeProduct } from "#test/factories/makeProduct.ts";
+import { InMemoryUsersRepository } from "#test/repo/in-memory-users-repository.ts";
 import { expect } from "vitest";
 
 let inMemoryUsersRepository: InMemoryUsersRepository

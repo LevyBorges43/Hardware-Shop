@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { InMemoryCartRepository } from "test/repo/in-memory-cart-repository";
-import { InMemoryUsersRepository } from "test/repo/in-memory-users-repository";
-import { DeleteProductFromCartUseCase } from "./delete-product-from-cart";
-import { UniqueEntityId } from "@/core/unique-entity-id";
-import { makeUser } from "test/factories/makeUser";
-import { Cart } from "../../enterprise/entities/cart";
-import { CartProduct } from "../../enterprise/entities/cart-product";
+import { InMemoryCartRepository } from "#test/repo/in-memory-cart-repository.ts";
+import { InMemoryUsersRepository } from "#test/repo/in-memory-users-repository.ts";
+import { DeleteProductFromCartUseCase } from "./delete-product-from-cart.ts";
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
+import { makeUser } from "#test/factories/makeUser.ts";
+import { Cart } from "../../enterprise/entities/cart.ts";
+import { CartProduct } from "../../enterprise/entities/cart-product.ts";
 
 let inMemoryUsersRepository: InMemoryUsersRepository
 let inMemoryCartRepository: InMemoryCartRepository

@@ -1,8 +1,8 @@
-import { FastifyReply, FastifyRequest } from "fastify";
+import type { FastifyReply, FastifyRequest } from "fastify";
 import z from "zod";
-import { ProductPresenter } from "../presenters/product-presenter";
-import { makeListSellerProductUseCase } from "../factories/make-list-seller-product"
-import { HttpErrorPresenter } from "../presenters/error/http-error-presenter";
+import { ProductPresenter } from "../presenters/product-presenter.ts";
+import { makeListSellerProductUseCase } from "../factories/make-list-seller-product.ts"
+import { HttpErrorPresenter } from "../presenters/error/http-error-presenter.ts";
 
 export async function listSellerProductController(
   req: FastifyRequest,

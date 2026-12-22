@@ -1,7 +1,7 @@
-import { FastifyReply, FastifyRequest } from "fastify";
+import type { FastifyReply, FastifyRequest } from "fastify";
 import z from "zod";
-import { makeDeleteProductFromCartUseCase } from "../factories/make-delete-product-from-cart-use-case";
-import { HttpErrorPresenter } from "../presenters/error/http-error-presenter";
+import { makeDeleteProductFromCartUseCase } from "../factories/make-delete-product-from-cart-use-case.ts";
+import { HttpErrorPresenter } from "../presenters/error/http-error-presenter.ts";
 
 export async function deleteProductFromCartController(
   req: FastifyRequest,

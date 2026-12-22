@@ -1,7 +1,7 @@
-import { UsersRepository } from "../repo/users-repository";
-import { Either, left, right } from "@/core/either";
-import { ResourceNotFoundError } from "@/core/errors/resource-not-found-error";
-import { UserAlreadySellerError } from "@/core/errors/user-already-seller-error";
+import type { UsersRepository } from "../repo/users-repository.ts";
+import { type Either, left, right } from "#src/core/either.ts";
+import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
+import { UserAlreadySellerError } from "#src/core/errors/user-already-seller-error.ts";
 
 interface UpgradeAccountToSellerUseCaseRequest {
   userId: string;
@@ -13,7 +13,11 @@ type UpgradeAccountToSellerUseCaseResponse = Either<
 >;
 
 export class UpgradeAccountToSellerUseCase {
-  constructor(private usersRepository: UsersRepository) {}
+  private usersRepository: UsersRepository;
+
+  constructor(usersRepository: UsersRepository) {
+    this.usersRepository = usersRepository;
+  }
 
   async execute({
     userId,

@@ -1,14 +1,14 @@
-import { Either, left, right } from "@/core/either";
-import { ProductRepository } from "../repo/product-repository";
-import { Product } from "../../enterprise/entities/product";
-import { UsersRepository } from "../repo/users-repository";
-import { UserNotAllowedError } from "@/core/errors/user-not-allowed-error";
-import { ProductCategory } from "../../enterprise/value-objects/product-category";
-import { ProductSpecs, SpecInput } from "../../enterprise/value-objects/product-specs";
-import { ResourceNotFoundError } from "@/core/errors/resource-not-found-error";
-import { ProductAttachment } from "../../enterprise/entities/product-attachment";
-import { UniqueEntityId } from "@/core/unique-entity-id";
-import { ProductAttachmentList } from "../../enterprise/entities/product-attachment-list";
+import { type Either, left, right } from "#src/core/either.ts";
+import type { ProductRepository } from "../repo/product-repository.ts";
+import { Product } from "../../enterprise/entities/product.ts";
+import type { UsersRepository } from "../repo/users-repository.ts";
+import { UserNotAllowedError } from "#src/core/errors/user-not-allowed-error.ts";
+import { ProductCategory } from "../../enterprise/value-objects/product-category.ts";
+import { ProductSpecs, type SpecInput } from "../../enterprise/value-objects/product-specs.ts";
+import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
+import { ProductAttachment } from "../../enterprise/entities/product-attachment.ts";
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
+import { ProductAttachmentList } from "../../enterprise/entities/product-attachment-list.ts";
 
 interface CreateProductUseCaseRequest {
   userId: string;
@@ -27,10 +27,16 @@ export type CreateProductUseCaseResponse = Either<
 >
 
 export class CreateProductUseCase {
+  private usersRepository: UsersRepository;
+  private productRepository: ProductRepository;
+
   constructor(
-    private usersRepository: UsersRepository,
-    private productRepository: ProductRepository
-  ) { }
+    usersRepository: UsersRepository,
+    productRepository: ProductRepository
+  ) {
+    this.usersRepository = usersRepository;
+    this.productRepository = productRepository;
+  }
 
   async execute({
     userId,

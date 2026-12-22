@@ -1,7 +1,7 @@
-import { FastifyReply, FastifyRequest } from "fastify";
+import type { FastifyReply, FastifyRequest } from "fastify";
 import z from "zod";
-import { makeSearchProductUseCase } from "../factories/make-search-product-use-case";
-import { ProductPresenter } from "../presenters/product-presenter";
+import { makeSearchProductUseCase } from "../factories/make-search-product-use-case.ts";
+import { ProductPresenter } from "../presenters/product-presenter.ts";
 
 export async function searchProductController(
   req: FastifyRequest,

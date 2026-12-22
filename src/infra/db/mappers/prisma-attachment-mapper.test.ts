@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { PrismaAttachmentMapper } from "./prisma-attachment-mapper";
-import { Attachment } from "@/domain/marketplace/enterprise/entities/attachment";
-import { UniqueEntityId } from "@/core/unique-entity-id";
+import { PrismaAttachmentMapper } from "./prisma-attachment-mapper.ts";
+import { Attachment } from "#src/domain/marketplace/enterprise/entities/attachment.ts";
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
 
 describe("PrismaAttachmentMapper", () => {
   it("should map domain Attachment to Prisma Attachment object", () => {

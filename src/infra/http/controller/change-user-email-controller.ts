@@ -1,8 +1,8 @@
-import { FastifyReply, FastifyRequest } from "fastify";
+import type { FastifyReply, FastifyRequest } from "fastify";
 import z from "zod";
-import { makeChangeUserEmailUseCase } from "../factories/make-change-user-email-use-case";
-import { HttpErrorPresenter } from "../presenters/error/http-error-presenter";
-import { UserPresenter } from "../presenters/user-presenter";
+import { makeChangeUserEmailUseCase } from "../factories/make-change-user-email-use-case.ts";
+import { HttpErrorPresenter } from "../presenters/error/http-error-presenter.ts";
+import { UserPresenter } from "../presenters/user-presenter.ts";
 
 export async function changeUserEmailController(
   req: FastifyRequest,

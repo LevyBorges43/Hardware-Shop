@@ -1,7 +1,7 @@
-import { Entity } from "../../../../core/entity";
-import { Role } from "../value-objects/role";
-import { UniqueEntityId } from "@/core/unique-entity-id";
-import { Optional } from "@/core/types/optional";
+import { Entity } from "../../../../core/entity.ts";
+import { Role } from "../value-objects/role.ts";
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
+import type { Optional } from "#src/core/types/optional.ts";
 
 export interface UserProps {
   id?: UniqueEntityId;

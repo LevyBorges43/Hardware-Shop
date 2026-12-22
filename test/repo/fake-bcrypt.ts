@@ -1,4 +1,4 @@
-import { Bcrypt } from "@/domain/marketplace/infra/cryptography/bcrypt";
+import type { Bcrypt } from "#src/domain/marketplace/infra/cryptography/bcrypt.ts";
 
 export class FakeBcrypt implements Bcrypt {
   async hash(plain: string, salt: number | string): Promise<string> {

@@ -1,10 +1,10 @@
-import { InMemoryUsersRepository } from "../../../../../test/repo/in-memory-users-repository";
+import { InMemoryUsersRepository } from "../../../../../test/repo/in-memory-users-repository.ts";
 import { beforeEach, describe, expect, it } from "vitest";
-import { UpgradeAccountToSellerUseCase } from "./upgrade-account-to-seller";
-import { makeUser } from "test/factories/makeUser";
-import { Role } from "../../enterprise/value-objects/role";
-import { ResourceNotFoundError } from "@/core/errors/resource-not-found-error";
-import { UserAlreadySellerError } from "@/core/errors/user-already-seller-error";
+import { UpgradeAccountToSellerUseCase } from "./upgrade-account-to-seller.ts";
+import { makeUser } from "#test/factories/makeUser.ts";
+import { Role } from "../../enterprise/value-objects/role.ts";
+import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
+import { UserAlreadySellerError } from "#src/core/errors/user-already-seller-error.ts";
 
 let inMemoryUsersRepository: InMemoryUsersRepository;
 let sut: UpgradeAccountToSellerUseCase;

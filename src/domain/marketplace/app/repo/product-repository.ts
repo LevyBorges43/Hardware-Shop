@@ -1,5 +1,5 @@
-import { PaginationParams } from "@/core/repo/pagination-params";
-import { Product } from "../../enterprise/entities/product";
+import type { PaginationParams } from "#src/core/repo/pagination-params.ts";
+import { Product } from "../../enterprise/entities/product.ts";
 
 export interface ProductRepository {
     create(product: Product): Promise<Product>

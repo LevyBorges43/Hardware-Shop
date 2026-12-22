@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { PrismaOrderMapper } from "./prisma-order-mapper";
-import { makeOrder } from "test/factories/make-order";
-import { makeOrderItem } from "test/factories/make-order-item";
-import { UniqueEntityId } from "@/core/unique-entity-id";
+import { PrismaOrderMapper } from "./prisma-order-mapper.ts";
+import { makeOrder } from "#test/factories/make-order.ts";
+import { makeOrderItem } from "#test/factories/make-order-item.ts";
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
 
 describe("PrismaOrderMapper", () => {
   it("should map domain Order to Prisma Order object", () => {

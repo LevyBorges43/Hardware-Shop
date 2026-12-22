@@ -1,9 +1,9 @@
-import { FastifyInstance } from "fastify";
-import { loginRequired } from "../middleware/login-required";
-import { verifyJwt } from "../middleware/verify-jwt";
-import { addProductToCartController } from "../controller/add-product-to-cart-controller";
-import { getUserProductCartController } from "../controller/get-user-product-cart-controller";
-import { deleteProductFromCartController } from "../controller/delete-product-from-cart-controller";
+import type { FastifyInstance } from "fastify";
+import { loginRequired } from "../middleware/login-required.ts";
+import { verifyJwt } from "../middleware/verify-jwt.ts";
+import { addProductToCartController } from "../controller/add-product-to-cart-controller.ts";
+import { getUserProductCartController } from "../controller/get-user-product-cart-controller.ts";
+import { deleteProductFromCartController } from "../controller/delete-product-from-cart-controller.ts";
 
 export function cartRoutes(app: FastifyInstance) {
   app.post(

@@ -1,12 +1,12 @@
-import { FastifyInstance } from "fastify";
-import { registerUserController } from "../controller/register-user-controller";
-import { loginUserController } from "../controller/login-user-controller";
-import { changeUserPasswordController } from "../controller/change-user-password-controller";
-import { changeUserEmailController } from "../controller/change-user-email-controller";
-import { upgradeAccountToSellerController } from "../controller/upgrade-account-to-seller-controller";
-import { profileController } from "../controller/profile-controller";
-import { verifyJwt } from "../middleware/verify-jwt";
-import { loginRequired } from "../middleware/login-required";
+import type { FastifyInstance } from "fastify";
+import { registerUserController } from "../controller/register-user-controller.ts";
+import { loginUserController } from "../controller/login-user-controller.ts";
+import { changeUserPasswordController } from "../controller/change-user-password-controller.ts";
+import { changeUserEmailController } from "../controller/change-user-email-controller.ts";
+import { upgradeAccountToSellerController } from "../controller/upgrade-account-to-seller-controller.ts";
+import { profileController } from "../controller/profile-controller.ts";
+import { verifyJwt } from "../middleware/verify-jwt.ts";
+import { loginRequired } from "../middleware/login-required.ts";
 
 export function userRoutes(app: FastifyInstance) {
   app.post(

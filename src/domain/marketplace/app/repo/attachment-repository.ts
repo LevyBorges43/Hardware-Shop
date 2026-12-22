@@ -1,4 +1,4 @@
-import { Attachment } from "../../enterprise/entities/attachment";
+import { Attachment } from "../../enterprise/entities/attachment.ts";
 
 export interface AttachmentRepository {
   create(attachment: Attachment): Promise<Attachment>;

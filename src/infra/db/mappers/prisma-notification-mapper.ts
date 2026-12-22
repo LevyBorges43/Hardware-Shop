@@ -1,7 +1,7 @@
-import { UniqueEntityId } from "@/core/unique-entity-id";
-import { EventType } from "@/domain/notification/app/events-types";
-import { Notification } from "@/domain/notification/enterprise/entities/notification";
-import { Notification as PrismaNotification, EventType as PrismaEventType } from "generated/prisma";
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
+import type { EventType } from "#src/domain/notification/app/events-types.ts";
+import { Notification } from "#src/domain/notification/enterprise/entities/notification.ts";
+import { type Notification as PrismaNotification, EventType as PrismaEventType } from "#generated/prisma";
 
 export class PrismaNotificationMapper {
   static toDomain(raw: PrismaNotification): Notification {

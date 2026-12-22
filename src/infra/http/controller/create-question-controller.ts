@@ -1,7 +1,7 @@
-import { FastifyReply, FastifyRequest } from "fastify";
+import type { FastifyReply, FastifyRequest } from "fastify";
 import z from "zod";
-import { makeCreateQuestionUseCase } from "../factories/make-create-question-use-case";
-import { HttpErrorPresenter } from "../presenters/error/http-error-presenter";
+import { makeCreateQuestionUseCase } from "../factories/make-create-question-use-case.ts";
+import { HttpErrorPresenter } from "../presenters/error/http-error-presenter.ts";
 
 export async function createQuestionController(req: FastifyRequest, reply: FastifyReply){
     const idSchema = z.string().uuid()

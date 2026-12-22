@@ -1,5 +1,4 @@
-import { FastifyReply } from "fastify/types/reply";
-import { FastifyRequest } from "fastify/types/request";
+import type { FastifyReply, FastifyRequest } from "fastify";
 
 export async function verifyJwt(req: FastifyRequest, reply: FastifyReply) {
   try {

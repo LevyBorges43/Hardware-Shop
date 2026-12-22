@@ -1,6 +1,6 @@
-import { Notification } from '@/domain/notification/enterprise/entities/notification'
-import { NotificationsRepository } from '../repo/notification-repository'
-import { Either, right } from '@/core/either'
+import { Notification } from '#src/domain/notification/enterprise/entities/notification.ts'
+import type { NotificationsRepository } from '../repo/notification-repository.ts'
+import { type Either, right } from '#src/core/either.ts'
 
 interface ListNewQuestionsNotificationsUseCaseRequest {
     recipientId: string
@@ -12,7 +12,11 @@ type ListNewQuestionsNotificationsUseCaseResponse = Either<null, {
 }>
 
 export class ListNewQuestionsNotificationsUseCase {
-    constructor(private notificationsRepository: NotificationsRepository) { }
+    private notificationsRepository: NotificationsRepository;
+
+    constructor(notificationsRepository: NotificationsRepository) {
+      this.notificationsRepository = notificationsRepository;
+    }
 
     async execute({ recipientId, eventType }: ListNewQuestionsNotificationsUseCaseRequest): Promise<ListNewQuestionsNotificationsUseCaseResponse> {
         const notifications = await this.notificationsRepository.findMany(

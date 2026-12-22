@@ -1,8 +1,8 @@
 import { describe, it, expect, vi } from 'vitest'
 import Stripe, { type Stripe as StripeClient } from 'stripe'
-import { StripePaymentGateway } from './stripe-payment-gateway'
-import { PaymentConfigurationError } from '@/core/errors/payment-configuration-error'
-import { PaymentDeclinedError } from '@/core/errors/payment-declined-error'
+import { StripePaymentGateway } from './stripe-payment-gateway.ts'
+import { PaymentConfigurationError } from '#src/core/errors/payment-configuration-error.ts'
+import { PaymentDeclinedError } from '#src/core/errors/payment-declined-error.ts'
 
 describe('StripePaymentGateway', () => {
     function makeStripeMock(createImpl: ReturnType<typeof vi.fn>) {

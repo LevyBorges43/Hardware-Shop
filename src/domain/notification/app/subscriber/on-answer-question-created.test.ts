@@ -1,13 +1,13 @@
-import { describe, it, beforeEach, vi, expect, MockInstance } from 'vitest'
-import { OnAnswerQuestionCreated } from './on-answer-question-created'
-import { makeQuestion } from 'test/factories/makeQuestion'
-import { InMemoryQuestionRepository } from 'test/repo/in-memory-question-repository'
-import { InMemoryProductsRepository } from 'test/repo/in-memory-product-repository'
-import { SendNotificationUseCase } from '../use-case/send-notification'
-import { InMemoryNotificationsRepository } from 'test/repo/in-memory-notification-repository'
-import { makeAnswerQuestion } from 'test/factories/make-answer'
-import { InMemoryAnswerQuestionsRepository } from 'test/repo/in-memory-answer-questions-repository'
-import { waitFor } from 'test/utils/wait-for'
+import { describe, it, beforeEach, vi, expect, type MockInstance } from 'vitest'
+import { OnAnswerQuestionCreated } from './on-answer-question-created.ts'
+import { makeQuestion } from '#test/factories/makeQuestion.ts'
+import { InMemoryQuestionRepository } from '#test/repo/in-memory-question-repository.ts'
+import { InMemoryProductsRepository } from '#test/repo/in-memory-product-repository.ts'
+import { SendNotificationUseCase } from '../use-case/send-notification.ts'
+import { InMemoryNotificationsRepository } from '#test/repo/in-memory-notification-repository.ts'
+import { makeAnswerQuestion } from '#test/factories/make-answer.ts'
+import { InMemoryAnswerQuestionsRepository } from '#test/repo/in-memory-answer-questions-repository.ts'
+import { waitFor } from '#test/utils/wait-for.ts'
 
 let inMemoryQuestionRepository: InMemoryQuestionRepository
 let inMemoryAnswerQuestionRepository: InMemoryAnswerQuestionsRepository

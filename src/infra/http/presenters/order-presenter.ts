@@ -1,4 +1,4 @@
-import { Order } from "@/domain/payment/enterprise/entities/order";
+import { Order } from "#src/domain/payment/enterprise/entities/order.ts";
 
 export class OrderPresenter {
   static toHTTP(order: Order) {

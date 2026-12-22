@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { UniqueEntityId } from '@/core/unique-entity-id'
-import { CartProduct } from '@/domain/marketplace/enterprise/entities/cart-product'
-import { makeProduct } from '../../../../../test/factories/makeProduct'
-import { OrderSplitter } from './order-splitter'
+import { UniqueEntityId } from '#src/core/unique-entity-id.ts'
+import { CartProduct } from '#src/domain/marketplace/enterprise/entities/cart-product.ts'
+import { makeProduct } from '../../../../../test/factories/makeProduct.ts'
+import { OrderSplitter } from './order-splitter.ts'
 
 describe('OrderSplitter', () => {
     it('should group items by seller and calculate total amount without creating orders yet', () => {

@@ -1,7 +1,7 @@
-import { FastifyInstance } from "fastify";
-import { uploadAttachmentController } from "../controller/upload-attachment-controller";
-import { loginRequired } from "../middleware/login-required";
-import { verifyJwt } from "../middleware/verify-jwt";
+import type { FastifyInstance } from "fastify";
+import { uploadAttachmentController } from "../controller/upload-attachment-controller.ts";
+import { loginRequired } from "../middleware/login-required.ts";
+import { verifyJwt } from "../middleware/verify-jwt.ts";
 
 export function attachmentRoutes(app: FastifyInstance) {
   app.post(

@@ -1,8 +1,8 @@
 import { describe, beforeEach, it, expect } from 'vitest'
-import { ListNewAnswerQuestionNotificationUseCase } from './list-new-answer-question-notification'
-import { InMemoryNotificationsRepository } from 'test/repo/in-memory-notification-repository'
-import { UniqueEntityId } from '@/core/unique-entity-id'
-import { makeNotification } from 'test/factories/make-notification'
+import { ListNewAnswerQuestionNotificationUseCase } from './list-new-answer-question-notification.ts'
+import { InMemoryNotificationsRepository } from '#test/repo/in-memory-notification-repository.ts'
+import { UniqueEntityId } from '#src/core/unique-entity-id.ts'
+import { makeNotification } from '#test/factories/make-notification.ts'
 
 let inMemoryNotificationsRepository: InMemoryNotificationsRepository
 let sut: ListNewAnswerQuestionNotificationUseCase

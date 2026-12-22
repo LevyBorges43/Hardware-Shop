@@ -1,8 +1,8 @@
-import { FastifyReply, FastifyRequest } from "fastify";
+import type { FastifyReply, FastifyRequest } from "fastify";
 import z from "zod";
-import { makeRegisterUserUseCase } from "../factories/make-register-user-use-case";
-import { UserPresenter } from "@/infra/http/presenters/user-presenter";
-import { HttpErrorPresenter } from "@/infra/http/presenters/error/http-error-presenter";
+import { makeRegisterUserUseCase } from "../factories/make-register-user-use-case.ts";
+import { UserPresenter } from "#src/infra/http/presenters/user-presenter.ts";
+import { HttpErrorPresenter } from "#src/infra/http/presenters/error/http-error-presenter.ts";
 
 export async function registerUserController(req: FastifyRequest, reply: FastifyReply) {
   const registerUserSchema = z.object({

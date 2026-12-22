@@ -1,12 +1,12 @@
-import { InMemoryProductsRepository } from "test/repo/in-memory-product-repository";
-import { Role } from "../../enterprise/value-objects/role";
+import { InMemoryProductsRepository } from "#test/repo/in-memory-product-repository.ts";
+import { Role } from "../../enterprise/value-objects/role.ts";
 import { beforeEach, describe, expect, it } from "vitest";
-import { ListSellerPoductsUseCase } from "./list-seller-products";
-import { makeUser } from "test/factories/makeUser";
-import { InMemoryUsersRepository } from "test/repo/in-memory-users-repository";
-import { makeProduct } from "test/factories/makeProduct";
-import { ResourceNotFoundError } from "@/core/errors/resource-not-found-error";
-import { UserNotAllowedError } from "@/core/errors/user-not-allowed-error";
+import { ListSellerPoductsUseCase } from "./list-seller-products.ts";
+import { makeUser } from "#test/factories/makeUser.ts";
+import { InMemoryUsersRepository } from "#test/repo/in-memory-users-repository.ts";
+import { makeProduct } from "#test/factories/makeProduct.ts";
+import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
+import { UserNotAllowedError } from "#src/core/errors/user-not-allowed-error.ts";
 
 let inMemoryUsersRepository: InMemoryUsersRepository
 let inMemoryProductsRepository: InMemoryProductsRepository

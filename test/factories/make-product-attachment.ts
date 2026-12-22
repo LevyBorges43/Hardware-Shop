@@ -1,5 +1,5 @@
-import { ProductAttachment, ProductAttachmentProps } from "@/domain/marketplace/enterprise/entities/product-attachment"
-import { UniqueEntityId } from "@/core/unique-entity-id"
+import { ProductAttachment, type ProductAttachmentProps } from "#src/domain/marketplace/enterprise/entities/product-attachment.ts"
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts"
 
 export function makeProductAttachment(
     override: Partial<ProductAttachmentProps> = {},

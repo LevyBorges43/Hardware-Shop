@@ -1,8 +1,8 @@
-import { FastifyReply, FastifyRequest } from "fastify";
+import type { FastifyReply, FastifyRequest } from "fastify";
 import z from "zod";
-import { makeRejectOrderUseCase } from "../factories/make-reject-order-use-case";
-import { HttpErrorPresenter } from "../presenters/error/http-error-presenter";
-import { OrderPresenter } from "../presenters/order-presenter";
+import { makeRejectOrderUseCase } from "../factories/make-reject-order-use-case.ts";
+import { HttpErrorPresenter } from "../presenters/error/http-error-presenter.ts";
+import { OrderPresenter } from "../presenters/order-presenter.ts";
 
 export async function rejectOrderController(
   req: FastifyRequest,

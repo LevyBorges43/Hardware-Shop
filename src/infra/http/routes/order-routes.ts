@@ -1,12 +1,12 @@
-import { FastifyInstance } from "fastify";
-import { loginRequired } from "../middleware/login-required";
-import { verifyJwt } from "../middleware/verify-jwt";
-import { checkoutController } from "../controller/checkout-controller";
-import { approveOrderController } from "../controller/approve-order-controller";
-import { rejectOrderController } from "../controller/reject-order-controller";
-import { listOrderHistoryController } from "../controller/list-order-history-controller";
-import { listPendingOrdersBySellerController } from "../controller/list-pending-orders-by-seller-controller";
-import { listOrderConfirmedBySellerController } from "../controller/list-order-confirmed-by-seller-controller";
+import type { FastifyInstance } from "fastify";
+import { loginRequired } from "../middleware/login-required.ts";
+import { verifyJwt } from "../middleware/verify-jwt.ts";
+import { checkoutController } from "../controller/checkout-controller.ts";
+import { approveOrderController } from "../controller/approve-order-controller.ts";
+import { rejectOrderController } from "../controller/reject-order-controller.ts";
+import { listOrderHistoryController } from "../controller/list-order-history-controller.ts";
+import { listPendingOrdersBySellerController } from "../controller/list-pending-orders-by-seller-controller.ts";
+import { listOrderConfirmedBySellerController } from "../controller/list-order-confirmed-by-seller-controller.ts";
 
 const orderSchemaProperties = {
   id: { type: "string", format: "uuid", example: "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d" },

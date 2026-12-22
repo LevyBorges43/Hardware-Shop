@@ -1,4 +1,4 @@
-import { Uploader, UploadParams, UploadResult } from "@/domain/marketplace/app/storage/uploader";
+import type { Uploader, UploadParams, UploadResult } from "#src/domain/marketplace/app/storage/uploader.ts";
 
 export class FakeUploader implements Uploader {
   public uploads: UploadParams[] = [];

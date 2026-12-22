@@ -1,5 +1,5 @@
-import { HardwareType } from "./product-category";
-import { SPEC_REGISTRY, SpecDefinition, SpecValueType } from "./spec-definition";
+import type { HardwareType } from "./product-category.ts";
+import { SPEC_REGISTRY, type SpecDefinition, type SpecValueType } from "./spec-definition.ts";
 
 export interface ResolvedSpec {
   key: string;
@@ -12,7 +12,11 @@ export interface ResolvedSpec {
 export type SpecInput = Record<string, number | string | boolean>;
 
 export class ProductSpecs {
-  private constructor(private readonly _items: ResolvedSpec[]) {}
+  private readonly _items: ResolvedSpec[];
+
+  private constructor(_items: ResolvedSpec[]) {
+    this._items = _items;
+  }
 
   public static create(input: SpecInput, category: HardwareType): ProductSpecs {
     const definitions = SPEC_REGISTRY[category];

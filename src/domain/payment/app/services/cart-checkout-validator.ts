@@ -1,10 +1,10 @@
-import { Either, left, right } from "@/core/either";
-import { InsufficientStockError } from "@/core/errors/insufficient-stock-error";
-import { PriceMismatchError } from "@/core/errors/price-mismatch-error";
-import { ResourceNotFoundError } from "@/core/errors/resource-not-found-error";
-import { ProductRepository } from "@/domain/marketplace/app/repo/product-repository";
-import { CartProduct } from "@/domain/marketplace/enterprise/entities/cart-product";
-import { Product } from "@/domain/marketplace/enterprise/entities/product";
+import { type Either, left, right } from "#src/core/either.ts";
+import { InsufficientStockError } from "#src/core/errors/insufficient-stock-error.ts";
+import { PriceMismatchError } from "#src/core/errors/price-mismatch-error.ts";
+import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
+import type { ProductRepository } from "#src/domain/marketplace/app/repo/product-repository.ts";
+import { CartProduct } from "#src/domain/marketplace/enterprise/entities/cart-product.ts";
+import { Product } from "#src/domain/marketplace/enterprise/entities/product.ts";
 
 export interface ValidatedCheckoutItem {
     product: Product;
@@ -17,7 +17,11 @@ export type CartCheckoutValidationResult = Either<
 >
 
 export class CartCheckoutValidator {
-    constructor(private productRepository: ProductRepository) { }
+    private productRepository: ProductRepository;
+
+    constructor(productRepository: ProductRepository) {
+      this.productRepository = productRepository;
+    }
 
     async validate(cartItems: CartProduct[]): Promise<CartCheckoutValidationResult> {
         const validatedItems: ValidatedCheckoutItem[] = []

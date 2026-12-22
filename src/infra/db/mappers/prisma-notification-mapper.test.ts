@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { PrismaNotificationMapper } from "./prisma-notification-mapper";
-import { makeNotification } from "test/factories/make-notification";
-import { UniqueEntityId } from "@/core/unique-entity-id";
+import { PrismaNotificationMapper } from "./prisma-notification-mapper.ts";
+import { makeNotification } from "#test/factories/make-notification.ts";
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
 
 describe("PrismaNotificationMapper", () => {
   it("should map domain Notification to Prisma Notification object", () => {

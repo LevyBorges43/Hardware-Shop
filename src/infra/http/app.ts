@@ -3,14 +3,14 @@ import fastifyMultipart from "@fastify/multipart";
 import fastifyJwt from "@fastify/jwt";
 import fastifySwagger from "@fastify/swagger";
 import fastifySwaggerUi from "@fastify/swagger-ui";
-import { userRoutes } from "./routes/user-routes";
-import { attachmentRoutes } from "./routes/attachment-routes";
-import { env } from "./env";
-import { productRoutes } from "./routes/product-routes";
-import { cartRoutes } from "./routes/cart-routes";
-import { notificationRoutes } from "./routes/notification-routes";
-import { orderRoutes } from "./routes/order-routes";
-import { registerNotificationSubscribers } from "../events";
+import { userRoutes } from "./routes/user-routes.ts";
+import { attachmentRoutes } from "./routes/attachment-routes.ts";
+import { env } from "./env/index.ts";
+import { productRoutes } from "./routes/product-routes.ts";
+import { cartRoutes } from "./routes/cart-routes.ts";
+import { notificationRoutes } from "./routes/notification-routes.ts";
+import { orderRoutes } from "./routes/order-routes.ts";
+import { registerNotificationSubscribers } from "../events/index.ts";
 
 export const app = fastify({
   ajv: {

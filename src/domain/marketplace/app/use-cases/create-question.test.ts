@@ -1,13 +1,13 @@
-import { InMemoryQuestionRepository } from "test/repo/in-memory-question-repository"
-import { InMemoryProductsRepository } from "test/repo/in-memory-product-repository"
-import { CreateQuestionUseCase } from "./create-question"
+import { InMemoryQuestionRepository } from "#test/repo/in-memory-question-repository.ts"
+import { InMemoryProductsRepository } from "#test/repo/in-memory-product-repository.ts"
+import { CreateQuestionUseCase } from "./create-question.ts"
 import { beforeEach, describe, it, expect } from "vitest"
-import { makeUser } from "test/factories/makeUser"
-import { Role } from "../../enterprise/value-objects/role"
-import { InMemoryUsersRepository } from "test/repo/in-memory-users-repository"
-import { makeProduct } from "test/factories/makeProduct"
+import { makeUser } from "#test/factories/makeUser.ts"
+import { Role } from "../../enterprise/value-objects/role.ts"
+import { InMemoryUsersRepository } from "#test/repo/in-memory-users-repository.ts"
+import { makeProduct } from "#test/factories/makeProduct.ts"
 import { randomUUID } from "node:crypto"
-import { UserNotAllowedError } from "@/core/errors/user-not-allowed-error"
+import { UserNotAllowedError } from "#src/core/errors/user-not-allowed-error.ts"
 
 let inMemoryUserRepository: InMemoryUsersRepository
 let inMemoryCommentRepository: InMemoryQuestionRepository

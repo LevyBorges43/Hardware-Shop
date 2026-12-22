@@ -1,5 +1,5 @@
-import { FastifyReply } from "fastify";
-import { errorStatusMap } from "@/core/errors/erros-status-map";
+import type { FastifyReply } from "fastify";
+import { errorStatusMap } from "#src/core/errors/erros-status-map.ts";
 
 export class HttpErrorPresenter {
   static toHTTP(error: unknown, reply: FastifyReply) {

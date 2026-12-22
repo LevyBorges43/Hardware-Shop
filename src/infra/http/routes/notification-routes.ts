@@ -1,8 +1,8 @@
-import { FastifyInstance } from "fastify";
-import { loginRequired } from "../middleware/login-required";
-import { verifyJwt } from "../middleware/verify-jwt";
-import { listNewQuestionsNotificationsController } from "../controller/list-new-questions-notifications-controller";
-import { listNewAnswerQuestionNotificationController } from "../controller/list-new-answer-question-notification-controller";
+import type { FastifyInstance } from "fastify";
+import { loginRequired } from "../middleware/login-required.ts";
+import { verifyJwt } from "../middleware/verify-jwt.ts";
+import { listNewQuestionsNotificationsController } from "../controller/list-new-questions-notifications-controller.ts";
+import { listNewAnswerQuestionNotificationController } from "../controller/list-new-answer-question-notification-controller.ts";
 
 const notificationSchemaProperties = {
   id: { type: "string", format: "uuid", example: "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d" },
@@ -73,4 +73,3 @@ export function notificationRoutes(app: FastifyInstance) {
     listNewAnswerQuestionNotificationController,
   );
 }
-

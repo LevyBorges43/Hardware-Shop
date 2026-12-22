@@ -1,14 +1,21 @@
-import { EventHandler } from "@/core/events/event-handler";
-import { SendNotificationUseCase } from "../use-case/send-notification";
-import { DomainEvents } from "@/core/events/domain-events";
-import { AnswerQuestionsCreatedEvent } from "@/domain/marketplace/enterprise/events/answer-question-created";
-import { QuestionRepository } from "@/domain/marketplace/app/repo/question-repository";
+import type { EventHandler } from "#src/core/events/event-handler.ts";
+import { SendNotificationUseCase } from "../use-case/send-notification.ts";
+import { DomainEvents } from "#src/core/events/domain-events.ts";
+import { AnswerQuestionsCreatedEvent } from "#src/domain/marketplace/enterprise/events/answer-question-created.ts";
+import type { QuestionRepository } from "#src/domain/marketplace/app/repo/question-repository.ts";
 
 export class OnAnswerQuestionCreated implements EventHandler {
+    private questionsRepository: QuestionRepository;
+    private sendNotificationUseCase: SendNotificationUseCase;
+
     constructor(
-        private questionsRepository: QuestionRepository,
-        private sendNotificationUseCase: SendNotificationUseCase
-    ) { this.setupSubscriptions() }
+        questionsRepository: QuestionRepository,
+        sendNotificationUseCase: SendNotificationUseCase
+    ) {
+        this.questionsRepository = questionsRepository;
+        this.sendNotificationUseCase = sendNotificationUseCase;
+        this.setupSubscriptions();
+    }
 
     setupSubscriptions(): void {
         DomainEvents.register(

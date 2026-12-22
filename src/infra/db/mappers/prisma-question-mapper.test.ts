@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { PrismaQuestionMapper } from "./prisma-question-mapper";
-import { makeQuestion } from "test/factories/makeQuestion";
-import { UniqueEntityId } from "@/core/unique-entity-id";
+import { PrismaQuestionMapper } from "./prisma-question-mapper.ts";
+import { makeQuestion } from "#test/factories/makeQuestion.ts";
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
 
 describe("PrismaQuestionMapper", () => {
   it("should map domain Question to Prisma Question object", async () => {

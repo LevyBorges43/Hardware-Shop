@@ -10,7 +10,11 @@ export const HardwareTypes = [
 export type HardwareType = (typeof HardwareTypes)[number];
 
 export class ProductCategory {
-  private constructor(private readonly _value: HardwareType) {}
+  private readonly _value: HardwareType;
+
+  private constructor(_value: HardwareType) {
+    this._value = _value;
+  }
 
   public static create(value: string): ProductCategory {
     const trimmedValue = value.trim();

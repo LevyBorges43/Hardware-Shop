@@ -1,11 +1,10 @@
-import { Either, left, right } from "@/core/either";
-import { UsersRepository } from "../repo/users-repository";
-import { InvalidCredentialError } from "@/core/errors/invalid-credential-error";
+import { type Either, left, right } from "#src/core/either.ts";
+import type { UsersRepository } from "../repo/users-repository.ts";
+import { InvalidCredentialError } from "#src/core/errors/invalid-credential-error.ts";
 
-import { User } from "../../enterprise/entities/user";
+import { User } from "../../enterprise/entities/user.ts";
 import { compare } from "bcryptjs";
-import { Bcrypt } from "../../infra/cryptography/bcrypt";
-import { BalanceRetrieveParams } from "stripe/cjs/resources/Balance";
+import type { Bcrypt } from "../../infra/cryptography/bcrypt.ts";
 
 interface LoginUseCaseRequest {
   email: string;
@@ -20,10 +19,16 @@ type LoginUseCaseResponse = Either<
 >;
 
 export class LoginUseCase {
+  private usersRepository: UsersRepository;
+  private hasheComparer: Bcrypt;
+
   constructor(
-    private usersRepository: UsersRepository,
-    private hasheComparer: Bcrypt,
-  ) {}
+    usersRepository: UsersRepository,
+    hasheComparer: Bcrypt,
+  ) {
+    this.usersRepository = usersRepository;
+    this.hasheComparer = hasheComparer;
+  }
 
   async execute({
     email,

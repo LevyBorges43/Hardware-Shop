@@ -1,7 +1,7 @@
-import { CartRepository } from "../repo/cart-repository";
-import { Either, left, right } from "@/core/either";
-import { UsersRepository } from "../repo/users-repository";
-import { ResourceNotFoundError } from "@/core/errors/resource-not-found-error";
+import type { CartRepository } from "../repo/cart-repository.ts";
+import { type Either, left, right } from "#src/core/either.ts";
+import type { UsersRepository } from "../repo/users-repository.ts";
+import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
 
 interface DeleteProductFromCartUseCaseRequest {
     productId: string
@@ -11,9 +11,15 @@ interface DeleteProductFromCartUseCaseRequest {
 type DeleteProductFromCartUseCaseResponse = Either<ResourceNotFoundError, {}>
 
 export class DeleteProductFromCartUseCase {
+    private usersRepository: UsersRepository;
+    private cartRepository: CartRepository;
+
     constructor(
-        private usersRepository: UsersRepository,
-        private cartRepository: CartRepository) { }
+        usersRepository: UsersRepository,
+        cartRepository: CartRepository) {
+      this.usersRepository = usersRepository;
+      this.cartRepository = cartRepository;
+    }
 
     async execute({
         userId,

@@ -1,6 +1,6 @@
-import { ProductRepository } from "../repo/product-repository";
-import { Either, right } from "@/core/either";
-import { Product } from "../../enterprise/entities/product";
+import type { ProductRepository } from "../repo/product-repository.ts";
+import { type Either, right } from "#src/core/either.ts";
+import { Product } from "../../enterprise/entities/product.ts";
 
 interface SearchProductUseCaseRequest {
     query: string
@@ -11,7 +11,11 @@ type SearchProductUseCaseResponse = Either<null, {
 }>
 
 export class SearchProductUseCase {
-    constructor(private productsRepository: ProductRepository) { }
+    private productsRepository: ProductRepository;
+
+    constructor(productsRepository: ProductRepository) {
+      this.productsRepository = productsRepository;
+    }
 
     async execute({
         query

@@ -1,12 +1,12 @@
-import { Either, left, right } from "@/core/either";
-import { ResourceNotFoundError } from "@/core/errors/resource-not-found-error";
-import { UserNotAllowedError } from "@/core/errors/user-not-allowed-error";
-import { AnswerQuestion } from "../../enterprise/entities/answer-question";
-import { AnswerQuestionRepository } from "../repo/answer-question-repository";
-import { QuestionRepository } from "../repo/question-repository";
-import { UniqueEntityId } from "@/core/unique-entity-id";
-import { ProductRepository } from "../repo/product-repository";
-import { ResourceDoesNotBelongError } from "@/core/errors/resource-does-not-belong-error";
+import { type Either, left, right } from "#src/core/either.ts";
+import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
+import { UserNotAllowedError } from "#src/core/errors/user-not-allowed-error.ts";
+import { AnswerQuestion } from "../../enterprise/entities/answer-question.ts";
+import type { AnswerQuestionRepository } from "../repo/answer-question-repository.ts";
+import type { QuestionRepository } from "../repo/question-repository.ts";
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
+import type { ProductRepository } from "../repo/product-repository.ts";
+import { ResourceDoesNotBelongError } from "#src/core/errors/resource-does-not-belong-error.ts";
 
 interface CreateAnswerQuestionUseCaseRequest {
     authorId: string;
@@ -20,11 +20,19 @@ type CreateAnswerQuestionUseCaseResponse = Either<ResourceNotFoundError | UserNo
 }>
 
 export class CreateAnswerQuestionUseCase {
+    private productRepository: ProductRepository;
+    private questionRepository: QuestionRepository;
+    private answerQuestionRepository: AnswerQuestionRepository;
+
     constructor(
-        private productRepository: ProductRepository,
-        private questionRepository: QuestionRepository,
-        private answerQuestionRepository: AnswerQuestionRepository
-    ) { }
+        productRepository: ProductRepository,
+        questionRepository: QuestionRepository,
+        answerQuestionRepository: AnswerQuestionRepository
+    ) {
+      this.productRepository = productRepository;
+      this.questionRepository = questionRepository;
+      this.answerQuestionRepository = answerQuestionRepository;
+    }
 
     async execute({
         authorId,

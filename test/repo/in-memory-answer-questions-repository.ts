@@ -1,7 +1,7 @@
-import { AnswerQuestionRepository } from "@/domain/marketplace/app/repo/answer-question-repository";
-import { AnswerQuestion } from "@/domain/marketplace/enterprise/entities/answer-question";
-import { PaginationParams } from "@/core/repo/pagination-params";
-import { DomainEvents } from "@/core/events/domain-events";
+import type { AnswerQuestionRepository } from "#src/domain/marketplace/app/repo/answer-question-repository.ts";
+import { AnswerQuestion } from "#src/domain/marketplace/enterprise/entities/answer-question.ts";
+import type { PaginationParams } from "#src/core/repo/pagination-params.ts";
+import { DomainEvents } from "#src/core/events/domain-events.ts";
 
 export class InMemoryAnswerQuestionsRepository implements AnswerQuestionRepository {
     public answerQuestion: AnswerQuestion[] = []

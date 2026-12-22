@@ -1,12 +1,12 @@
-import { Either } from "@/core/either"
-import { Cart } from "../../enterprise/entities/cart"
-import { CartProduct } from "../../enterprise/entities/cart-product";
-import { CartRepository } from "../repo/cart-repository"
-import { ProductRepository } from "../repo/product-repository";
-import { UniqueEntityId } from "@/core/unique-entity-id";
-import { ResourceNotFoundError } from "@/core/errors/resource-not-found-error";
-import { InsufficientStockError } from "@/core/errors/insufficient-stock-error";
-import { left, right } from "@/core/either";
+import type { Either } from "#src/core/either.ts"
+import { Cart } from "../../enterprise/entities/cart.ts"
+import { CartProduct } from "../../enterprise/entities/cart-product.ts";
+import type { CartRepository } from "../repo/cart-repository.ts"
+import type { ProductRepository } from "../repo/product-repository.ts";
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
+import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
+import { InsufficientStockError } from "#src/core/errors/insufficient-stock-error.ts";
+import { left, right } from "#src/core/either.ts";
 
 interface AddProductToCartUseCaseRequest {
     userId: string;
@@ -20,10 +20,16 @@ type AddProductToCartUseCaseResponse = Either<
 >
 
 export class AddProductToCartUseCase {
+    private cartRepository: CartRepository;
+    private productRepository: ProductRepository;
+
     constructor(
-        private cartRepository: CartRepository,
-        private productRepository: ProductRepository
-    ) { }
+        cartRepository: CartRepository,
+        productRepository: ProductRepository
+    ) {
+      this.cartRepository = cartRepository;
+      this.productRepository = productRepository;
+    }
 
     async execute({
         userId,

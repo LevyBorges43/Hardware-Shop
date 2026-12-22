@@ -1,5 +1,5 @@
-import { CartRepository } from "@/domain/marketplace/app/repo/cart-repository";
-import { Cart } from "@/domain/marketplace/enterprise/entities/cart";
+import type { CartRepository } from "#src/domain/marketplace/app/repo/cart-repository.ts";
+import { Cart } from "#src/domain/marketplace/enterprise/entities/cart.ts";
 
 export class InMemoryCartRepository implements CartRepository {
     public carts: Cart[] = []

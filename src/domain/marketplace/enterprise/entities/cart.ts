@@ -1,8 +1,8 @@
-import { CartProductList } from "./cart-product-list";
-import { CartProduct } from "./cart-product";
-import { UniqueEntityId } from "@/core/unique-entity-id";
-import { AggregateRoot } from "@/core/entities/aggregate-root";
-import { Optional } from "@/core/types/optional";
+import { CartProductList } from "./cart-product-list.ts";
+import { CartProduct } from "./cart-product.ts";
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
+import { AggregateRoot } from "#src/core/entities/aggregate-root.ts";
+import type { Optional } from "#src/core/types/optional.ts";
 
 interface CartProps {
     id?: UniqueEntityId

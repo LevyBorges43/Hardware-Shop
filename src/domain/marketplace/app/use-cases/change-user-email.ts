@@ -1,13 +1,13 @@
-import { Either } from "@/core/either";
-import { UserAlreadyExistsError } from "@/core/errors/user-already-exists-error";
-import { UsersRepository } from "../repo/users-repository";
-import { ResourceNotFoundError } from "@/core/errors/resource-not-found-error";
-import { left } from "@/core/either";
-import { right } from "@/core/either";
-import { User } from "../../enterprise/entities/user";
-import { SameOldCredentialsError } from "@/core/errors/same-old-credentials-error";
-import { InvalidCredentialError } from "@/core/errors/invalid-credential-error";
-import { Bcrypt } from "../../infra/cryptography/bcrypt";
+import type { Either } from "#src/core/either.ts";
+import { UserAlreadyExistsError } from "#src/core/errors/user-already-exists-error.ts";
+import type { UsersRepository } from "../repo/users-repository.ts";
+import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
+import { left } from "#src/core/either.ts";
+import { right } from "#src/core/either.ts";
+import { User } from "../../enterprise/entities/user.ts";
+import { SameOldCredentialsError } from "#src/core/errors/same-old-credentials-error.ts";
+import { InvalidCredentialError } from "#src/core/errors/invalid-credential-error.ts";
+import type { Bcrypt } from "../../infra/cryptography/bcrypt.ts";
 
 export interface ChangeUserEmailUseCaseRequest {
   userId: string;
@@ -26,10 +26,16 @@ export type ChangeUserEmailUseCaseResponse = Either<
 >;
 
 export class ChangeUserEmailUseCase {
+  private usersRepository: UsersRepository;
+  private bcrypt: Bcrypt;
+
   constructor(
-    private usersRepository: UsersRepository,
-    private bcrypt: Bcrypt,
-  ) {}
+    usersRepository: UsersRepository,
+    bcrypt: Bcrypt,
+  ) {
+    this.usersRepository = usersRepository;
+    this.bcrypt = bcrypt;
+  }
 
   async execute({
     userId,

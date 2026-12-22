@@ -1,8 +1,8 @@
-import { UniqueEntityId } from '@/core/unique-entity-id'
-import { Either, right } from '@/core/either'
-import { Notification } from '../../enterprise/entities/notification'
-import { NotificationsRepository } from '../repo/notification-repository'
-import { EventType } from '../events-types'
+import { UniqueEntityId } from '#src/core/unique-entity-id.ts'
+import { type Either, right } from '#src/core/either.ts'
+import { Notification } from '../../enterprise/entities/notification.ts'
+import type { NotificationsRepository } from '../repo/notification-repository.ts'
+import type { EventType } from '../events-types.ts'
 
 export interface SendNotificationUseCaseRequest {
     recipientId: string
@@ -19,7 +19,11 @@ export type SendNotificationUseCaseResponse = Either<
 >
 
 export class SendNotificationUseCase {
-    constructor(private notificationsRepository: NotificationsRepository) { }
+    private notificationsRepository: NotificationsRepository;
+
+    constructor(notificationsRepository: NotificationsRepository) {
+      this.notificationsRepository = notificationsRepository;
+    }
 
     async execute({
         recipientId,

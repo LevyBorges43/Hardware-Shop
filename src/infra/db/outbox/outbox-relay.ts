@@ -1,6 +1,6 @@
-import { DomainEvents } from "@/core/events/domain-events";
-import { db } from "../libs/prisma";
-import { OutboxEventMapper } from "./outbox-event-mapper";
+import { DomainEvents } from "#src/core/events/domain-events.ts";
+import { db } from "../libs/prisma.ts";
+import { OutboxEventMapper } from "./outbox-event-mapper.ts";
 
 export class OutboxRelay {
   private timer: NodeJS.Timeout | null = null;

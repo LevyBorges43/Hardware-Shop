@@ -2,11 +2,17 @@
   "name": "hardwareshop-api",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "src/infra/http/server.ts",
+  "type": "module",
+  "imports": {
+    "#src/*": "./src/*",
+    "#test/*": "./test/*",
+    "#generated/prisma": "./generated/prisma/index.js"
+  },
   "scripts": {
-    "dev": "tsx watch src/infra/http/server.ts",
-    "start": "node build/infra/http/server.js",
-    "build": "tsup src --out-dir build",
+    "dev": "node --watch src/infra/http/server.ts",
+    "start": "node src/infra/http/server.ts",
+    "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest"
   },
@@ -17,7 +23,6 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
   "bugs": {
     "url": "https://github.com/LBDev06/Hardware-Shop/issues"
   },
@@ -26,10 +31,7 @@
     "@prisma/client": "^7.8.0",
     "@types/node": "^25.5.0",
     "prisma": "^7.10.1",
-    "tsup": "^8.5.1",
-    "tsx": "^4.22.3",
     "typescript": "^5.9.3",
-    "vite-tsconfig-paths": "^6.1.1",
     "vitest": "^4.1.0"
   },
   "dependencies": {

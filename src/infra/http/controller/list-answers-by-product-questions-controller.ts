@@ -1,8 +1,8 @@
-import { FastifyReply, FastifyRequest } from "fastify"
+import type { FastifyReply, FastifyRequest } from "fastify"
 import z from "zod"
-import { makeListAnswersByProductQuestionsUseCase } from "../factories/make-list-answers-by-product-questions-use-case";
-import { HttpErrorPresenter } from "../presenters/error/http-error-presenter";
-import { AnswerPresenter } from "../presenters/answer-presenter";
+import { makeListAnswersByProductQuestionsUseCase } from "../factories/make-list-answers-by-product-questions-use-case.ts";
+import { HttpErrorPresenter } from "../presenters/error/http-error-presenter.ts";
+import { AnswerPresenter } from "../presenters/answer-presenter.ts";
 
 export async function listAnswersByProductQuestionsController(req: FastifyRequest, reply: FastifyReply){
     const questionIdSchema = z.object({

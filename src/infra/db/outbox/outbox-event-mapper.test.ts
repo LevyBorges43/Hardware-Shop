@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { OutboxEventMapper } from "./outbox-event-mapper";
-import { makeQuestion } from "test/factories/makeQuestion";
-import { makeAnswerQuestion } from "test/factories/make-answer";
-import { makeOrder } from "test/factories/make-order";
-import { makeOrderItem } from "test/factories/make-order-item";
-import { QuestionCreatedEvent } from "@/domain/marketplace/enterprise/events/question-created-event";
-import { AnswerQuestionsCreatedEvent } from "@/domain/marketplace/enterprise/events/answer-question-created";
-import { OrderCreatedEvent } from "@/domain/payment/enterprise/events/order-created-event";
-import { UniqueEntityId } from "@/core/unique-entity-id";
+import { OutboxEventMapper } from "./outbox-event-mapper.ts";
+import { makeQuestion } from "#test/factories/makeQuestion.ts";
+import { makeAnswerQuestion } from "#test/factories/make-answer.ts";
+import { makeOrder } from "#test/factories/make-order.ts";
+import { makeOrderItem } from "#test/factories/make-order-item.ts";
+import { QuestionCreatedEvent } from "#src/domain/marketplace/enterprise/events/question-created-event.ts";
+import { AnswerQuestionsCreatedEvent } from "#src/domain/marketplace/enterprise/events/answer-question-created.ts";
+import { OrderCreatedEvent } from "#src/domain/payment/enterprise/events/order-created-event.ts";
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
 
 describe("OutboxEventMapper", () => {
   it("should serialize QuestionCreatedEvent to outbox format", async () => {

@@ -1,4 +1,4 @@
-import { Either, left, right } from '../core/either'
+import { type Either, left, right } from '../core/either.ts'
 import { expect, test } from 'vitest'
 
 function doSomeThing(shouldSuccess: boolean): Either<string, number> {

@@ -1,13 +1,16 @@
 {
   "compilerOptions": {
-    "module": "commonjs",                                
-    "baseUrl": "./",                                    
-    "paths": {
-      "@/*": ["./src/*"]
-    },                                                  
-    "forceConsistentCasingInFileNames": true,            
-    "strict": true,                                      
+    "target": "esnext",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "forceConsistentCasingInFileNames": true,
+    "strict": true,
     "esModuleInterop": true,
-    "skipLibCheck": true                                 
-  }
+    "skipLibCheck": true
+  },
+  "exclude": ["node_modules", "build", "generated"]
 }

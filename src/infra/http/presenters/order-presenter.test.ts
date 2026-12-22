@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { OrderPresenter } from "./order-presenter";
-import { makeOrder } from "test/factories/make-order";
-import { makeOrderItem } from "test/factories/make-order-item";
-import { UniqueEntityId } from "@/core/unique-entity-id";
+import { OrderPresenter } from "./order-presenter.ts";
+import { makeOrder } from "#test/factories/make-order.ts";
+import { makeOrderItem } from "#test/factories/make-order-item.ts";
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
 
 describe("OrderPresenter", () => {
   it("should transform domain Order to HTTP response structure", () => {

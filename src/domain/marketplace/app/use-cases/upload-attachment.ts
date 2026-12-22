@@ -1,10 +1,10 @@
-import { Either, left, right } from "@/core/either";
-import { ResourceNotFoundError } from "@/core/errors/resource-not-found-error";
-import { UserNotAllowedError } from "@/core/errors/user-not-allowed-error";
-import { AttachmentRepository } from "../repo/attachment-repository";
-import { UsersRepository } from "../repo/users-repository";
-import { Attachment } from "@/domain/marketplace/enterprise/entities/attachment";
-import { Uploader } from "../storage/uploader";
+import { type Either, left, right } from "#src/core/either.ts";
+import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
+import { UserNotAllowedError } from "#src/core/errors/user-not-allowed-error.ts";
+import type { AttachmentRepository } from "../repo/attachment-repository.ts";
+import type { UsersRepository } from "../repo/users-repository.ts";
+import { Attachment } from "#src/domain/marketplace/enterprise/entities/attachment.ts";
+import type { Uploader } from "../storage/uploader.ts";
 
 interface UploadAttachmentUseCaseRequest {
   userId: string;
@@ -21,11 +21,19 @@ type UploadAttachmentUseCaseResponse = Either<
 >;
 
 export class UploadAttachmentUseCase {
+  private uploader: Uploader;
+  private attachmentRepository: AttachmentRepository;
+  private usersRepository: UsersRepository;
+
   constructor(
-    private uploader: Uploader,
-    private attachmentRepository: AttachmentRepository,
-    private usersRepository: UsersRepository,
-  ) {}
+    uploader: Uploader,
+    attachmentRepository: AttachmentRepository,
+    usersRepository: UsersRepository,
+  ) {
+    this.uploader = uploader;
+    this.attachmentRepository = attachmentRepository;
+    this.usersRepository = usersRepository;
+  }
 
   async execute({
     userId,

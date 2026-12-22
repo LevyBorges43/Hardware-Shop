@@ -1,8 +1,8 @@
-import { FastifyReply, FastifyRequest } from "fastify";
+import type { FastifyReply, FastifyRequest } from "fastify";
 import z from "zod";
-import { makeGetUserCartProduct } from "../factories/make-get-user-cart-product";
-import { CartPresenter } from "../presenters/cart-presenter";
-import { HttpErrorPresenter } from "../presenters/error/http-error-presenter";
+import { makeGetUserCartProduct } from "../factories/make-get-user-cart-product.ts";
+import { CartPresenter } from "../presenters/cart-presenter.ts";
+import { HttpErrorPresenter } from "../presenters/error/http-error-presenter.ts";
 
 export async function getUserProductCartController(
   req: FastifyRequest,

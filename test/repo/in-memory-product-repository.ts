@@ -1,6 +1,6 @@
-import { PaginationParams } from "@/core/repo/pagination-params";
-import { ProductRepository } from "@/domain/marketplace/app/repo/product-repository";
-import { Product } from "@/domain/marketplace/enterprise/entities/product";
+import type { PaginationParams } from "#src/core/repo/pagination-params.ts";
+import type { ProductRepository } from "#src/domain/marketplace/app/repo/product-repository.ts";
+import { Product } from "#src/domain/marketplace/enterprise/entities/product.ts";
 
 export class InMemoryProductsRepository implements ProductRepository {
     public products: Product[] = []

@@ -1,9 +1,9 @@
-import { left, right } from "@/core/either";
-import { ResourceNotFoundError } from "@/core/errors/resource-not-found-error";
-import { Either } from "@/core/either";
-import { Question } from "../../enterprise/entities/question";
-import { QuestionRepository } from "../repo/question-repository";
-import { ProductRepository } from "../repo/product-repository";
+import { left, right } from "#src/core/either.ts";
+import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
+import type { Either } from "#src/core/either.ts";
+import { Question } from "../../enterprise/entities/question.ts";
+import type { QuestionRepository } from "../repo/question-repository.ts";
+import type { ProductRepository } from "../repo/product-repository.ts";
 
 interface ListProductQuestionsUseCaseRequest {
     productId: string;
@@ -15,10 +15,16 @@ type ListProductQuestionsUseCaseResponse = Either<ResourceNotFoundError, {
 }>
 
 export class ListProductQuestionsUseCase {
+    private productsRepository: ProductRepository;
+    private questionsRepository: QuestionRepository;
+
     constructor(
-        private productsRepository: ProductRepository,
-        private questionsRepository: QuestionRepository,
-    ) { }
+        productsRepository: ProductRepository,
+        questionsRepository: QuestionRepository,
+    ) {
+      this.productsRepository = productsRepository;
+      this.questionsRepository = questionsRepository;
+    }
 
     async execute({
         productId,

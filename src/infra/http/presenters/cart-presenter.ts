@@ -1,4 +1,4 @@
-import { Cart } from "@/domain/marketplace/enterprise/entities/cart";
+import { Cart } from "#src/domain/marketplace/enterprise/entities/cart.ts";
 
 export class CartPresenter {
   static toHTTP(cart: Cart) {

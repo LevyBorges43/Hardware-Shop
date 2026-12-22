@@ -1,6 +1,6 @@
-import { Entity } from "../entity";
-import { DomainEvent } from "../events/domain-event";
-import { DomainEvents } from "../events/domain-events";
+import { Entity } from "../entity.ts";
+import type { DomainEvent } from "../events/domain-event.ts";
+import { DomainEvents } from "../events/domain-events.ts";
 
 export abstract class AggregateRoot<Props> extends Entity<Props> {
     private _domainEvents: DomainEvent[] = []

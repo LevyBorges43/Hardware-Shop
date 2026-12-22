@@ -1,16 +1,16 @@
-import { UniqueEntityId } from "@/core/unique-entity-id";
-import { Product } from "@/domain/marketplace/enterprise/entities/product";
-import { ProductAttachmentList } from "@/domain/marketplace/enterprise/entities/product-attachment-list";
-import { ProductAttachment } from "@/domain/marketplace/enterprise/entities/product-attachment";
-import { ProductCategory } from "@/domain/marketplace/enterprise/value-objects/product-category";
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
+import { Product } from "#src/domain/marketplace/enterprise/entities/product.ts";
+import { ProductAttachmentList } from "#src/domain/marketplace/enterprise/entities/product-attachment-list.ts";
+import { ProductAttachment } from "#src/domain/marketplace/enterprise/entities/product-attachment.ts";
+import { ProductCategory } from "#src/domain/marketplace/enterprise/value-objects/product-category.ts";
 import {
   ProductSpecs,
-  SpecInput,
-} from "@/domain/marketplace/enterprise/value-objects/product-specs";
-import {
+  type SpecInput,
+} from "#src/domain/marketplace/enterprise/value-objects/product-specs.ts";
+import type {
   Product as PrismaProduct,
   ProductAttachment as PrismaProductAttachment,
-} from "generated/prisma";
+} from "#generated/prisma";
 
 type PrismaProductWithAttachments = PrismaProduct & {
   attachments: PrismaProductAttachment[];

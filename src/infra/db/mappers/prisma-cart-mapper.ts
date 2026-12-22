@@ -1,11 +1,11 @@
-import { UniqueEntityId } from "@/core/unique-entity-id";
-import { Cart } from "@/domain/marketplace/enterprise/entities/cart";
-import { CartProduct } from "@/domain/marketplace/enterprise/entities/cart-product";
-import { CartProductList } from "@/domain/marketplace/enterprise/entities/cart-product-list";
-import {
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
+import { Cart } from "#src/domain/marketplace/enterprise/entities/cart.ts";
+import { CartProduct } from "#src/domain/marketplace/enterprise/entities/cart-product.ts";
+import { CartProductList } from "#src/domain/marketplace/enterprise/entities/cart-product-list.ts";
+import type {
   Cart as PrismaCart,
   CartProduct as PrismaCartProduct,
-} from "generated/prisma";
+} from "#generated/prisma";
 
 type PrismaCartWithItems = PrismaCart & {
   items: PrismaCartProduct[];

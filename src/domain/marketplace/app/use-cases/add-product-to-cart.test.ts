@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { InMemoryCartRepository } from "test/repo/in-memory-cart-repository";
-import { InMemoryProductsRepository } from "test/repo/in-memory-product-repository";
-import { AddProductToCartUseCase } from "./add-prodcut-to-cart";
-import { UniqueEntityId } from "@/core/unique-entity-id";
-import { makeProduct } from "test/factories/makeProduct";
-import { InsufficientStockError } from "@/core/errors/insufficient-stock-error";
+import { InMemoryCartRepository } from "#test/repo/in-memory-cart-repository.ts";
+import { InMemoryProductsRepository } from "#test/repo/in-memory-product-repository.ts";
+import { AddProductToCartUseCase } from "./add-prodcut-to-cart.ts";
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
+import { makeProduct } from "#test/factories/makeProduct.ts";
+import { InsufficientStockError } from "#src/core/errors/insufficient-stock-error.ts";
 
 let inMemoryCartRepository: InMemoryCartRepository
 let inMemoryProductRepository: InMemoryProductsRepository

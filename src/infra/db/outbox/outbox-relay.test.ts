@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { OutboxRelay } from "./outbox-relay";
-import { db } from "../libs/prisma";
-import { DomainEvents } from "@/core/events/domain-events";
-import { QuestionCreatedEvent } from "@/domain/marketplace/enterprise/events/question-created-event";
+import { OutboxRelay } from "./outbox-relay.ts";
+import { db } from "../libs/prisma.ts";
+import { DomainEvents } from "#src/core/events/domain-events.ts";
+import { QuestionCreatedEvent } from "#src/domain/marketplace/enterprise/events/question-created-event.ts";
 
 describe("OutboxRelay", () => {
   let sut: OutboxRelay;

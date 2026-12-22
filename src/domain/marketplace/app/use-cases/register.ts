@@ -1,8 +1,8 @@
-import { Either, left, right } from "../../../../core/either";
-import { User } from "../../enterprise/entities/user";
-import { UsersRepository } from "../repo/users-repository";
-import { UserAlreadyExistsError } from "../../../../core/errors/user-already-exists-error";
-import { Bcrypt } from "../../infra/cryptography/bcrypt";
+import { type Either, left, right } from "../../../../core/either.ts";
+import { User } from "../../enterprise/entities/user.ts";
+import type { UsersRepository } from "../repo/users-repository.ts";
+import { UserAlreadyExistsError } from "../../../../core/errors/user-already-exists-error.ts";
+import type { Bcrypt } from "../../infra/cryptography/bcrypt.ts";
 
 interface RegisterUseCaseRequest {
   name: string;
@@ -18,10 +18,16 @@ type RegisterUseCaseResponse = Either<
 >;
 
 export class RegisterUserUseCase {
+  private usersRepository: UsersRepository;
+  private passwordHash: Bcrypt;
+
   constructor(
-    private usersRepository: UsersRepository,
-    private passwordHash: Bcrypt,
-  ) {}
+    usersRepository: UsersRepository,
+    passwordHash: Bcrypt,
+  ) {
+    this.usersRepository = usersRepository;
+    this.passwordHash = passwordHash;
+  }
 
   async execute({
     name,

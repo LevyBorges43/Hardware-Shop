@@ -1,6 +1,6 @@
-import { InMemoryProductsRepository } from "test/repo/in-memory-product-repository";
-import { ListProductsUseCase } from "./list-products";
-import { makeProduct } from "test/factories/makeProduct";
+import { InMemoryProductsRepository } from "#test/repo/in-memory-product-repository.ts";
+import { ListProductsUseCase } from "./list-products.ts";
+import { makeProduct } from "#test/factories/makeProduct.ts";
 import { beforeEach, describe, expect, it } from "vitest";
 
 let inMemoryProductsRepository: InMemoryProductsRepository

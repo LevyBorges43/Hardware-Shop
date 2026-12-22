@@ -1,8 +1,8 @@
-import { FastifyReply, FastifyRequest } from "fastify";
+import type { FastifyReply, FastifyRequest } from "fastify";
 import z from "zod";
-import { makeCreateProductUseCase } from "../factories/make-create-product-use-case";
-import { HttpErrorPresenter } from "../presenters/error/http-error-presenter";
-import { ProductPresenter } from "../presenters/product-presenter";
+import { makeCreateProductUseCase } from "../factories/make-create-product-use-case.ts";
+import { HttpErrorPresenter } from "../presenters/error/http-error-presenter.ts";
+import { ProductPresenter } from "../presenters/product-presenter.ts";
 
 export async function createProductController(req: FastifyRequest, reply: FastifyReply){
    const idSchema = z.string().uuid()

@@ -1,8 +1,8 @@
-import { FastifyReply, FastifyRequest } from "fastify";
+import type { FastifyReply, FastifyRequest } from "fastify";
 import z from "zod";
-import { makeListOrderConfirmedBySellerUseCase } from "../factories/make-list-order-confirmed-by-seller-use-case";
-import { HttpErrorPresenter } from "../presenters/error/http-error-presenter";
-import { OrderPresenter } from "../presenters/order-presenter";
+import { makeListOrderConfirmedBySellerUseCase } from "../factories/make-list-order-confirmed-by-seller-use-case.ts";
+import { HttpErrorPresenter } from "../presenters/error/http-error-presenter.ts";
+import { OrderPresenter } from "../presenters/order-presenter.ts";
 
 export async function listOrderConfirmedBySellerController(
   req: FastifyRequest,

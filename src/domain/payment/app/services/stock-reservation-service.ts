@@ -1,6 +1,6 @@
-import { Either, left, right } from "@/core/either";
-import { InsufficientStockError } from "@/core/errors/insufficient-stock-error";
-import { ProductRepository } from "@/domain/marketplace/app/repo/product-repository";
+import { type Either, left, right } from "#src/core/either.ts";
+import { InsufficientStockError } from "#src/core/errors/insufficient-stock-error.ts";
+import type { ProductRepository } from "#src/domain/marketplace/app/repo/product-repository.ts";
 
 export interface StockReservationItem {
     productId: string;
@@ -13,7 +13,11 @@ export type StockReservationResult = Either<
 >
 
 export class StockReservationService {
-    constructor(private productRepository: ProductRepository) { }
+    private productRepository: ProductRepository;
+
+    constructor(productRepository: ProductRepository) {
+      this.productRepository = productRepository;
+    }
 
     async reserve(items: StockReservationItem[]): Promise<StockReservationResult> {
         const reservedItems: StockReservationItem[] = []

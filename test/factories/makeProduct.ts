@@ -1,7 +1,7 @@
-import { Product, ProductProps } from "@/domain/marketplace/enterprise/entities/product"
-import { UniqueEntityId } from "@/core/unique-entity-id"
-import { ProductCategory } from "@/domain/marketplace/enterprise/value-objects/product-category"
-import { ProductSpecs } from "@/domain/marketplace/enterprise/value-objects/product-specs"
+import { Product, type ProductProps } from "#src/domain/marketplace/enterprise/entities/product.ts"
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts"
+import { ProductCategory } from "#src/domain/marketplace/enterprise/value-objects/product-category.ts"
+import { ProductSpecs } from "#src/domain/marketplace/enterprise/value-objects/product-specs.ts"
 
 export function makeProduct(
   override: Partial<ProductProps> = {},

@@ -1,11 +1,11 @@
-import { OrderRepository } from "../repo/order-repository";
-import { Either, left, right } from "@/core/either";
-import { Order } from "../../enterprise/entities/order";
-import { UsersRepository } from "@/domain/marketplace/app/repo/users-repository";
-import { ResourceNotFoundError } from "@/core/errors/resource-not-found-error";
-import { UserNotAllowedError } from "@/core/errors/user-not-allowed-error";
-import { ResourceDoesNotBelongError } from "@/core/errors/resource-does-not-belong-error";
-import { OrderNotPendingError } from "@/core/errors/order-not-pending-error";
+import type { OrderRepository } from "../repo/order-repository.ts";
+import { type Either, left, right } from "#src/core/either.ts";
+import { Order } from "../../enterprise/entities/order.ts";
+import type { UsersRepository } from "#src/domain/marketplace/app/repo/users-repository.ts";
+import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
+import { UserNotAllowedError } from "#src/core/errors/user-not-allowed-error.ts";
+import { ResourceDoesNotBelongError } from "#src/core/errors/resource-does-not-belong-error.ts";
+import { OrderNotPendingError } from "#src/core/errors/order-not-pending-error.ts";
 
 interface ApproveOrderUseCaseRequest {
     orderId: string;
@@ -21,10 +21,16 @@ type ApproveOrderUseCaseResponse = Either<
 >
 
 export class ApproveOrderUseCase {
+    private orderRepository: OrderRepository;
+    private usersRepository: UsersRepository;
+
     constructor(
-        private orderRepository: OrderRepository,
-        private usersRepository: UsersRepository,
-    ) {}
+        orderRepository: OrderRepository,
+        usersRepository: UsersRepository,
+    ) {
+      this.orderRepository = orderRepository;
+      this.usersRepository = usersRepository;
+    }
 
     async execute({
         orderId,

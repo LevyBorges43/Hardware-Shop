@@ -1,5 +1,6 @@
-import { UniqueEntityId } from "@/core/unique-entity-id";
-import { Entity } from "@/core/entity";
+
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
+import { Entity } from "#src/core/entity.ts";
 
 interface OrderItemProps {
     clientId: UniqueEntityId;

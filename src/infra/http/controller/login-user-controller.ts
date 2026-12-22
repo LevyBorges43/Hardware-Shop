@@ -1,7 +1,7 @@
-import { FastifyReply, FastifyRequest } from "fastify";
+import type { FastifyReply, FastifyRequest } from "fastify";
 import z from "zod";
-import { makeLoginUserUseCase } from "../factories/make-login-user-use-case";
-import { HttpErrorPresenter } from "../presenters/error/http-error-presenter";
+import { makeLoginUserUseCase } from "../factories/make-login-user-use-case.ts";
+import { HttpErrorPresenter } from "../presenters/error/http-error-presenter.ts";
 
 export async function loginUserController(req: FastifyRequest, reply: FastifyReply) {
   const loginUserSchema = z.object({

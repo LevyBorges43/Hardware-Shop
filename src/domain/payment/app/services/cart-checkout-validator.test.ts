@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { UniqueEntityId } from '@/core/unique-entity-id'
-import { InsufficientStockError } from '@/core/errors/insufficient-stock-error'
-import { PriceMismatchError } from '@/core/errors/price-mismatch-error'
-import { ResourceNotFoundError } from '@/core/errors/resource-not-found-error'
-import { CartProduct } from '@/domain/marketplace/enterprise/entities/cart-product'
-import { makeProduct } from '../../../../../test/factories/makeProduct'
-import { InMemoryProductsRepository } from '../../../../../test/repo/in-memory-product-repository'
-import { CartCheckoutValidator } from './cart-checkout-validator'
+import { UniqueEntityId } from '#src/core/unique-entity-id.ts'
+import { InsufficientStockError } from '#src/core/errors/insufficient-stock-error.ts'
+import { PriceMismatchError } from '#src/core/errors/price-mismatch-error.ts'
+import { ResourceNotFoundError } from '#src/core/errors/resource-not-found-error.ts'
+import { CartProduct } from '#src/domain/marketplace/enterprise/entities/cart-product.ts'
+import { makeProduct } from '../../../../../test/factories/makeProduct.ts'
+import { InMemoryProductsRepository } from '../../../../../test/repo/in-memory-product-repository.ts'
+import { CartCheckoutValidator } from './cart-checkout-validator.ts'
 
 describe('CartCheckoutValidator', () => {
     let productRepository: InMemoryProductsRepository

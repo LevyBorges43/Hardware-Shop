@@ -1,6 +1,6 @@
-import { Entity } from "@/core/entity";
-import { UniqueEntityId } from "@/core/unique-entity-id";
-import { Optional } from "@/core/types/optional";
+import { Entity } from "#src/core/entity.ts";
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
+import type { Optional } from "#src/core/types/optional.ts";
 
 export interface AttachmentProps {
     link: string;

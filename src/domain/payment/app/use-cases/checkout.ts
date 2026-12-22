@@ -1,18 +1,18 @@
-import { Either, left, right } from "@/core/either";
-import { InsufficientStockError } from "@/core/errors/insufficient-stock-error";
-import { PaymentConfigurationError } from "@/core/errors/payment-configuration-error";
-import { PaymentDeclinedError } from "@/core/errors/payment-declined-error";
-import { PriceMismatchError } from "@/core/errors/price-mismatch-error";
-import { ResourceNotFoundError } from "@/core/errors/resource-not-found-error";
-import { CartRepository } from "@/domain/marketplace/app/repo/cart-repository";
-import { ProductRepository } from "@/domain/marketplace/app/repo/product-repository";
-import { Cart } from "@/domain/marketplace/enterprise/entities/cart";
-import { Order } from "../../enterprise/entities/order";
-import { OrderSplitter } from "../../enterprise/services/order-splitter";
-import { PaymentGateway } from "../gateways/payment-gateway";
-import { OrderRepository } from "../repo/order-repository";
-import { CartCheckoutValidator } from "../services/cart-checkout-validator";
-import { StockReservationService } from "../services/stock-reservation-service";
+import { type Either, left, right } from "#src/core/either.ts";
+import { InsufficientStockError } from "#src/core/errors/insufficient-stock-error.ts";
+import { PaymentConfigurationError } from "#src/core/errors/payment-configuration-error.ts";
+import { PaymentDeclinedError } from "#src/core/errors/payment-declined-error.ts";
+import { PriceMismatchError } from "#src/core/errors/price-mismatch-error.ts";
+import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
+import type { CartRepository } from "#src/domain/marketplace/app/repo/cart-repository.ts";
+import type { ProductRepository } from "#src/domain/marketplace/app/repo/product-repository.ts";
+import { Cart } from "#src/domain/marketplace/enterprise/entities/cart.ts";
+import { Order } from "../../enterprise/entities/order.ts";
+import { OrderSplitter } from "../../enterprise/services/order-splitter.ts";
+import type { PaymentGateway } from "../gateways/payment-gateway.ts";
+import type { OrderRepository } from "../repo/order-repository.ts";
+import { CartCheckoutValidator } from "../services/cart-checkout-validator.ts";
+import { StockReservationService } from "../services/stock-reservation-service.ts";
 
 interface CheckoutUseCaseRequest {
     clientId: string;
@@ -32,14 +32,21 @@ export class CheckoutUseCase {
     private cartValidator: CartCheckoutValidator
     private stockReservation: StockReservationService
 
+    private orderRepository: OrderRepository;
+    private paymentGateway: PaymentGateway;
+    private cartRepository: CartRepository;
+
     constructor(
-        private orderRepository: OrderRepository,
-        private paymentGateway: PaymentGateway,
+        orderRepository: OrderRepository,
+        paymentGateway: PaymentGateway,
         productRepository: ProductRepository,
-        private cartRepository: CartRepository,
+        cartRepository: CartRepository,
         cartValidator?: CartCheckoutValidator,
         stockReservation?: StockReservationService
     ) {
+      this.orderRepository = orderRepository;
+      this.paymentGateway = paymentGateway;
+      this.cartRepository = cartRepository;
         this.cartValidator = cartValidator ?? new CartCheckoutValidator(productRepository)
         this.stockReservation = stockReservation ?? new StockReservationService(productRepository)
     }

@@ -1,7 +1,7 @@
-import { UniqueEntityId } from "@/core/unique-entity-id";
-import { Order } from "../entities/order";
-import { OrderItem } from "../entities/order-item";
-import { ValidatedCheckoutItem } from "../../app/services/cart-checkout-validator";
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
+import { Order } from "../entities/order.ts";
+import { OrderItem } from "../entities/order-item.ts";
+import type { ValidatedCheckoutItem } from "../../app/services/cart-checkout-validator.ts";
 
 export interface SellerOrderDraft {
     sellerId: string;

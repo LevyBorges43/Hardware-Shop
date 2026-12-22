@@ -1,12 +1,12 @@
-import { describe, it, beforeEach, vi, expect, MockInstance } from 'vitest'
-import { OnOrderCreated } from './on-order-created-event'
-import { InMemoryOrderRepository } from 'test/repo/in-memory-order-repository'
-import { InMemoryNotificationsRepository } from 'test/repo/in-memory-notification-repository'
-import { SendNotificationUseCase } from '../use-case/send-notification'
-import { makeOrder } from 'test/factories/make-order'
-import { makeOrderItem } from 'test/factories/make-order-item'
-import { waitFor } from 'test/utils/wait-for'
-import { UniqueEntityId } from '@/core/unique-entity-id'
+import { describe, it, beforeEach, vi, expect, type MockInstance } from 'vitest'
+import { OnOrderCreated } from './on-order-created-event.ts'
+import { InMemoryOrderRepository } from '#test/repo/in-memory-order-repository.ts'
+import { InMemoryNotificationsRepository } from '#test/repo/in-memory-notification-repository.ts'
+import { SendNotificationUseCase } from '../use-case/send-notification.ts'
+import { makeOrder } from '#test/factories/make-order.ts'
+import { makeOrderItem } from '#test/factories/make-order-item.ts'
+import { waitFor } from '#test/utils/wait-for.ts'
+import { UniqueEntityId } from '#src/core/unique-entity-id.ts'
 
 let inMemoryOrderRepository: InMemoryOrderRepository
 let inMemoryNotificationsRepository: InMemoryNotificationsRepository

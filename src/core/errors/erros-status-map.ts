@@ -1,16 +1,16 @@
-import { ResourceNotFoundError } from "./resource-not-found-error";
-import { UserNotAllowedError } from "./user-not-allowed-error";
-import { UserNotFoundError } from "./user-not-found-error";
-import { ResourceDoesNotBelongError } from "./resource-does-not-belong-error";
-import { InvalidCredentialError } from "./invalid-credential-error";
-import { UserAlreadyExistsError } from "./user-already-exists-error";
-import { SameOldCredentialsError } from "./same-old-credentials-error";
-import { PaymentDeclinedError } from "./payment-declined-error";
-import { InsufficientStockError } from "./insufficient-stock-error";
-import { PriceMismatchError } from "./price-mismatch-error";
-import { OrderNotPendingError } from "./order-not-pending-error";
-import { PaymentConfigurationError } from "./payment-configuration-error";
-import { UserAlreadySellerError } from "./user-already-seller-error";
+import { ResourceNotFoundError } from "./resource-not-found-error.ts";
+import { UserNotAllowedError } from "./user-not-allowed-error.ts";
+import { UserNotFoundError } from "./user-not-found-error.ts";
+import { ResourceDoesNotBelongError } from "./resource-does-not-belong-error.ts";
+import { InvalidCredentialError } from "./invalid-credential-error.ts";
+import { UserAlreadyExistsError } from "./user-already-exists-error.ts";
+import { SameOldCredentialsError } from "./same-old-credentials-error.ts";
+import { PaymentDeclinedError } from "./payment-declined-error.ts";
+import { InsufficientStockError } from "./insufficient-stock-error.ts";
+import { PriceMismatchError } from "./price-mismatch-error.ts";
+import { OrderNotPendingError } from "./order-not-pending-error.ts";
+import { PaymentConfigurationError } from "./payment-configuration-error.ts";
+import { UserAlreadySellerError } from "./user-already-seller-error.ts";
 
 export const errorStatusMap = new Map<Function, number>([
   [ResourceNotFoundError, 404],

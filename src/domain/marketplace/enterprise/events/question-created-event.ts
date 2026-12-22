@@ -1,5 +1,5 @@
-import { DomainEvent } from "@/core/events/domain-event";
-import { Question } from "../entities/question";
+import type { DomainEvent } from "#src/core/events/domain-event.ts";
+import { Question } from "../entities/question.ts";
 
 export class QuestionCreatedEvent implements DomainEvent {
     public ocurredAt: Date;

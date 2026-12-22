@@ -1,9 +1,9 @@
-import { Either, right } from "@/core/either";
-import { AnswerQuestion } from "../../enterprise/entities/answer-question";
-import { AnswerQuestionRepository } from "../repo/answer-question-repository";
-import { ResourceNotFoundError } from "@/core/errors/resource-not-found-error";
-import { UserNotAllowedError } from "@/core/errors/user-not-allowed-error";
-import { left } from "@/core/either";
+import { type Either, right } from "#src/core/either.ts";
+import { AnswerQuestion } from "../../enterprise/entities/answer-question.ts";
+import type { AnswerQuestionRepository } from "../repo/answer-question-repository.ts";
+import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
+import { UserNotAllowedError } from "#src/core/errors/user-not-allowed-error.ts";
+import { left } from "#src/core/either.ts";
 
 interface EditAnswerQuestionUseCaseRequest {
     authorId: string;
@@ -16,9 +16,13 @@ type EditAnswerQuestionUseCaseResponse = Either<ResourceNotFoundError | UserNotA
 }>
 
 export class EditAnswerQuestionUseCase {
+    private answersQuestionsRepository: AnswerQuestionRepository;
+
     constructor(
-        private answersQuestionsRepository: AnswerQuestionRepository
-    ) { }
+        answersQuestionsRepository: AnswerQuestionRepository
+    ) {
+      this.answersQuestionsRepository = answersQuestionsRepository;
+    }
 
     async execute({
         authorId,

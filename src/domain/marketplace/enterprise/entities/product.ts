@@ -1,10 +1,10 @@
-import { UniqueEntityId } from "@/core/unique-entity-id";
-import { Optional } from "@/core/types/optional";
-import { ProductCategory } from "../value-objects/product-category";
-import { ProductSpecs, SpecInput } from "../value-objects/product-specs";
-import { AggregateRoot } from "@/core/entities/aggregate-root";
-import { ProductAttachmentList } from "../entities/product-attachment-list"
-import { ProductAttachment } from "./product-attachment";
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
+import type { Optional } from "#src/core/types/optional.ts";
+import { ProductCategory } from "../value-objects/product-category.ts";
+import { ProductSpecs, type SpecInput } from "../value-objects/product-specs.ts";
+import { AggregateRoot } from "#src/core/entities/aggregate-root.ts";
+import { ProductAttachmentList } from "../entities/product-attachment-list.ts"
+import { ProductAttachment } from "./product-attachment.ts";
 
 export interface ProductProps {
    id?: UniqueEntityId;

@@ -1,7 +1,7 @@
-import { Either } from "@/core/either";
-import { right } from "@/core/either";
-import { NotificationsRepository } from "../repo/notification-repository";
-import { Notification } from "../../enterprise/entities/notification";
+import type { Either } from "#src/core/either.ts";
+import { right } from "#src/core/either.ts";
+import type { NotificationsRepository } from "../repo/notification-repository.ts";
+import { Notification } from "../../enterprise/entities/notification.ts";
 
 interface ListNewAnswerQuestionNotificationUseCaseRequest {
     recipientId: string;
@@ -13,9 +13,13 @@ type ListNewAnswerQuestionNotificationUseCaseResponse = Either<null, {
 }>
 
 export class ListNewAnswerQuestionNotificationUseCase {
+    private notificationRepository: NotificationsRepository;
+
     constructor(
-        private notificationRepository: NotificationsRepository
-    ) { }
+        notificationRepository: NotificationsRepository
+    ) {
+      this.notificationRepository = notificationRepository;
+    }
 
     async execute({
         recipientId,

@@ -1,7 +1,7 @@
-import { FastifyReply, FastifyRequest } from "fastify";
+import type { FastifyReply, FastifyRequest } from "fastify";
 import z from "zod";
-import { makeUpgradeAccountToSellerUseCase } from "../factories/make-upgrade-account-to-seller-use-case";
-import { HttpErrorPresenter } from "../presenters/error/http-error-presenter";
+import { makeUpgradeAccountToSellerUseCase } from "../factories/make-upgrade-account-to-seller-use-case.ts";
+import { HttpErrorPresenter } from "../presenters/error/http-error-presenter.ts";
 
 export async function upgradeAccountToSellerController(
   req: FastifyRequest,

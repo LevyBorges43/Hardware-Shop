@@ -1,4 +1,4 @@
-import { HardwareType } from "./product-category";
+import type { HardwareType } from "./product-category.ts";
 
 export type SpecValueType = 'number' | 'text' | 'boolean';
 

@@ -1,5 +1,5 @@
-import { SendNotificationUseCase } from './send-notification'
-import { InMemoryNotificationsRepository } from 'test/repo/in-memory-notification-repository'
+import { SendNotificationUseCase } from './send-notification.ts'
+import { InMemoryNotificationsRepository } from '#test/repo/in-memory-notification-repository.ts'
 import { beforeEach, describe, expect, it } from 'vitest'
 
 let inMemoryNotificationsRepository: InMemoryNotificationsRepository

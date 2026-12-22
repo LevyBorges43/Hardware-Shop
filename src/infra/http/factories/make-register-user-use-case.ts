@@ -1,6 +1,6 @@
-import { RegisterUserUseCase } from "@/domain/marketplace/app/use-cases/register";
-import { BcryptAdapter } from "@/infra/cryptography/hash/bcrypt-adapter";
-import { PrismaUsersRepository } from "@/infra/db/repo/prisma-users-repository";
+import { RegisterUserUseCase } from "#src/domain/marketplace/app/use-cases/register.ts";
+import { BcryptAdapter } from "#src/infra/cryptography/hash/bcrypt-adapter.ts";
+import { PrismaUsersRepository } from "#src/infra/db/repo/prisma-users-repository.ts";
 
 export function makeRegisterUserUseCase() {
   const userRepository = new PrismaUsersRepository();

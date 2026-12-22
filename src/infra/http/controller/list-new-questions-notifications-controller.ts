@@ -1,8 +1,8 @@
-import { FastifyReply, FastifyRequest } from "fastify";
+import type { FastifyReply, FastifyRequest } from "fastify";
 import z from "zod";
-import { makeListNewQuestionsNotificationsUseCase } from "../factories/make-list-new-questions-notifications-use-case";
-import { HttpErrorPresenter } from "../presenters/error/http-error-presenter";
-import { NotificationPresenter } from "../presenters/notification-presenter";
+import { makeListNewQuestionsNotificationsUseCase } from "../factories/make-list-new-questions-notifications-use-case.ts";
+import { HttpErrorPresenter } from "../presenters/error/http-error-presenter.ts";
+import { NotificationPresenter } from "../presenters/notification-presenter.ts";
 
 export async function listNewQuestionsNotificationsController(
   req: FastifyRequest,

@@ -1,21 +1,21 @@
-import { FastifyInstance } from "fastify";
-import { loginRequired } from "../middleware/login-required";
-import { verifyJwt } from "../middleware/verify-jwt";
-import { createProductController } from "../controller/create-product-controller";
-import { deleteProductController } from "../controller/delete-product-controller";
-import { listProductController } from "../controller/list-product-controller";
-import { listSellerProductController } from "../controller/list-seller-product-controller";
-import { searchProductController } from "../controller/search-product-controller";
-import { createQuestionController } from "../controller/create-question-controller";
-import { listProductQuestionsController } from "../controller/list-product-questions-controller";
-import { listSellerProductQuestionsController } from "../controller/list-seller-product-questions-controller";
-import { deleteQuestionProductController } from "../controller/delete-question-product-controller";
-import { editProductQuestionController } from "../controller/edit-product-question-controller";
-import { createAnswerQuestionController } from "../controller/create-answer-question-controller";
-import { editAnswerQuestionController } from "../controller/edit-answer-question-controller";
-import { editProductController } from "../controller/edit-product-controller";
-import { deleteAnswerQuestionController } from "../controller/delete-answer-question-controller";
-import { listAnswersByProductQuestionsController } from "../controller/list-answers-by-product-questions-controller";
+import type { FastifyInstance } from "fastify";
+import { loginRequired } from "../middleware/login-required.ts";
+import { verifyJwt } from "../middleware/verify-jwt.ts";
+import { createProductController } from "../controller/create-product-controller.ts";
+import { deleteProductController } from "../controller/delete-product-controller.ts";
+import { listProductController } from "../controller/list-product-controller.ts";
+import { listSellerProductController } from "../controller/list-seller-product-controller.ts";
+import { searchProductController } from "../controller/search-product-controller.ts";
+import { createQuestionController } from "../controller/create-question-controller.ts";
+import { listProductQuestionsController } from "../controller/list-product-questions-controller.ts";
+import { listSellerProductQuestionsController } from "../controller/list-seller-product-questions-controller.ts";
+import { deleteQuestionProductController } from "../controller/delete-question-product-controller.ts";
+import { editProductQuestionController } from "../controller/edit-product-question-controller.ts";
+import { createAnswerQuestionController } from "../controller/create-answer-question-controller.ts";
+import { editAnswerQuestionController } from "../controller/edit-answer-question-controller.ts";
+import { editProductController } from "../controller/edit-product-controller.ts";
+import { deleteAnswerQuestionController } from "../controller/delete-answer-question-controller.ts";
+import { listAnswersByProductQuestionsController } from "../controller/list-answers-by-product-questions-controller.ts";
 
 const productSchemaProperties = {
   id: { type: "string", format: "uuid", example: "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d" },

@@ -1,4 +1,4 @@
-import { Cart } from "../../enterprise/entities/cart";
+import { Cart } from "../../enterprise/entities/cart.ts";
 
 export interface CartRepository {
     save(cart: Cart): Promise<void>

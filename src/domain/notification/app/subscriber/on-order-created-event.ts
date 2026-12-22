@@ -1,14 +1,21 @@
-import { EventHandler } from "@/core/events/event-handler";
-import { OrderRepository } from "@/domain/payment/app/repo/order-repository";
-import { SendNotificationUseCase } from "../use-case/send-notification";
-import { DomainEvents } from "@/core/events/domain-events";
-import { OrderCreatedEvent } from "@/domain/payment/enterprise/events/order-created-event";
+import type { EventHandler } from "#src/core/events/event-handler.ts";
+import type { OrderRepository } from "#src/domain/payment/app/repo/order-repository.ts";
+import { SendNotificationUseCase } from "../use-case/send-notification.ts";
+import { DomainEvents } from "#src/core/events/domain-events.ts";
+import { OrderCreatedEvent } from "#src/domain/payment/enterprise/events/order-created-event.ts";
 
 export class OnOrderCreated implements EventHandler {
+    private orderRepository: OrderRepository;
+    private sendNotificationRepository: SendNotificationUseCase;
+
     constructor(
-        private orderRepository: OrderRepository,
-        private sendNotificationRepository: SendNotificationUseCase
-    ) { this.setupSubscriptions() }
+        orderRepository: OrderRepository,
+        sendNotificationRepository: SendNotificationUseCase
+    ) {
+        this.orderRepository = orderRepository;
+        this.sendNotificationRepository = sendNotificationRepository;
+        this.setupSubscriptions();
+    }
 
     setupSubscriptions(): void {
         DomainEvents.register(

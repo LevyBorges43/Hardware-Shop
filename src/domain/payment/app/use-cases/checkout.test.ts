@@ -1,18 +1,18 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { CheckoutUseCase } from './checkout'
-import { InMemoryOrderRepository } from '../../../../../test/repo/in-memory-order-repository';
-import { InMemoryPaymentGateway } from '../../../../../test/repo/in-memory-payment-gateway';
-import { InMemoryProductsRepository } from '../../../../../test/repo/in-memory-product-repository';
-import { InMemoryCartRepository } from '../../../../../test/repo/in-memory-cart-repository';
-import { makeProduct } from '../../../../../test/factories/makeProduct';
-import { UniqueEntityId } from '@/core/unique-entity-id';
-import { ResourceNotFoundError } from '@/core/errors/resource-not-found-error';
-import { InsufficientStockError } from '@/core/errors/insufficient-stock-error';
-import { PriceMismatchError } from '@/core/errors/price-mismatch-error';
-import { PaymentConfigurationError } from '@/core/errors/payment-configuration-error';
-import { PaymentDeclinedError } from '@/core/errors/payment-declined-error';
-import { Cart } from '@/domain/marketplace/enterprise/entities/cart';
-import { CartProduct } from '@/domain/marketplace/enterprise/entities/cart-product';
+import { CheckoutUseCase } from './checkout.ts'
+import { InMemoryOrderRepository } from '../../../../../test/repo/in-memory-order-repository.ts';
+import { InMemoryPaymentGateway } from '../../../../../test/repo/in-memory-payment-gateway.ts';
+import { InMemoryProductsRepository } from '../../../../../test/repo/in-memory-product-repository.ts';
+import { InMemoryCartRepository } from '../../../../../test/repo/in-memory-cart-repository.ts';
+import { makeProduct } from '../../../../../test/factories/makeProduct.ts';
+import { UniqueEntityId } from '#src/core/unique-entity-id.ts';
+import { ResourceNotFoundError } from '#src/core/errors/resource-not-found-error.ts';
+import { InsufficientStockError } from '#src/core/errors/insufficient-stock-error.ts';
+import { PriceMismatchError } from '#src/core/errors/price-mismatch-error.ts';
+import { PaymentConfigurationError } from '#src/core/errors/payment-configuration-error.ts';
+import { PaymentDeclinedError } from '#src/core/errors/payment-declined-error.ts';
+import { Cart } from '#src/domain/marketplace/enterprise/entities/cart.ts';
+import { CartProduct } from '#src/domain/marketplace/enterprise/entities/cart-product.ts';
 
 describe('Checkout', () => {
     let orderRepository: InMemoryOrderRepository

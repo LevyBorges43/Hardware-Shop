@@ -1,12 +1,12 @@
-import { InMemoryUsersRepository } from "../../../../../test/repo/in-memory-users-repository";
+import { InMemoryUsersRepository } from "../../../../../test/repo/in-memory-users-repository.ts";
 import { beforeEach, describe, expect, it } from "vitest";
-import { InMemoryProductsRepository } from "test/repo/in-memory-product-repository";
-import { makeUser } from "test/factories/makeUser";
-import { EditProductUseCase } from "./edit-product";
-import { makeProduct } from "test/factories/makeProduct";
-import { UniqueEntityId } from "@/core/unique-entity-id";
-import { InMemoryProductAttachmentRepository } from "test/repo/in-memory-product-attachment-repository";
-import { makeProductAttachment } from "test/factories/make-product-attachment";
+import { InMemoryProductsRepository } from "#test/repo/in-memory-product-repository.ts";
+import { makeUser } from "#test/factories/makeUser.ts";
+import { EditProductUseCase } from "./edit-product.ts";
+import { makeProduct } from "#test/factories/makeProduct.ts";
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
+import { InMemoryProductAttachmentRepository } from "#test/repo/in-memory-product-attachment-repository.ts";
+import { makeProductAttachment } from "#test/factories/make-product-attachment.ts";
 
 let inMemoryUsersRepository: InMemoryUsersRepository
 let inMemoryProductAttachmentRepository: InMemoryProductAttachmentRepository

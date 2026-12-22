@@ -1,5 +1,5 @@
 import { expect } from "vitest";
-import { Either } from "./src/core/either";
+import type { Either } from "./src/core/either.ts";
 
 interface CustomMatchers<R = unknown> {
   toBeRight(): R;

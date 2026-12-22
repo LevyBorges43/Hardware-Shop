@@ -1,7 +1,7 @@
-import { InMemoryUsersRepository } from "../../../../../test/repo/in-memory-users-repository";
-import { GetUserProfileUseCase } from "./get-user-profile";
+import { InMemoryUsersRepository } from "../../../../../test/repo/in-memory-users-repository.ts";
+import { GetUserProfileUseCase } from "./get-user-profile.ts";
 import { beforeEach, describe, expect, it } from "vitest";
-import { makeUser } from "test/factories/makeUser";
+import { makeUser } from "#test/factories/makeUser.ts";
 
 let inMemoryUsersRepository: InMemoryUsersRepository;
 let sut: GetUserProfileUseCase;
