@@ -1,6 +1,7 @@
 import type { FastifyInstance } from "fastify";
 import { loginRequired } from "../middleware/login-required.ts";
 import { verifyJwt } from "../middleware/verify-jwt.ts";
+import { verifySellerRole } from "../middleware/verify-user-role.ts";
 import { createProductController } from "../controller/create-product-controller.ts";
 import { deleteProductController } from "../controller/delete-product-controller.ts";
 import { listProductController } from "../controller/list-product-controller.ts";
@@ -34,7 +35,7 @@ export function productRoutes(app: FastifyInstance) {
   app.post(
     "/product/create",
     {
-      onRequest: [verifyJwt, loginRequired],
+      onRequest: [verifyJwt, loginRequired, verifySellerRole],
       schema: {
         tags: ["Products"],
         summary: "Criar novo produto",
@@ -75,7 +76,7 @@ export function productRoutes(app: FastifyInstance) {
   app.delete(
     "/product/:productId/delete",
     {
-      onRequest: [verifyJwt, loginRequired],
+      onRequest: [verifyJwt, loginRequired, verifySellerRole],
       schema: {
         tags: ["Products"],
         summary: "Deletar produto",
@@ -108,7 +109,7 @@ export function productRoutes(app: FastifyInstance) {
   app.patch(
     "/product/:productId/edit",
     {
-      onRequest: [verifyJwt, loginRequired],
+      onRequest: [verifyJwt, loginRequired, verifySellerRole],
       schema: {
         tags: ["Products"],
         summary: "Editar produto existente",
@@ -223,7 +224,7 @@ export function productRoutes(app: FastifyInstance) {
   app.get(
     "/product/by-seller",
     {
-      onRequest: [verifyJwt, loginRequired],
+      onRequest: [verifyJwt, loginRequired, verifySellerRole],
       schema: {
         tags: ["Products"],
         summary: "Listar produtos do vendedor autenticado",
@@ -250,6 +251,7 @@ export function productRoutes(app: FastifyInstance) {
             },
           },
           401: { description: "Não autorizado", type: "object", properties: { message: { type: "string" } } },
+          403: { description: "Permissão insuficiente (necessário ser Seller)", type: "object", properties: { message: { type: "string" } } },
         },
       },
     },
@@ -417,7 +419,7 @@ export function productRoutes(app: FastifyInstance) {
   app.get(
     "/product/seller/questions",
     {
-      onRequest: [verifyJwt, loginRequired],
+      onRequest: [verifyJwt, loginRequired, verifySellerRole],
       schema: {
         tags: ["Questions"],
         summary: "Listar dúvidas recebidas pelo vendedor",
@@ -448,6 +450,7 @@ export function productRoutes(app: FastifyInstance) {
             },
           },
           401: { description: "Não autorizado", type: "object", properties: { message: { type: "string" } } },
+          403: { description: "Permissão insuficiente (necessário ser Seller)", type: "object", properties: { message: { type: "string" } } },
         },
       },
     },
@@ -458,7 +461,7 @@ export function productRoutes(app: FastifyInstance) {
   app.post(
     "/product/:productId/question/:questionId/answer",
     {
-      onRequest: [verifyJwt, loginRequired],
+      onRequest: [verifyJwt, loginRequired, verifySellerRole],
       schema: {
         tags: ["Answers"],
         summary: "Responder pergunta sobre produto",
@@ -547,7 +550,7 @@ export function productRoutes(app: FastifyInstance) {
   app.put(
     "/product/answers/:answerId/edit",
     {
-      onRequest: [verifyJwt, loginRequired],
+      onRequest: [verifyJwt, loginRequired, verifySellerRole],
       schema: {
         tags: ["Answers"],
         summary: "Editar resposta",
@@ -587,7 +590,7 @@ export function productRoutes(app: FastifyInstance) {
   app.delete(
     "/product/answers/:answerId/delete",
     {
-      onRequest: [verifyJwt, loginRequired],
+      onRequest: [verifyJwt, loginRequired, verifySellerRole],
       schema: {
         tags: ["Answers"],
         summary: "Deletar resposta",

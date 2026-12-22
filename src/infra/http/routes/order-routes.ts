@@ -1,6 +1,7 @@
 import type { FastifyInstance } from "fastify";
 import { loginRequired } from "../middleware/login-required.ts";
 import { verifyJwt } from "../middleware/verify-jwt.ts";
+import { verifySellerRole } from "../middleware/verify-user-role.ts";
 import { checkoutController } from "../controller/checkout-controller.ts";
 import { approveOrderController } from "../controller/approve-order-controller.ts";
 import { rejectOrderController } from "../controller/reject-order-controller.ts";
@@ -79,7 +80,7 @@ export function orderRoutes(app: FastifyInstance) {
   app.patch(
     "/orders/:orderId/approve",
     {
-      onRequest: [verifyJwt, loginRequired],
+      onRequest: [verifyJwt, loginRequired, verifySellerRole],
       schema: {
         tags: ["Orders & Checkout"],
         summary: "Aprovar pedido",
@@ -104,6 +105,7 @@ export function orderRoutes(app: FastifyInstance) {
             },
           },
           401: { description: "Não autorizado", type: "object", properties: { message: { type: "string" } } },
+          403: { description: "Permissão insuficiente (necessário ser Seller)", type: "object", properties: { message: { type: "string" } } },
           404: { description: "Pedido não encontrado", type: "object", properties: { message: { type: "string" } } },
         },
       },
@@ -179,7 +181,7 @@ export function orderRoutes(app: FastifyInstance) {
   app.get(
     "/orders/seller/pending",
     {
-      onRequest: [verifyJwt, loginRequired],
+      onRequest: [verifyJwt, loginRequired, verifySellerRole],
       schema: {
         tags: ["Orders & Checkout"],
         summary: "Pedidos pendentes do vendedor",
@@ -200,6 +202,7 @@ export function orderRoutes(app: FastifyInstance) {
             },
           },
           401: { description: "Não autorizado", type: "object", properties: { message: { type: "string" } } },
+          403: { description: "Permissão insuficiente (necessário ser Seller)", type: "object", properties: { message: { type: "string" } } },
         },
       },
     },
@@ -209,7 +212,7 @@ export function orderRoutes(app: FastifyInstance) {
   app.get(
     "/orders/seller/confirmed",
     {
-      onRequest: [verifyJwt, loginRequired],
+      onRequest: [verifyJwt, loginRequired, verifySellerRole],
       schema: {
         tags: ["Orders & Checkout"],
         summary: "Pedidos confirmados do vendedor",
@@ -230,6 +233,7 @@ export function orderRoutes(app: FastifyInstance) {
             },
           },
           401: { description: "Não autorizado", type: "object", properties: { message: { type: "string" } } },
+          403: { description: "Permissão insuficiente (necessário ser Seller)", type: "object", properties: { message: { type: "string" } } },
         },
       },
     },

@@ -1,6 +1,7 @@
 import type { FastifyInstance } from "fastify";
 import { loginRequired } from "../middleware/login-required.ts";
 import { verifyJwt } from "../middleware/verify-jwt.ts";
+import { verifySellerRole } from "../middleware/verify-user-role.ts";
 import { listNewQuestionsNotificationsController } from "../controller/list-new-questions-notifications-controller.ts";
 import { listNewAnswerQuestionNotificationController } from "../controller/list-new-answer-question-notification-controller.ts";
 
@@ -16,7 +17,7 @@ export function notificationRoutes(app: FastifyInstance) {
   app.get(
     "/notifications/questions",
     {
-      onRequest: [verifyJwt, loginRequired],
+      onRequest: [verifyJwt, loginRequired, verifySellerRole],
       schema: {
         tags: ["Notifications"],
         summary: "Listar notificações de novas perguntas",
@@ -37,6 +38,7 @@ export function notificationRoutes(app: FastifyInstance) {
             },
           },
           401: { description: "Não autorizado", type: "object", properties: { message: { type: "string" } } },
+          403: { description: "Permissão insuficiente (necessário ser Seller)", type: "object", properties: { message: { type: "string" } } },
         },
       },
     },

@@ -2,12 +2,13 @@ import type { FastifyInstance } from "fastify";
 import { uploadAttachmentController } from "../controller/upload-attachment-controller.ts";
 import { loginRequired } from "../middleware/login-required.ts";
 import { verifyJwt } from "../middleware/verify-jwt.ts";
+import { verifySellerRole } from "../middleware/verify-user-role.ts";
 
 export function attachmentRoutes(app: FastifyInstance) {
   app.post(
     "/attachments",
     {
-      onRequest: [verifyJwt, loginRequired],
+      onRequest: [verifyJwt, loginRequired, verifySellerRole],
       schema: {
         tags: ["Attachments"],
         summary: "Upload de imagem/anexo",
@@ -37,6 +38,7 @@ export function attachmentRoutes(app: FastifyInstance) {
             },
           },
           401: { description: "Não autorizado", type: "object", properties: { message: { type: "string" } } },
+          403: { description: "Permissão insuficiente (necessário ser Seller)", type: "object", properties: { message: { type: "string" } } },
         },
       },
     },
