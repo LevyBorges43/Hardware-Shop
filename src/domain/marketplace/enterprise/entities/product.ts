@@ -1,10 +1,11 @@
 import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
 import type { Optional } from "#src/core/types/optional.ts";
-import { ProductCategory } from "../value-objects/product-category.ts";
-import { ProductSpecs, type SpecInput } from "../value-objects/product-specs.ts";
 import { AggregateRoot } from "#src/core/entities/aggregate-root.ts";
 import { ProductAttachmentList } from "../entities/product-attachment-list.ts"
 import { ProductAttachment } from "./product-attachment.ts";
+
+export type ProductCategory = string;
+export type ProductSpecs = Record<string, number | string | boolean>;
 
 export interface ProductProps {
    id?: UniqueEntityId;
@@ -61,8 +62,16 @@ export class Product extends AggregateRoot<ProductProps> {
       return this.props.category
    }
 
+   set category(newCategory: ProductCategory) {
+      this.props.category = newCategory
+   }
+
    get specs() {
       return this.props.specs
+   }
+
+   set specs(newSpecs: ProductSpecs) {
+      this.props.specs = newSpecs
    }
 
    get attachments() {
@@ -71,16 +80,6 @@ export class Product extends AggregateRoot<ProductProps> {
 
    set attachments(newAttachments: ProductAttachmentList) {
       this.props.attachments = newAttachments
-   }
-
-   updateCategoryAndSpecs(specs?: SpecInput, category?: string) {
-      if (category) {
-         this.props.category = ProductCategory.create(category)
-      }
-
-      if (specs) {
-         this.props.specs = ProductSpecs.create(specs, this.props.category.value)
-      }
    }
 
    updateAttachments(currentAttachments: ProductAttachment[], attachmentsIds: string[], productId: UniqueEntityId) {

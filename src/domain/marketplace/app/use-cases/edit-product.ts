@@ -2,10 +2,13 @@ import { type Either, left, right } from "#src/core/either.ts";
 import { UserNotAllowedError } from "#src/core/errors/user-not-allowed-error.ts";
 import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
 import { RequiredUpdateFieldError } from "#src/core/errors/required-update-field-error.ts";
-import { Product } from "../../enterprise/entities/product.ts";
+import {
+  Product,
+  type ProductCategory,
+  type ProductSpecs,
+} from "../../enterprise/entities/product.ts";
 import type { UsersRepository } from "../repo/users-repository.ts";
 import type { ProductRepository } from "../repo/product-repository.ts";
-import type { SpecInput } from "../../enterprise/value-objects/product-specs.ts";
 import type { ProductAttachmentRepository } from "../repo/product-attachment-repository.ts";
 
 interface EditProductUseCaseRequest {
@@ -15,8 +18,8 @@ interface EditProductUseCaseRequest {
   price?: number;
   stock?: number;
   description?: string;
-  specs?: SpecInput;
-  category?: string;
+  specs?: ProductSpecs;
+  category?: ProductCategory;
   attachmentsIds?: string[];
 }
 
@@ -67,11 +70,12 @@ export class EditProductUseCase {
       return left(new UserNotAllowedError());
     }
 
-    if (category && category !== product.category.value && !specs) {
+    if (category && category !== product.category && !specs) {
       return left(new RequiredUpdateFieldError());
     }
 
-    product.updateCategoryAndSpecs(specs, category)
+    if (category) product.category = category;
+    if (specs) product.specs = specs;
 
     if (attachmentsIds) {
       const currentProductAttachments = await this.productAttachmentRepository.findManyByProductId(productId)

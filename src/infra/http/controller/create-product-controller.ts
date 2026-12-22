@@ -8,13 +8,28 @@ export async function createProductController(req: FastifyRequest, reply: Fastif
    const idSchema = z.string().uuid()
   
    const createProductSchema = z.object({
-    name: z.string().max(50),
-    price: z.number().min(1),
-    stock: z.number().min(1),
-    description: z.string().max(500),
-    specs: z.record(z.string(), z.union([z.string(), z.number(), z.boolean()])),
-    category: z.string(),
-    attachmentsIds: z.string().array()
+    name: z.string().trim().min(1).max(50),
+    price: z.number().int().min(1),
+    stock: z.number().int().min(1),
+    description: z.string().trim().min(1).max(500),
+    specs: z
+      .record(
+        z.string().trim().min(1).max(50),
+        z.union([
+          z.string().trim().min(1).max(100),
+          z.number().finite(),
+          z.boolean(),
+        ]),
+      )
+      .refine(
+        (specs) => {
+          const count = Object.keys(specs).length;
+          return count >= 1 && count <= 20;
+        },
+        { message: "Specs must have between 1 and 20 fields." },
+      ),
+    category: z.string().trim().min(1).max(50),
+    attachmentsIds: z.string().uuid().array().max(10),
    })
 
    const id = idSchema.parse(req.userId)

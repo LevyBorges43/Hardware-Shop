@@ -1,12 +1,10 @@
 import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
-import { Product } from "#src/domain/marketplace/enterprise/entities/product.ts";
+import {
+  Product,
+  type ProductSpecs,
+} from "#src/domain/marketplace/enterprise/entities/product.ts";
 import { ProductAttachmentList } from "#src/domain/marketplace/enterprise/entities/product-attachment-list.ts";
 import { ProductAttachment } from "#src/domain/marketplace/enterprise/entities/product-attachment.ts";
-import { ProductCategory } from "#src/domain/marketplace/enterprise/value-objects/product-category.ts";
-import {
-  ProductSpecs,
-  type SpecInput,
-} from "#src/domain/marketplace/enterprise/value-objects/product-specs.ts";
 import type {
   Product as PrismaProduct,
   ProductAttachment as PrismaProductAttachment,
@@ -18,9 +16,6 @@ type PrismaProductWithAttachments = PrismaProduct & {
 
 export class PrismaProductMapper {
   static toDomain(raw: PrismaProductWithAttachments): Product {
-    const category = ProductCategory.create(raw.category);
-    const specs = ProductSpecs.create(raw.specs as SpecInput, category.value);
-
     const attachments = raw.attachments.map((attachment) =>
       ProductAttachment.create(
         {
@@ -38,8 +33,8 @@ export class PrismaProductMapper {
         price: raw.price,
         stock: raw.stock,
         description: raw.description,
-        category,
-        specs,
+        category: raw.category,
+        specs: raw.specs as ProductSpecs,
         createdAt: raw.createdAt,
         attachments: new ProductAttachmentList(attachments),
       },
@@ -55,10 +50,8 @@ export class PrismaProductMapper {
       price: product.price,
       stock: product.stock,
       description: product.description,
-      category: product.category.value,
-      specs: Object.fromEntries(
-        product.specs.items.map((spec) => [spec.key, spec.value]),
-      ),
+      category: product.category,
+      specs: product.specs,
       createdAt: product.createdAt,
     };
   }

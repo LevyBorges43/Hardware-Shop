@@ -31,7 +31,7 @@ export async function listSellerProductController(
     }
 
     return reply.status(200).send({
-      products: result.value.products?.map(ProductPresenter.toHTTP),
+      products: (result.value.products ?? []).map(ProductPresenter.toHTTP),
     });
   } catch {
     return reply.status(500).send({ message: "Internal server error" });

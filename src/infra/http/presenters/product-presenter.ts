@@ -8,10 +8,8 @@ export class ProductPresenter {
       price: product.price,
       stock: product.stock,
       description: product.description,
-      category: product.category.value,
-      specs: Object.fromEntries(
-        product.specs.items.map((spec) => [spec.key, spec.value]),
-      ),
+      category: product.category,
+      specs: product.specs,
       attachmentsIds: product.attachments
         .getItems()
         .map((attachment) => attachment.attachmentId.toString()),
