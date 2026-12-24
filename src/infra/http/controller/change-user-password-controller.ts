@@ -31,7 +31,7 @@ export async function changeUserPasswordController(
     if (result.isLeft()) {
       return HttpErrorPresenter.toHTTP(result.value, reply);
     }
-    return reply.status(200).send({ message: "Password change successfully" });
+    return reply.status(200).send({ message: "Password changed successfully." });
   } catch {
     return reply.status(500).send({ message: "Internal server error" });
   }

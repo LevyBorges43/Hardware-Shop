@@ -23,7 +23,7 @@ export async function deleteQuestionProductController(req: FastifyRequest, reply
             return HttpErrorPresenter.toHTTP(result.value, reply)
         }
 
-        return reply.status(200).send({message: "Question deleted"})
+        return reply.status(200).send({message: "Question deleted."})
     } catch {
     return reply.status(500).send({ message: "Internal server error" });
   }

@@ -23,7 +23,7 @@ export async function upgradeAccountToSellerController(
 
     return reply
       .status(200)
-      .send({ message: "Account upgraded to seller successfully" });
+      .send({ message: "Account upgraded to seller successfully." });
   } catch {
     return reply.status(500).send({ message: "Internal server error" });
   }
