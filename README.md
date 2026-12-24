@@ -221,7 +221,7 @@ sequenceDiagram
     participant Bus as 📢 DomainEvents (Bus)
     participant Subscriber as 📬 Notification Subscriber
 
-    Cliente->>Controller: POST /product/:id/question
+    Cliente->>Controller: POST /products/:id/question
     Controller->>UseCase: execute({ authorId, productId, content })
     UseCase->>Aggregate: Question.create(...)
     Aggregate->>Aggregate: addDomainEvent(QuestionCreatedEvent)
@@ -259,8 +259,8 @@ sequenceDiagram
 ## 🧩 Funcionalidades de Ponta a Ponta
 
 ### 1. Autenticação e Usuários
-- **Cadastro (`/user/register`)**: Criação de contas com hash seguro de senha (Bcrypt) e atribuição da role inicial `Client`.
-- **Autenticação (`/user/login`)**: Validação de credenciais e geração de token JWT assinado.
+- **Cadastro (`/users/register`)**: Criação de contas com hash seguro de senha (Bcrypt) e atribuição da role inicial `Client`.
+- **Autenticação (`/users/login`)**: Validação de credenciais e geração de token JWT assinado.
 - **Gerenciamento de Perfil**:
   - Consulta aos dados do usuário logado (`/me`).
   - Atualização segura de senha (`/users/change-password`) com verificação de credencial antiga.
@@ -270,21 +270,21 @@ sequenceDiagram
 ### 2. Catálogo de Produtos e Imagens
 - **Upload de Imagens (`/attachments`)**: Suporte a upload multipart (JPEG, PNG, WEBP) processado e hospedado no **Cloudinary**.
 - **Gestão de Produtos (Vendedor)**:
-  - Criação de produtos (`/product/create`) com controle de estoque, preço em centavos, categoria, especificações técnicas dinâmicas em JSON (`specs`) e IDs de anexos.
-  - Edição e remoção de produtos (`/product/:id/edit`, `/product/:id/delete`) com verificação estrita de posse (um vendedor não pode alterar produtos de outro).
+  - Criação de produtos (`/products/create`) com controle de estoque, preço em centavos, categoria, especificações técnicas dinâmicas em JSON (`specs`) e IDs de anexos.
+  - Edição e remoção de produtos (`/products/:id/edit`, `/products/:id/delete`) com verificação estrita de posse (um vendedor não pode alterar produtos de outro).
 - **Busca e Listagem**:
-  - Listagem paginada geral de produtos (`/product/list`).
-  - Busca textual por termo em nome/descrição (`/product/search?search=rtx`).
-  - Listagem dos produtos cadastrados pelo vendedor logado (`/product/by-seller`).
+  - Listagem paginada geral de produtos (`/products/list`).
+  - Busca textual por termo em nome/descrição (`/products/search?search=rtx`).
+  - Listagem dos produtos cadastrados pelo vendedor logado (`/products/by-seller`).
 
 ### 3. Sistema de Perguntas e Respostas
 - **Perguntas**:
-  - Clientes enviam dúvidas sobre produtos (`POST /product/:id/question`).
+  - Clientes enviam dúvidas sobre produtos (`POST /products/:id/question`).
   - Disparo automático do evento `QuestionCreatedEvent`.
   - Edição e remoção de dúvidas pelo próprio autor.
-  - Listagem paginada de dúvidas por produto ou por vendedor (`/product/seller/questions`).
+  - Listagem paginada de dúvidas por produto ou por vendedor (`/products/seller/questions`).
 - **Respostas**:
-  - Vendedores respondem dúvidas em seus produtos (`POST /product/:productId/question/:questionId/answer`).
+  - Vendedores respondem dúvidas em seus produtos (`POST /products/:productId/question/:questionId/answer`).
   - Disparo automático do evento `AnswerQuestionsCreatedEvent`.
   - Edição e remoção de respostas.
   - Listagem paginada de respostas por pergunta.
@@ -337,8 +337,8 @@ A interface do Swagger UI oferece:
 
 | Método | Rota | Autenticação | Descrição |
 | :--- | :--- | :---: | :--- |
-| `POST` | `/user/register` | Não | Registra um novo usuário no sistema |
-| `POST` | `/user/login` | Não | Realiza login e retorna o token JWT |
+| `POST` | `/users/register` | Não | Registra um novo usuário no sistema |
+| `POST` | `/users/login` | Não | Realiza login e retorna o token JWT |
 | `PATCH` | `/users/change-password` | Sim (JWT) | Altera a senha do usuário logado |
 | `PATCH` | `/users/change-email` | Sim (JWT) | Altera o e-mail do usuário logado |
 | `PATCH` | `/users/upgrade-to-seller` | Sim (JWT) | Promove a conta do usuário de `Client` para `Seller` (unidirecional) |
@@ -348,26 +348,26 @@ A interface do Swagger UI oferece:
 
 | Método | Rota | Autenticação | Descrição |
 | :--- | :--- | :---: | :--- |
-| `POST` | `/product/create` | Sim (Seller) | Cadastra um novo produto de hardware |
-| `GET` | `/product/list` | Não | Lista produtos de forma paginada |
-| `GET` | `/product/search` | Não | Pesquisa produtos por nome ou descrição |
-| `GET` | `/product/by-seller` | Sim (Seller) | Lista os produtos do vendedor autenticado |
-| `PATCH` | `/product/:productId/edit` | Sim (Seller) | Atualiza dados de um produto |
-| `DELETE` | `/product/:productId/delete` | Sim (Seller) | Remove um produto do catálogo |
+| `POST` | `/products/create` | Sim (Seller) | Cadastra um novo produto de hardware |
+| `GET` | `/products/list` | Não | Lista produtos de forma paginada |
+| `GET` | `/products/search` | Não | Pesquisa produtos por nome ou descrição |
+| `GET` | `/products/by-seller` | Sim (Seller) | Lista os produtos do vendedor autenticado |
+| `PATCH` | `/products/:productId/edit` | Sim (Seller) | Atualiza dados de um produto |
+| `DELETE` | `/products/:productId/delete` | Sim (Seller) | Remove um produto do catálogo |
 
 ### ❓ Perguntas e Respostas (`/product`)
 
 | Método | Rota | Autenticação | Descrição |
 | :--- | :--- | :---: | :--- |
-| `POST` | `/product/:productId/question` | Sim (JWT) | Cria uma pergunta sobre o produto |
-| `GET` | `/product/:productId/questions` | Não | Lista perguntas de um produto |
-| `PUT` | `/product/questions/:questionId/edit` | Sim (JWT) | Edita o conteúdo de uma pergunta |
-| `DELETE` | `/product/questions/:questionId/delete` | Sim (JWT) | Deleta uma pergunta |
-| `GET` | `/product/seller/questions` | Sim (Seller) | Lista todas as perguntas recebidas pelo vendedor |
-| `POST` | `/product/:productId/question/:questionId/answer` | Sim (Seller) | Responde a uma pergunta de produto |
-| `GET` | `/product/questions/:questionId/answers` | Não | Lista respostas de uma pergunta |
-| `PUT` | `/product/answers/:answerId/edit` | Sim (Seller) | Edita o conteúdo de uma resposta |
-| `DELETE` | `/product/answers/:answerId/delete` | Sim (Seller) | Deleta uma resposta |
+| `POST` | `/products/:productId/question` | Sim (JWT) | Cria uma pergunta sobre o produto |
+| `GET` | `/products/:productId/questions` | Não | Lista perguntas de um produto |
+| `PUT` | `/products/questions/:questionId/edit` | Sim (JWT) | Edita o conteúdo de uma pergunta |
+| `DELETE` | `/products/questions/:questionId/delete` | Sim (JWT) | Deleta uma pergunta |
+| `GET` | `/products/seller/questions` | Sim (Seller) | Lista todas as perguntas recebidas pelo vendedor |
+| `POST` | `/products/:productId/question/:questionId/answer` | Sim (Seller) | Responde a uma pergunta de produto |
+| `GET` | `/products/questions/:questionId/answers` | Não | Lista respostas de uma pergunta |
+| `PUT` | `/products/answers/:answerId/edit` | Sim (Seller) | Edita o conteúdo de uma resposta |
+| `DELETE` | `/products/answers/:answerId/delete` | Sim (Seller) | Deleta uma resposta |
 
 ### 🛒 Carrinho (`/cart`)
 

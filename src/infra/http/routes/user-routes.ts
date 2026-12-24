@@ -10,7 +10,7 @@ import { loginRequired } from "../middleware/login-required.ts";
 
 export function userRoutes(app: FastifyInstance) {
   app.post(
-    "/user/register",
+    "/users/register",
     {
       schema: {
         tags: ["Users"],
@@ -44,7 +44,7 @@ export function userRoutes(app: FastifyInstance) {
             description: "E-mail de usuário já cadastrado",
             type: "object",
             properties: {
-              message: { type: "string", example: "User already exists" },
+              message: { type: "string", example: "User already exists." },
             },
           },
         },
@@ -54,7 +54,7 @@ export function userRoutes(app: FastifyInstance) {
   );
 
   app.post(
-    "/user/login",
+    "/users/login",
     {
       schema: {
         tags: ["Users"],
@@ -80,7 +80,7 @@ export function userRoutes(app: FastifyInstance) {
             description: "Credenciais inválidas",
             type: "object",
             properties: {
-              message: { type: "string", example: "Invalid credentials" },
+              message: { type: "string", example: "Invalid credentials." },
             },
           },
         },
@@ -111,7 +111,7 @@ export function userRoutes(app: FastifyInstance) {
             description: "Senha alterada com sucesso",
             type: "object",
             properties: {
-              message: { type: "string", example: "Password change successfully" },
+              message: { type: "string", example: "Password changed successfully." },
             },
           },
           400: {
@@ -125,7 +125,7 @@ export function userRoutes(app: FastifyInstance) {
             description: "Não autorizado ou senha antiga incorreta",
             type: "object",
             properties: {
-              message: { type: "string", example: "Invalid credentials" },
+              message: { type: "string", example: "Invalid credentials." },
             },
           },
         },
@@ -177,14 +177,14 @@ export function userRoutes(app: FastifyInstance) {
             description: "Senha incorreta ou não autorizado",
             type: "object",
             properties: {
-              message: { type: "string", example: "Invalid credentials" },
+              message: { type: "string", example: "Invalid credentials." },
             },
           },
           409: {
             description: "E-mail já em uso por outro usuário",
             type: "object",
             properties: {
-              message: { type: "string", example: "User already exists" },
+              message: { type: "string", example: "User already exists." },
             },
           },
         },
@@ -210,7 +210,7 @@ export function userRoutes(app: FastifyInstance) {
             properties: {
               message: {
                 type: "string",
-                example: "Account upgraded to seller successfully",
+                example: "Account upgraded to seller successfully.",
               },
             },
           },

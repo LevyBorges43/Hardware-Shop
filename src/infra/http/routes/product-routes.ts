@@ -33,7 +33,7 @@ const productSchemaProperties = {
 export function productRoutes(app: FastifyInstance) {
   // --- PRODUTOS ---
   app.post(
-    "/product/create",
+    "/products/create",
     {
       onRequest: [verifyJwt, loginRequired, verifySellerRole],
       schema: {
@@ -74,7 +74,7 @@ export function productRoutes(app: FastifyInstance) {
   );
 
   app.delete(
-    "/product/:productId/delete",
+    "/products/:productId/delete",
     {
       onRequest: [verifyJwt, loginRequired, verifySellerRole],
       schema: {
@@ -107,7 +107,7 @@ export function productRoutes(app: FastifyInstance) {
   );
 
   app.patch(
-    "/product/:productId/edit",
+    "/products/:productId/edit",
     {
       onRequest: [verifyJwt, loginRequired, verifySellerRole],
       schema: {
@@ -155,7 +155,7 @@ export function productRoutes(app: FastifyInstance) {
   );
 
   app.get(
-    "/product/list",
+    "/products/list",
     {
       schema: {
         tags: ["Products"],
@@ -188,7 +188,7 @@ export function productRoutes(app: FastifyInstance) {
   );
 
   app.get(
-    "/product/search",
+    "/products/search",
     {
       schema: {
         tags: ["Products"],
@@ -222,7 +222,7 @@ export function productRoutes(app: FastifyInstance) {
   );
 
   app.get(
-    "/product/by-seller",
+    "/products/by-seller",
     {
       onRequest: [verifyJwt, loginRequired, verifySellerRole],
       schema: {
@@ -260,7 +260,7 @@ export function productRoutes(app: FastifyInstance) {
 
   // --- PERGUNTAS (QUESTIONS) ---
   app.post(
-    "/product/:productId/question",
+    "/products/:productId/question",
     {
       onRequest: [verifyJwt, loginRequired],
       schema: {
@@ -299,7 +299,7 @@ export function productRoutes(app: FastifyInstance) {
   );
 
   app.get(
-    "/product/:productId/questions",
+    "/products/:productId/questions",
     {
       schema: {
         tags: ["Questions"],
@@ -344,7 +344,7 @@ export function productRoutes(app: FastifyInstance) {
   );
 
   app.put(
-    "/product/questions/:questionId/edit",
+    "/products/questions/:questionId/edit",
     {
       onRequest: [verifyJwt, loginRequired],
       schema: {
@@ -384,7 +384,7 @@ export function productRoutes(app: FastifyInstance) {
   );
 
   app.delete(
-    "/product/questions/:questionId/delete",
+    "/products/questions/:questionId/delete",
     {
       onRequest: [verifyJwt, loginRequired],
       schema: {
@@ -404,7 +404,7 @@ export function productRoutes(app: FastifyInstance) {
             description: "Pergunta removida com sucesso",
             type: "object",
             properties: {
-              message: { type: "string", example: "Question deleted" },
+              message: { type: "string", example: "Question deleted." },
             },
           },
           401: { description: "Não autorizado", type: "object", properties: { message: { type: "string" } } },
@@ -417,7 +417,7 @@ export function productRoutes(app: FastifyInstance) {
   );
 
   app.get(
-    "/product/seller/questions",
+    "/products/seller/questions",
     {
       onRequest: [verifyJwt, loginRequired, verifySellerRole],
       schema: {
@@ -459,7 +459,7 @@ export function productRoutes(app: FastifyInstance) {
 
   // --- RESPOSTAS (ANSWERS) ---
   app.post(
-    "/product/:productId/question/:questionId/answer",
+    "/products/:productId/question/:questionId/answer",
     {
       onRequest: [verifyJwt, loginRequired, verifySellerRole],
       schema: {
@@ -500,7 +500,7 @@ export function productRoutes(app: FastifyInstance) {
   );
 
   app.get(
-    "/product/questions/:questionId/answers",
+    "/products/questions/:questionId/answers",
     {
       schema: {
         tags: ["Answers"],
@@ -548,7 +548,7 @@ export function productRoutes(app: FastifyInstance) {
   );
 
   app.put(
-    "/product/answers/:answerId/edit",
+    "/products/answers/:answerId/edit",
     {
       onRequest: [verifyJwt, loginRequired, verifySellerRole],
       schema: {
@@ -588,7 +588,7 @@ export function productRoutes(app: FastifyInstance) {
   );
 
   app.delete(
-    "/product/answers/:answerId/delete",
+    "/products/answers/:answerId/delete",
     {
       onRequest: [verifyJwt, loginRequired, verifySellerRole],
       schema: {
