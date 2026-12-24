@@ -25,5 +25,5 @@ export const errorStatusMap = new Map<Function, number>([
   [PaymentDeclinedError, 400],
   [InsufficientStockError, 400],
   [PriceMismatchError, 400],
-  [PaymentConfigurationError, 500],
+  [PaymentConfigurationError, 503],
 ]);

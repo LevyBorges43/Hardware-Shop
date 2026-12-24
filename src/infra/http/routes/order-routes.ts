@@ -71,6 +71,13 @@ export function orderRoutes(app: FastifyInstance) {
           },
           401: { description: "Não autorizado", type: "object", properties: { message: { type: "string" } } },
           404: { description: "Carrinho não encontrado/vazio ou produto não encontrado", type: "object", properties: { message: { type: "string" } } },
+          503: {
+            description: "Serviço de pagamento indisponível",
+            type: "object",
+            properties: {
+              message: { type: "string", example: "Payment service unavailable." },
+            },
+          },
         },
       },
     },
