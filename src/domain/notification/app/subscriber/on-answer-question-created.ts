@@ -31,7 +31,7 @@ export class OnAnswerQuestionCreated implements EventHandler {
 
         await this.sendNotificationUseCase.execute({
             recipientId: question.authorId.toString(),
-            title: 'Nova resposta em sua pergunta',
+            title: 'New answer to your question',
             content: event.answerQuestion.content.substring(0, 40).concat('...'),
             eventType: "ANSWER_QUESTION_CREATED",
         })

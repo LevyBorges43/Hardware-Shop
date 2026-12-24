@@ -31,8 +31,8 @@ export class OnOrderCreated implements EventHandler {
 
         await this.sendNotificationRepository.execute({
             recipientId: order.sellerId.toString(),
-            title: 'Novo pedido',
-            content: `Você teve um novo pedido que esta aguardando a sua aprovação, produto: ${order.productName}`,
+            title: 'New order',
+            content: `You received a new order awaiting your approval, product: ${order.productName}`,
             eventType: "ORDER_CREATED"
         })
     }

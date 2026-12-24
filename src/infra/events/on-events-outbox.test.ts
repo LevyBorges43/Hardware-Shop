@@ -187,7 +187,7 @@ describe("Outbox pattern on Question and Answer events dispatch", () => {
         "QUESTION_CREATED"
       );
       expect(inMemoryNotificationsRepository.items[0].title).toBe(
-        `Nova pergunta em ${product.name}`
+        `New question on ${product.name}`
       );
     });
   });
