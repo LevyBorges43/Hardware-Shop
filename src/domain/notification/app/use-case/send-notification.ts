@@ -1,8 +1,8 @@
 import { UniqueEntityId } from '#src/core/unique-entity-id.ts'
 import { type Either, right } from '#src/core/either.ts'
 import { Notification } from '../../enterprise/entities/notification.ts'
+import { EventType } from '../../enterprise/value-objects/event-type.ts'
 import type { NotificationsRepository } from '../repo/notification-repository.ts'
-import type { EventType } from '../events-types.ts'
 
 export interface SendNotificationUseCaseRequest {
     recipientId: string

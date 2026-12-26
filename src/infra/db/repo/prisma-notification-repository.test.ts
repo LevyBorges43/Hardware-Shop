@@ -3,6 +3,7 @@ import { PrismaNotificationRepository } from "./prisma-notification-repository.t
 import { makeNotification } from "#test/factories/make-notification.ts";
 import { db } from "../libs/prisma.ts";
 import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
+import { EventType } from "#src/domain/notification/enterprise/value-objects/event-type.ts";
 
 describe("PrismaNotificationRepository", () => {
   let sut: PrismaNotificationRepository;
@@ -17,7 +18,7 @@ describe("PrismaNotificationRepository", () => {
       recipientId: new UniqueEntityId("recipient-1"),
       title: "Nova pergunta",
       content: "Qual o tamanho do cabo?",
-      eventType: "QUESTION_CREATED",
+      eventType: EventType.questionCreated,
     });
 
     const createSpy = vi.spyOn(db.notification, "create").mockResolvedValue({
@@ -56,7 +57,7 @@ describe("PrismaNotificationRepository", () => {
     ]);
 
     const result = await sut.findMany("recipient-1", {
-      eventType: "QUESTION_CREATED",
+      eventType: EventType.questionCreated,
     });
 
     expect(findManySpy).toHaveBeenCalledWith({

@@ -1,10 +1,11 @@
 import { Notification } from '#src/domain/notification/enterprise/entities/notification.ts'
+import { EventType } from '#src/domain/notification/enterprise/value-objects/event-type.ts'
 import type { NotificationsRepository } from '../repo/notification-repository.ts'
 import { type Either, right } from '#src/core/either.ts'
 
 interface ListNewQuestionsNotificationsUseCaseRequest {
     recipientId: string
-    eventType: 'QUESTION_CREATED'
+    eventType: EventType
 }
 
 type ListNewQuestionsNotificationsUseCaseResponse = Either<null, {

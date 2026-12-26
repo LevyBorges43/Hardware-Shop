@@ -1,6 +1,6 @@
 import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
-import type { EventType } from "#src/domain/notification/app/events-types.ts";
 import { Notification } from "#src/domain/notification/enterprise/entities/notification.ts";
+import { EventType } from "#src/domain/notification/enterprise/value-objects/event-type.ts";
 import { type Notification as PrismaNotification, EventType as PrismaEventType } from "#generated/prisma";
 
 export class PrismaNotificationMapper {
@@ -10,7 +10,7 @@ export class PrismaNotificationMapper {
         recipientId: new UniqueEntityId(raw.recipientId),
         title: raw.title,
         content: raw.content,
-        eventType: raw.eventType as EventType,
+        eventType: EventType.fromString(raw.eventType),
         createdAt: raw.createdAt,
       },
       new UniqueEntityId(raw.id),
@@ -23,7 +23,7 @@ export class PrismaNotificationMapper {
       recipientId: notification.recipientId.toString(),
       title: notification.title,
       content: notification.content,
-      eventType: notification.eventType as PrismaEventType,
+      eventType: notification.eventType.value as PrismaEventType,
       createdAt: notification.createdAt,
     };
   }

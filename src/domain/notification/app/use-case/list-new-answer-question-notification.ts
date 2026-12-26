@@ -2,10 +2,11 @@ import type { Either } from "#src/core/either.ts";
 import { right } from "#src/core/either.ts";
 import type { NotificationsRepository } from "../repo/notification-repository.ts";
 import { Notification } from "../../enterprise/entities/notification.ts";
+import { EventType } from "../../enterprise/value-objects/event-type.ts";
 
 interface ListNewAnswerQuestionNotificationUseCaseRequest {
     recipientId: string;
-    eventType: 'ANSWER_QUESTION_CREATED'
+    eventType: EventType
 }
 
 type ListNewAnswerQuestionNotificationUseCaseResponse = Either<null, {
@@ -28,7 +29,7 @@ export class ListNewAnswerQuestionNotificationUseCase {
 
         const notifications = await this.notificationRepository.findMany(
             recipientId,
-            { eventType: 'ANSWER_QUESTION_CREATED' }
+            { eventType: EventType.answerQuestionCreated }
         )
 
         return right({ notifications })

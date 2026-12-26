@@ -3,6 +3,7 @@ import z from "zod";
 import { makeListNewQuestionsNotificationsUseCase } from "../factories/make-list-new-questions-notifications-use-case.ts";
 import { HttpErrorPresenter } from "../presenters/error/http-error-presenter.ts";
 import { NotificationPresenter } from "../presenters/notification-presenter.ts";
+import { EventType } from "#src/domain/notification/enterprise/value-objects/event-type.ts";
 
 export async function listNewQuestionsNotificationsController(
   req: FastifyRequest,
@@ -17,7 +18,7 @@ export async function listNewQuestionsNotificationsController(
 
     const result = await listNewQuestionsNotificationsUseCase.execute({
       recipientId: userId,
-      eventType: "QUESTION_CREATED",
+      eventType: EventType.questionCreated,
     });
 
     if (result.isLeft()) {

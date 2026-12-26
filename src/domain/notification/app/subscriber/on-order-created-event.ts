@@ -3,6 +3,7 @@ import type { OrderRepository } from "#src/domain/payment/app/repo/order-reposit
 import { SendNotificationUseCase } from "../use-case/send-notification.ts";
 import { DomainEvents } from "#src/core/events/domain-events.ts";
 import { OrderCreatedEvent } from "#src/domain/payment/enterprise/events/order-created-event.ts";
+import { EventType } from "../../enterprise/value-objects/event-type.ts";
 
 export class OnOrderCreated implements EventHandler {
     private orderRepository: OrderRepository;
@@ -33,7 +34,7 @@ export class OnOrderCreated implements EventHandler {
             recipientId: order.sellerId.toString(),
             title: 'New order',
             content: `You received a new order awaiting your approval, product: ${order.productName}`,
-            eventType: "ORDER_CREATED"
+            eventType: EventType.orderCreated
         })
     }
 }

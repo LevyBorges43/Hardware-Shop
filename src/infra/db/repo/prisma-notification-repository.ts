@@ -1,6 +1,6 @@
 import type { NotificationsRepository } from "#src/domain/notification/app/repo/notification-repository.ts";
 import { Notification } from "#src/domain/notification/enterprise/entities/notification.ts";
-import type { EventType } from "#src/domain/notification/app/events-types.ts";
+import { EventType } from "#src/domain/notification/enterprise/value-objects/event-type.ts";
 import { db } from "../libs/prisma.ts";
 import { PrismaNotificationMapper } from "../mappers/prisma-notification-mapper.ts";
 
@@ -20,7 +20,7 @@ export class PrismaNotificationRepository implements NotificationsRepository {
     const notifications = await db.notification.findMany({
       where: {
         recipientId,
-        ...(options?.eventType ? { eventType: options.eventType } : {}),
+        ...(options?.eventType ? { eventType: options.eventType.value } : {}),
       },
       orderBy: {
         createdAt: "desc",

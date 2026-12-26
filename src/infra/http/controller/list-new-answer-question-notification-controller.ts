@@ -3,6 +3,7 @@ import z from "zod";
 import { makeListNewAnswerQuestionNotificationUseCase } from "../factories/make-list-new-answer-question-notification-use-case.ts";
 import { HttpErrorPresenter } from "../presenters/error/http-error-presenter.ts";
 import { NotificationPresenter } from "../presenters/notification-presenter.ts";
+import { EventType } from "#src/domain/notification/enterprise/value-objects/event-type.ts";
 
 export async function listNewAnswerQuestionNotificationController(
   req: FastifyRequest,
@@ -17,7 +18,7 @@ export async function listNewAnswerQuestionNotificationController(
 
     const result = await listNewAnswerQuestionNotificationUseCase.execute({
       recipientId: userId,
-      eventType: "ANSWER_QUESTION_CREATED",
+      eventType: EventType.answerQuestionCreated,
     });
 
     if (result.isLeft()) {

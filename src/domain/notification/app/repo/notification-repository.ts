@@ -1,5 +1,5 @@
 import { Notification } from '#src/domain/notification/enterprise/entities/notification.ts'
-import type { EventType } from '../events-types.ts'
+import { EventType } from '#src/domain/notification/enterprise/value-objects/event-type.ts'
 
 export interface NotificationsRepository {
     create(notification: Notification): Promise<void>

@@ -1,7 +1,7 @@
-import type { EventType } from "#src/domain/notification/app/events-types.ts"
 import { Entity } from "#src/core/entity.ts"
 import { UniqueEntityId } from "#src/core/unique-entity-id.ts"
 import type { Optional } from "#src/core/types/optional.ts"
+import { EventType } from "../value-objects/event-type.ts"
 
 export interface NotificationProps {
     recipientId: UniqueEntityId

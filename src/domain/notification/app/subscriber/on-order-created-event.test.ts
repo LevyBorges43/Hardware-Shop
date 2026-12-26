@@ -7,6 +7,7 @@ import { makeOrder } from '#test/factories/make-order.ts'
 import { makeOrderItem } from '#test/factories/make-order-item.ts'
 import { waitFor } from '#test/utils/wait-for.ts'
 import { UniqueEntityId } from '#src/core/unique-entity-id.ts'
+import { EventType } from '../../enterprise/value-objects/event-type.ts'
 
 let inMemoryOrderRepository: InMemoryOrderRepository
 let inMemoryNotificationsRepository: InMemoryNotificationsRepository
@@ -34,7 +35,7 @@ describe('On Order Created', () => {
             expect(sendNotificationSpy).toHaveBeenCalledWith(
                 expect.objectContaining({
                     recipientId: 'seller-1',
-                    eventType: 'ORDER_CREATED',
+                    eventType: EventType.orderCreated,
                 })
             )
         })

@@ -3,6 +3,7 @@ import { SendNotificationUseCase } from "../use-case/send-notification.ts";
 import { DomainEvents } from "#src/core/events/domain-events.ts";
 import { AnswerQuestionsCreatedEvent } from "#src/domain/marketplace/enterprise/events/answer-question-created.ts";
 import type { QuestionRepository } from "#src/domain/marketplace/app/repo/question-repository.ts";
+import { EventType } from "../../enterprise/value-objects/event-type.ts";
 
 export class OnAnswerQuestionCreated implements EventHandler {
     private questionsRepository: QuestionRepository;
@@ -33,7 +34,7 @@ export class OnAnswerQuestionCreated implements EventHandler {
             recipientId: question.authorId.toString(),
             title: 'New answer to your question',
             content: event.answerQuestion.content.substring(0, 40).concat('...'),
-            eventType: "ANSWER_QUESTION_CREATED",
+            eventType: EventType.answerQuestionCreated,
         })
 
         console.log(event.answerQuestion)

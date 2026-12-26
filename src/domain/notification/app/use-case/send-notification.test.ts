@@ -1,4 +1,5 @@
 import { SendNotificationUseCase } from './send-notification.ts'
+import { EventType } from '../../enterprise/value-objects/event-type.ts'
 import { InMemoryNotificationsRepository } from '#test/repo/in-memory-notification-repository.ts'
 import { beforeEach, describe, expect, it } from 'vitest'
 
@@ -17,7 +18,7 @@ describe('Send Notification', () => {
             recipientId: '1',
             title: 'Nova notificação',
             content: 'Conteúdo da notificação',
-            eventType: "QUESTION_CREATED"
+            eventType: EventType.questionCreated
         })
 
         expect(result).toBeRight()

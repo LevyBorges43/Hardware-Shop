@@ -1,6 +1,6 @@
 import type { NotificationsRepository } from '#src/domain/notification/app/repo/notification-repository.ts'
 import { Notification } from '#src/domain/notification/enterprise/entities/notification.ts'
-import type { EventType } from '#src/domain/notification/app/events-types.ts'
+import { EventType } from '#src/domain/notification/enterprise/value-objects/event-type.ts'
 
 export class InMemoryNotificationsRepository implements NotificationsRepository {
     public items: Notification[] = []
@@ -16,7 +16,7 @@ export class InMemoryNotificationsRepository implements NotificationsRepository 
         return this.items.filter(
             (notification) =>
                 notification.recipientId.toString() === recipientId &&
-                notification.eventType === eventType
+                notification.eventType.equals(eventType)
         )
     }
 
@@ -24,7 +24,7 @@ export class InMemoryNotificationsRepository implements NotificationsRepository 
         return this.items.filter(
             (notification) =>
                 notification.recipientId.toString() === recipientId &&
-                (!options?.eventType || notification.eventType === options.eventType)
+                (!options?.eventType || notification.eventType.equals(options.eventType))
         )
     }
 }

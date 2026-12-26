@@ -183,7 +183,7 @@ describe("Outbox pattern on Question and Answer events dispatch", () => {
       expect(inMemoryNotificationsRepository.items[0].recipientId.toString()).toBe(
         product.authorId.toString()
       );
-      expect(inMemoryNotificationsRepository.items[0].eventType).toBe(
+      expect(inMemoryNotificationsRepository.items[0].eventType.value).toBe(
         "QUESTION_CREATED"
       );
       expect(inMemoryNotificationsRepository.items[0].title).toBe(
