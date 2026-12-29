@@ -1,7 +1,7 @@
 import type { OrderRepository } from "../repo/order-repository.ts";
 import { type Either, left, right } from "#src/core/either.ts";
 import { Order } from "../../enterprise/entities/order.ts";
-import type { UsersRepository } from "#src/domain/accounts/app/repo/users-repository.ts";
+import type { UserGateway } from "../gateways/user-gateway.ts";
 import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
 import { UserNotAllowedError } from "#src/core/errors/user-not-allowed-error.ts";
 import { ResourceDoesNotBelongError } from "#src/core/errors/resource-does-not-belong-error.ts";
@@ -22,27 +22,27 @@ type ApproveOrderUseCaseResponse = Either<
 
 export class ApproveOrderUseCase {
     private orderRepository: OrderRepository;
-    private usersRepository: UsersRepository;
+    private userGateway: UserGateway;
 
     constructor(
         orderRepository: OrderRepository,
-        usersRepository: UsersRepository,
+        userGateway: UserGateway,
     ) {
       this.orderRepository = orderRepository;
-      this.usersRepository = usersRepository;
+      this.userGateway = userGateway;
     }
 
     async execute({
         orderId,
         userId,
     }: ApproveOrderUseCaseRequest): Promise<ApproveOrderUseCaseResponse> {
-        const user = await this.usersRepository.findById(userId)
+        const user = await this.userGateway.findById(userId)
 
         if (!user) {
             return left(new ResourceNotFoundError())
         }
 
-        if (!user.role.isSeller()) {
+        if (!user.isSeller) {
             return left(new UserNotAllowedError())
         }
 
@@ -52,7 +52,7 @@ export class ApproveOrderUseCase {
             return left(new ResourceNotFoundError())
         }
 
-        if (!order.sellerId.equals(user.id)) {
+        if (order.sellerId.toString() !== user.id) {
             return left(new ResourceDoesNotBelongError())
         }
 

@@ -1,11 +1,10 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { ApproveOrderUseCase } from './approve-order.ts'
-import { InMemoryOrderRepository } from '../../../../../test/repo/in-memory-order-repository.ts'
-import { InMemoryUsersRepository } from '../../../../../test/repo/in-memory-users-repository.ts'
-import { makeOrder } from '../../../../../test/factories/make-order.ts'
-import { makeOrderItem } from '../../../../../test/factories/make-order-item.ts'
-import { makeUser } from '../../../../../test/factories/makeUser.ts'
-import { Role } from '#src/domain/accounts/enterprise/value-objects/role.ts'
+import { InMemoryOrderRepository } from '#test/repo/in-memory-order-repository.ts'
+import { InMemoryUserGateway } from '#test/repo/in-memory-user-gateway.ts'
+import { makeOrder } from '#test/factories/make-order.ts'
+import { makeOrderItem } from '#test/factories/make-order-item.ts'
+import { UniqueEntityId } from '#src/core/unique-entity-id.ts'
 import { ResourceNotFoundError } from '#src/core/errors/resource-not-found-error.ts'
 import { UserNotAllowedError } from '#src/core/errors/user-not-allowed-error.ts'
 import { ResourceDoesNotBelongError } from '#src/core/errors/resource-does-not-belong-error.ts'
@@ -13,26 +12,26 @@ import { OrderNotPendingError } from '#src/core/errors/order-not-pending-error.t
 
 describe('Approve Order Use Case', () => {
     let orderRepository: InMemoryOrderRepository
-    let usersRepository: InMemoryUsersRepository
+    let userGateway: InMemoryUserGateway
     let sut: ApproveOrderUseCase
 
     beforeEach(() => {
         orderRepository = new InMemoryOrderRepository()
-        usersRepository = new InMemoryUsersRepository()
+        userGateway = new InMemoryUserGateway()
         sut = new ApproveOrderUseCase(
             orderRepository,
-            usersRepository,
+            userGateway,
         )
     })
 
     it('should be able to approve an order', async () => {
-        const seller = await makeUser({
-            role: Role.fromString('seller'),
+        userGateway.users.push({
+            id: 'seller-1',
+            isSeller: true,
         })
-        await usersRepository.create(seller)
 
         const order = makeOrder({
-            sellerId: seller.id,
+            sellerId: new UniqueEntityId('seller-1'),
             items: [makeOrderItem()],
         })
         orderRepository.items.push(order)
@@ -41,7 +40,7 @@ describe('Approve Order Use Case', () => {
 
         const result = await sut.execute({
             orderId: order.id.toString(),
-            userId: seller.id.toString(),
+            userId: 'seller-1',
         })
 
         expect(result.isRight()).toBe(true)
@@ -65,17 +64,17 @@ describe('Approve Order Use Case', () => {
     })
 
     it('should not be able to approve an order if user is not a seller', async () => {
-        const client = await makeUser({
-            role: Role.fromString('client'),
+        userGateway.users.push({
+            id: 'client-1',
+            isSeller: false,
         })
-        await usersRepository.create(client)
 
         const order = makeOrder()
         orderRepository.items.push(order)
 
         const result = await sut.execute({
             orderId: order.id.toString(),
-            userId: client.id.toString(),
+            userId: 'client-1',
         })
 
         expect(result.isLeft()).toBe(true)
@@ -83,14 +82,14 @@ describe('Approve Order Use Case', () => {
     })
 
     it('should not be able to approve a non-existing order', async () => {
-        const seller = await makeUser({
-            role: Role.fromString('seller'),
+        userGateway.users.push({
+            id: 'seller-1',
+            isSeller: true,
         })
-        await usersRepository.create(seller)
 
         const result = await sut.execute({
             orderId: 'invalid-id',
-            userId: seller.id.toString(),
+            userId: 'seller-1',
         })
 
         expect(result.isLeft()).toBe(true)
@@ -98,25 +97,25 @@ describe('Approve Order Use Case', () => {
     })
 
     it('should not be able to approve an order belonging to another seller', async () => {
-        const seller = await makeUser({
-            role: Role.fromString('seller'),
-        })
-        await usersRepository.create(seller)
-
-        const anotherSeller = await makeUser({
-            role: Role.fromString('seller'),
-            email: 'another-seller@gmail.com',
-        })
-        await usersRepository.create(anotherSeller)
+        userGateway.users.push(
+            {
+                id: 'seller-1',
+                isSeller: true,
+            },
+            {
+                id: 'seller-2',
+                isSeller: true,
+            },
+        )
 
         const order = makeOrder({
-            sellerId: anotherSeller.id,
+            sellerId: new UniqueEntityId('seller-2'),
         })
         orderRepository.items.push(order)
 
         const result = await sut.execute({
             orderId: order.id.toString(),
-            userId: seller.id.toString(),
+            userId: 'seller-1',
         })
 
         expect(result.isLeft()).toBe(true)
@@ -124,20 +123,20 @@ describe('Approve Order Use Case', () => {
     })
 
     it('should not be able to approve a canceled order', async () => {
-        const seller = await makeUser({
-            role: Role.fromString('seller'),
+        userGateway.users.push({
+            id: 'seller-1',
+            isSeller: true,
         })
-        await usersRepository.create(seller)
 
         const order = makeOrder({
-            sellerId: seller.id,
+            sellerId: new UniqueEntityId('seller-1'),
             status: 'CANCELED',
         })
         orderRepository.items.push(order)
 
         const result = await sut.execute({
             orderId: order.id.toString(),
-            userId: seller.id.toString(),
+            userId: 'seller-1',
         })
 
         expect(result.isLeft()).toBe(true)

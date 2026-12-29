@@ -1,7 +1,7 @@
 import type { OrderRepository } from "../repo/order-repository.ts";
 import { type Either, left, right } from "#src/core/either.ts";
 import { Order } from "../../enterprise/entities/order.ts";
-import type { UsersRepository } from "#src/domain/accounts/app/repo/users-repository.ts";
+import type { UserGateway } from "../gateways/user-gateway.ts";
 import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
 import { ResourceDoesNotBelongError } from "#src/core/errors/resource-does-not-belong-error.ts";
 import { OrderNotPendingError } from "#src/core/errors/order-not-pending-error.ts";
@@ -20,21 +20,21 @@ type RejectOrderUseCaseResponse = Either<
 
 export class RejectOrderUseCase {
     private orderRepository: OrderRepository;
-    private usersRepository: UsersRepository;
+    private userGateway: UserGateway;
 
     constructor(
         orderRepository: OrderRepository,
-        usersRepository: UsersRepository,
+        userGateway: UserGateway,
     ) {
       this.orderRepository = orderRepository;
-      this.usersRepository = usersRepository;
+      this.userGateway = userGateway;
     }
 
     async execute({
         orderId,
         userId,
     }: RejectOrderUseCaseRequest): Promise<RejectOrderUseCaseResponse> {
-        const user = await this.usersRepository.findById(userId)
+        const user = await this.userGateway.findById(userId)
 
         if (!user) {
             return left(new ResourceNotFoundError())
@@ -48,10 +48,10 @@ export class RejectOrderUseCase {
 
         const isOrderClient =
             order.items.length > 0 &&
-            order.items.every((item) => item.clientId.equals(user.id))
+            order.items.every((item) => item.clientId.toString() === user.id)
 
         const isOrderSeller =
-            user.role.isSeller() && order.sellerId.equals(user.id)
+            user.isSeller && order.sellerId.toString() === user.id
 
         if (!isOrderClient && !isOrderSeller) {
             return left(new ResourceDoesNotBelongError())

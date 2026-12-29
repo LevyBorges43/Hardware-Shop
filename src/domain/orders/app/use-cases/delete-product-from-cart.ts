@@ -1,6 +1,6 @@
 import type { CartRepository } from "../repo/cart-repository.ts";
 import { type Either, left, right } from "#src/core/either.ts";
-import type { UsersRepository } from "#src/domain/accounts/app/repo/users-repository.ts";
+import type { UserGateway } from "../gateways/user-gateway.ts";
 import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
 
 interface DeleteProductFromCartUseCaseRequest {
@@ -11,13 +11,13 @@ interface DeleteProductFromCartUseCaseRequest {
 type DeleteProductFromCartUseCaseResponse = Either<ResourceNotFoundError, {}>
 
 export class DeleteProductFromCartUseCase {
-    private usersRepository: UsersRepository;
+    private userGateway: UserGateway;
     private cartRepository: CartRepository;
 
     constructor(
-        usersRepository: UsersRepository,
+        userGateway: UserGateway,
         cartRepository: CartRepository) {
-      this.usersRepository = usersRepository;
+      this.userGateway = userGateway;
       this.cartRepository = cartRepository;
     }
 
@@ -25,13 +25,13 @@ export class DeleteProductFromCartUseCase {
         userId,
         productId
     }: DeleteProductFromCartUseCaseRequest): Promise<DeleteProductFromCartUseCaseResponse> {
-        const user = await this.usersRepository.findById(userId)
+        const user = await this.userGateway.findById(userId)
 
         if (!user) {
             return left(new ResourceNotFoundError())
         }
 
-        const cart = await this.cartRepository.findByExistingCart(user.id.toString())
+        const cart = await this.cartRepository.findByExistingCart(user.id)
 
         if (!cart) {
             return left(new ResourceNotFoundError())
