@@ -1,7 +1,7 @@
 import { left, right } from "#src/core/either.ts";
 import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
 import type { Either } from "#src/core/either.ts";
-import type { UsersRepository } from "#src/domain/accounts/app/repo/users-repository.ts";
+import type { UserGateway } from "../gateways/user-gateway.ts";
 import { UserNotAllowedError } from "#src/core/errors/user-not-allowed-error.ts";
 import { Question } from "../../enterprise/entities/question.ts";
 import type { QuestionRepository } from "../repo/question-repository.ts";
@@ -16,14 +16,14 @@ type ListSellerProductQuestionsUseCaseResponse = Either<ResourceNotFoundError | 
 }>
 
 export class ListSellerProductQuestionsUseCase {
-    private usersRepository: UsersRepository;
+    private userGateway: UserGateway;
     private questionsRepository: QuestionRepository;
 
     constructor(
-        usersRepository: UsersRepository,
+        userGateway: UserGateway,
         questionsRepository: QuestionRepository,
     ) {
-      this.usersRepository = usersRepository;
+      this.userGateway = userGateway;
       this.questionsRepository = questionsRepository;
     }
 
@@ -31,17 +31,17 @@ export class ListSellerProductQuestionsUseCase {
         userId,
         page
     }: ListSellerProductQuestionsUseCaseRequest): Promise<ListSellerProductQuestionsUseCaseResponse> {
-        const user = await this.usersRepository.findById(userId)
+        const user = await this.userGateway.findById(userId)
 
         if (!user) {
             return left(new ResourceNotFoundError())
         }
 
-        if (user.role.value !== 'Seller') {
+        if (!user.isSeller) {
             return left(new UserNotAllowedError())
         }
 
-        const questions = await this.questionsRepository.findManyQuestionsBySellerId(user.id.toString(), { page })
+        const questions = await this.questionsRepository.findManyQuestionsBySellerId(user.id, { page })
 
         return right({
             questions

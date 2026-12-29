@@ -1,6 +1,6 @@
 import { Product } from "../../enterprise/entities/product.ts";
 import type { ProductRepository } from "../repo/product-repository.ts";
-import type { UsersRepository } from "#src/domain/accounts/app/repo/users-repository.ts";
+import type { UserGateway } from "../gateways/user-gateway.ts";
 import { type Either, left, right } from "#src/core/either.ts";
 import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
 import { UserNotAllowedError } from "#src/core/errors/user-not-allowed-error.ts";
@@ -18,14 +18,14 @@ type ListSellerPoductsUseCaseResponse = Either<
 >
 
 export class ListSellerPoductsUseCase {
-    private usersRepository: UsersRepository;
+    private userGateway: UserGateway;
     private productsRepository: ProductRepository;
 
     constructor(
-        usersRepository: UsersRepository,
+        userGateway: UserGateway,
         productsRepository: ProductRepository
     ) {
-      this.usersRepository = usersRepository;
+      this.userGateway = userGateway;
       this.productsRepository = productsRepository;
     }
 
@@ -33,13 +33,13 @@ export class ListSellerPoductsUseCase {
         page,
         userId
     }: ListSellerPoductsUseCaseRequest): Promise<ListSellerPoductsUseCaseResponse> {
-        const user = await this.usersRepository.findById(userId)
+        const user = await this.userGateway.findById(userId)
 
         if (!user) {
             return left(new ResourceNotFoundError())
         }
 
-        if (user.role.value !== 'Seller') {
+        if (!user.isSeller) {
             return left(new UserNotAllowedError())
         }
 

@@ -1,6 +1,6 @@
 import type { AccountUser, UserGateway } from "#src/domain/orders/app/gateways/user-gateway.ts";
 
-export class InMemoryUserGateway implements UserGateway {
+export class InMemoryOrdersUserGateway implements UserGateway {
     public users: AccountUser[] = [];
 
     async findById(userId: string): Promise<AccountUser | null> {

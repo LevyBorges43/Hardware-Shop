@@ -1,32 +1,31 @@
 import { InMemoryProductsRepository } from "#test/repo/in-memory-product-repository.ts";
-import { Role } from "#src/domain/accounts/enterprise/value-objects/role.ts";
 import { beforeEach, describe, expect, it } from "vitest";
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
 import { ListSellerPoductsUseCase } from "./list-seller-products.ts";
-import { makeUser } from "#test/factories/makeUser.ts";
-import { InMemoryUsersRepository } from "#test/repo/in-memory-users-repository.ts";
+import { InMemoryCatalogUserGateway } from "#test/repo/in-memory-catalog-user-gateway.ts";
 import { makeProduct } from "#test/factories/makeProduct.ts";
 import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
 import { UserNotAllowedError } from "#src/core/errors/user-not-allowed-error.ts";
 
-let inMemoryUsersRepository: InMemoryUsersRepository
+let inMemoryUserGateway: InMemoryCatalogUserGateway
 let inMemoryProductsRepository: InMemoryProductsRepository
 let sut: ListSellerPoductsUseCase
 
 describe('List Seller Products Use Case', () => {
     beforeEach(() => {
-        inMemoryUsersRepository = new InMemoryUsersRepository()
+        inMemoryUserGateway = new InMemoryCatalogUserGateway()
         inMemoryProductsRepository = new InMemoryProductsRepository()
-        sut = new ListSellerPoductsUseCase(inMemoryUsersRepository, inMemoryProductsRepository)
+        sut = new ListSellerPoductsUseCase(inMemoryUserGateway, inMemoryProductsRepository)
     })
 
     it('should be able to list seller products', async () => {
-        const user = await makeUser({
-            role: Role.fromString('seller')
+        inMemoryUserGateway.users.push({
+            id: 'seller-1',
+            isSeller: true,
         })
-        await inMemoryUsersRepository.create(user)
 
         const product = makeProduct({
-            authorId: user.id
+            authorId: new UniqueEntityId('seller-1')
         })
 
         await inMemoryProductsRepository.create(product)
@@ -34,7 +33,7 @@ describe('List Seller Products Use Case', () => {
         await inMemoryProductsRepository.create(product)
 
         const result = await sut.execute({
-            userId: user.id.toString(),
+            userId: 'seller-1',
             page: 1
         })
 
@@ -45,14 +44,13 @@ describe('List Seller Products Use Case', () => {
     })
 
     it('should be able to list pagineted seller products', async () => {
-        const user = await makeUser({
-            role: Role.fromString('seller')
+        inMemoryUserGateway.users.push({
+            id: 'seller-1',
+            isSeller: true,
         })
 
-        await inMemoryUsersRepository.create(user)
-
         const product = makeProduct({
-            authorId: user.id
+            authorId: new UniqueEntityId('seller-1')
         })
 
         for (let i = 1; i <= 22; i++) {
@@ -60,7 +58,7 @@ describe('List Seller Products Use Case', () => {
         }
 
         const result = await sut.execute({
-            userId: user.id.toString(),
+            userId: 'seller-1',
             page: 2
         })
 
@@ -81,14 +79,13 @@ describe('List Seller Products Use Case', () => {
     })
 
     it('should not be able to list products if user is not a seller', async () => {
-        const user = await makeUser({
-            role: Role.fromString('client')
+        inMemoryUserGateway.users.push({
+            id: 'client-1',
+            isSeller: false,
         })
 
-        await inMemoryUsersRepository.create(user)
-
         const result = await sut.execute({
-            userId: user.id.toString(),
+            userId: 'client-1',
             page: 1
         })
 

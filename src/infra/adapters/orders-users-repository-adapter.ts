@@ -1,7 +1,7 @@
 import type { UsersRepository } from "#src/domain/accounts/app/repo/users-repository.ts";
 import type { AccountUser, UserGateway } from "#src/domain/orders/app/gateways/user-gateway.ts";
 
-export class UsersRepositoryAdapter implements UserGateway {
+export class OrdersUsersRepositoryAdapter implements UserGateway {
     private usersRepository: UsersRepository;
 
     constructor(usersRepository: UsersRepository) {

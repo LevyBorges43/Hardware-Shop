@@ -1,36 +1,37 @@
-import { InMemoryUsersRepository } from "../../../../../test/repo/in-memory-users-repository.ts";
 import { beforeEach, describe, expect, it } from "vitest";
 import { InMemoryProductsRepository } from "#test/repo/in-memory-product-repository.ts";
-import { makeUser } from "#test/factories/makeUser.ts";
+import { InMemoryCatalogUserGateway } from "#test/repo/in-memory-catalog-user-gateway.ts";
 import { EditProductUseCase } from "./edit-product.ts";
 import { makeProduct } from "#test/factories/makeProduct.ts";
 import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
 import { InMemoryProductAttachmentRepository } from "#test/repo/in-memory-product-attachment-repository.ts";
 import { makeProductAttachment } from "#test/factories/make-product-attachment.ts";
 
-let inMemoryUsersRepository: InMemoryUsersRepository
+let inMemoryUserGateway: InMemoryCatalogUserGateway
 let inMemoryProductAttachmentRepository: InMemoryProductAttachmentRepository
 let inMemoryProductsRepository: InMemoryProductsRepository
 let sut: EditProductUseCase
 
-describe('Create Product Use Case', () => {
+describe('Edit Product Use Case', () => {
     beforeEach(() => {
-        inMemoryUsersRepository = new InMemoryUsersRepository()
+        inMemoryUserGateway = new InMemoryCatalogUserGateway()
         inMemoryProductsRepository = new InMemoryProductsRepository()
         inMemoryProductAttachmentRepository = new InMemoryProductAttachmentRepository()
-        sut = new EditProductUseCase(inMemoryUsersRepository, inMemoryProductAttachmentRepository, inMemoryProductsRepository)
+        sut = new EditProductUseCase(inMemoryUserGateway, inMemoryProductAttachmentRepository, inMemoryProductsRepository)
     })
 
     it('should be able to edit a product.', async () => {
-        const user = await makeUser({})
-
-        const product = makeProduct({
-            authorId: user.id,
+        inMemoryUserGateway.users.push({
+            id: 'seller-1',
+            isSeller: true,
         })
 
-        await inMemoryUsersRepository.create(user)
+        const product = makeProduct({
+            authorId: new UniqueEntityId('seller-1'),
+        })
+
         await inMemoryProductsRepository.create(product)
-        await inMemoryProductAttachmentRepository.products.push(
+        inMemoryProductAttachmentRepository.products.push(
             makeProductAttachment({
                 productId: product.id,
                 attachmentId: new UniqueEntityId('1')
@@ -42,7 +43,7 @@ describe('Create Product Use Case', () => {
         )
 
         const editProduct = await sut.execute({
-            authorId: user.id.toString(),
+            authorId: 'seller-1',
             productId: product.id.toString(),
             category: 'GPU',
             specs: {
@@ -60,17 +61,19 @@ describe('Create Product Use Case', () => {
     })
 
     it('should not be able to edit a product with invalid user id.', async () => {
-        const user = await makeUser({})
+        inMemoryUserGateway.users.push({
+            id: 'seller-1',
+            isSeller: true,
+        })
 
         const product = makeProduct({
             authorId: new UniqueEntityId()
         })
 
-        await inMemoryUsersRepository.create(user)
         await inMemoryProductsRepository.create(product)
 
         const editProduct = await sut.execute({
-            authorId: user.id.toString(),
+            authorId: 'seller-1',
             productId: product.id.toString(),
             category: 'GPU',
             specs: {
@@ -87,17 +90,19 @@ describe('Create Product Use Case', () => {
     })
 
     it('should not be able to edit a category field without editing specs field.', async () => {
-        const user = await makeUser({})
-
-        const product = makeProduct({
-            authorId: user.id
+        inMemoryUserGateway.users.push({
+            id: 'seller-1',
+            isSeller: true,
         })
 
-        await inMemoryUsersRepository.create(user)
+        const product = makeProduct({
+            authorId: new UniqueEntityId('seller-1')
+        })
+
         await inMemoryProductsRepository.create(product)
 
         const editProduct = await sut.execute({
-            authorId: user.id.toString(),
+            authorId: 'seller-1',
             productId: product.id.toString(),
             category: 'CPU',
             attachmentsIds: ['1', '3']

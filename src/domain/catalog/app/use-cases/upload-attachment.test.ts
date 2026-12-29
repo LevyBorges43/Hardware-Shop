@@ -1,38 +1,36 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { InMemoryAttachmentRepository } from "#test/repo/in-memory-attachment-repository.ts";
-import { InMemoryUsersRepository } from "#test/repo/in-memory-users-repository.ts";
+import { InMemoryCatalogUserGateway } from "#test/repo/in-memory-catalog-user-gateway.ts";
 import { FakeUploader } from "#test/repo/fake-uploader.ts";
-import { makeUser } from "#test/factories/makeUser.ts";
-import { Role } from "#src/domain/accounts/enterprise/value-objects/role.ts";
 import { UserNotAllowedError } from "#src/core/errors/user-not-allowed-error.ts";
 import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
 import { UploadAttachmentUseCase } from "./upload-attachment.ts";
 
 let inMemoryAttachmentRepository: InMemoryAttachmentRepository;
-let inMemoryUsersRepository: InMemoryUsersRepository;
+let inMemoryUserGateway: InMemoryCatalogUserGateway;
 let fakeUploader: FakeUploader;
 let sut: UploadAttachmentUseCase;
 
 describe("Upload Attachment Use Case", () => {
   beforeEach(() => {
     inMemoryAttachmentRepository = new InMemoryAttachmentRepository();
-    inMemoryUsersRepository = new InMemoryUsersRepository();
+    inMemoryUserGateway = new InMemoryCatalogUserGateway();
     fakeUploader = new FakeUploader();
     sut = new UploadAttachmentUseCase(
       fakeUploader,
       inMemoryAttachmentRepository,
-      inMemoryUsersRepository,
+      inMemoryUserGateway,
     );
   });
 
   it("should be able to upload an attachment as a seller", async () => {
-    const seller = await makeUser({
-      role: Role.fromString("seller"),
+    inMemoryUserGateway.users.push({
+      id: "seller-1",
+      isSeller: true,
     });
-    await inMemoryUsersRepository.create(seller);
 
     const result = await sut.execute({
-      userId: seller.id.toString(),
+      userId: "seller-1",
       fileName: "file.png",
       fileType: "image/png",
       body: Buffer.from("file content"),
@@ -47,14 +45,14 @@ describe("Upload Attachment Use Case", () => {
   });
 
   it("should call uploader with correct params", async () => {
-    const seller = await makeUser({
-      role: Role.fromString("seller"),
+    inMemoryUserGateway.users.push({
+      id: "seller-1",
+      isSeller: true,
     });
-    await inMemoryUsersRepository.create(seller);
     const body = Buffer.from("file content");
 
     await sut.execute({
-      userId: seller.id.toString(),
+      userId: "seller-1",
       fileName: "file.png",
       fileType: "image/png",
       body,
@@ -69,13 +67,13 @@ describe("Upload Attachment Use Case", () => {
   });
 
   it("should persist the attachment with the uploaded url", async () => {
-    const seller = await makeUser({
-      role: Role.fromString("seller"),
+    inMemoryUserGateway.users.push({
+      id: "seller-1",
+      isSeller: true,
     });
-    await inMemoryUsersRepository.create(seller);
 
     const result = await sut.execute({
-      userId: seller.id.toString(),
+      userId: "seller-1",
       fileName: "file.png",
       fileType: "image/png",
       body: Buffer.from("file content"),
@@ -91,13 +89,13 @@ describe("Upload Attachment Use Case", () => {
   });
 
   it("should not be able to upload an attachment if user is not a seller", async () => {
-    const client = await makeUser({
-      role: Role.fromString("client"),
+    inMemoryUserGateway.users.push({
+      id: "client-1",
+      isSeller: false,
     });
-    await inMemoryUsersRepository.create(client);
 
     const result = await sut.execute({
-      userId: client.id.toString(),
+      userId: "client-1",
       fileName: "file.png",
       fileType: "image/png",
       body: Buffer.from("file content"),

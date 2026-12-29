@@ -1,6 +1,6 @@
 import { type Either, left , right} from "#src/core/either.ts";
 import type { ProductRepository } from "../repo/product-repository.ts";
-import type { UsersRepository } from "#src/domain/accounts/app/repo/users-repository.ts";
+import type { UserGateway } from "../gateways/user-gateway.ts";
 import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
 import { UserNotAllowedError } from "#src/core/errors/user-not-allowed-error.ts";
 
@@ -12,14 +12,14 @@ interface  DeleteProductUseCaseRequest {
 type DeleteProductUseCaseResponse = Either<ResourceNotFoundError | UserNotAllowedError, {}>
 
 export class DeleteProductUseCase {
-  private usersRepository: UsersRepository;
+  private userGateway: UserGateway;
   private productsRepository: ProductRepository;
 
   constructor(
-    usersRepository: UsersRepository,
+    userGateway: UserGateway,
     productsRepository: ProductRepository
   ){
-    this.usersRepository = usersRepository;
+    this.userGateway = userGateway;
     this.productsRepository = productsRepository;
   }
 
@@ -27,7 +27,7 @@ export class DeleteProductUseCase {
     authorId,
     productId
   }: DeleteProductUseCaseRequest): Promise<DeleteProductUseCaseResponse> {
-  const user = await this.usersRepository.findById(authorId)
+  const user = await this.userGateway.findById(authorId)
 
   if(!user){
     return left(new ResourceNotFoundError())
@@ -39,8 +39,7 @@ export class DeleteProductUseCase {
     return left(new ResourceNotFoundError())
   }
 
-  if(product.authorId.toString() !== user.id.toString()){
-    console.log(`este e o productId: ${product.authorId}  e este e o userId: ${user}`)
+  if(product.authorId.toString() !== user.id){
     return left(new UserNotAllowedError())
   }
 

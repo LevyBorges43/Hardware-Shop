@@ -7,7 +7,7 @@ import {
   type ProductCategory,
   type ProductSpecs,
 } from "../../enterprise/entities/product.ts";
-import type { UsersRepository } from "#src/domain/accounts/app/repo/users-repository.ts";
+import type { UserGateway } from "../gateways/user-gateway.ts";
 import type { ProductRepository } from "../repo/product-repository.ts";
 import type { ProductAttachmentRepository } from "../repo/product-attachment-repository.ts";
 
@@ -29,16 +29,16 @@ type EditProductUseCaseResponse = Either<
 >;
 
 export class EditProductUseCase {
-  private usersRepository: UsersRepository;
+  private userGateway: UserGateway;
   private productAttachmentRepository: ProductAttachmentRepository;
   private productsRepository: ProductRepository;
 
   constructor(
-    usersRepository: UsersRepository,
+    userGateway: UserGateway,
     productAttachmentRepository: ProductAttachmentRepository,
     productsRepository: ProductRepository,
   ) {
-    this.usersRepository = usersRepository;
+    this.userGateway = userGateway;
     this.productAttachmentRepository = productAttachmentRepository;
     this.productsRepository = productsRepository;
   }
@@ -54,7 +54,7 @@ export class EditProductUseCase {
     category,
     attachmentsIds
   }: EditProductUseCaseRequest): Promise<EditProductUseCaseResponse> {
-    const user = await this.usersRepository.findById(authorId);
+    const user = await this.userGateway.findById(authorId);
 
     if (!user) {
       return left(new ResourceNotFoundError());
@@ -66,7 +66,7 @@ export class EditProductUseCase {
       return left(new ResourceNotFoundError());
     }
 
-    if (product.authorId.toString() !== user.id.toString()) {
+    if (product.authorId.toString() !== user.id) {
       return left(new UserNotAllowedError());
     }
 

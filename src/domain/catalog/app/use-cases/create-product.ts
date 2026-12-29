@@ -5,7 +5,7 @@ import {
   type ProductCategory,
   type ProductSpecs,
 } from "../../enterprise/entities/product.ts";
-import type { UsersRepository } from "#src/domain/accounts/app/repo/users-repository.ts";
+import type { UserGateway } from "../gateways/user-gateway.ts";
 import { UserNotAllowedError } from "#src/core/errors/user-not-allowed-error.ts";
 import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
 import { ProductAttachment } from "../../enterprise/entities/product-attachment.ts";
@@ -29,14 +29,14 @@ export type CreateProductUseCaseResponse = Either<
 >
 
 export class CreateProductUseCase {
-  private usersRepository: UsersRepository;
+  private userGateway: UserGateway;
   private productRepository: ProductRepository;
 
   constructor(
-    usersRepository: UsersRepository,
+    userGateway: UserGateway,
     productRepository: ProductRepository
   ) {
-    this.usersRepository = usersRepository;
+    this.userGateway = userGateway;
     this.productRepository = productRepository;
   }
 
@@ -51,18 +51,18 @@ export class CreateProductUseCase {
     attachmentsIds
   }: CreateProductUseCaseRequest): Promise<CreateProductUseCaseResponse> {
 
-    const user = await this.usersRepository.findById(userId)
+    const user = await this.userGateway.findById(userId)
 
     if (!user) {
       return left(new ResourceNotFoundError())
     }
 
-    if (!user.role.isSeller()) {
+    if (!user.isSeller) {
       return left(new UserNotAllowedError())
     }
 
     const product = Product.create({
-      authorId: user.id,
+      authorId: new UniqueEntityId(user.id),
       name,
       price,
       stock,

@@ -2,15 +2,15 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { Role } from "#src/domain/accounts/enterprise/value-objects/role.ts";
 import { makeUser } from "#test/factories/makeUser.ts";
 import { InMemoryUsersRepository } from "#test/repo/in-memory-users-repository.ts";
-import { UsersRepositoryAdapter } from "./users-repository-adapter.ts";
+import { CatalogUsersRepositoryAdapter } from "./catalog-users-repository-adapter.ts";
 
 let inMemoryUsersRepository: InMemoryUsersRepository;
-let sut: UsersRepositoryAdapter;
+let sut: CatalogUsersRepositoryAdapter;
 
-describe('Users Repository Adapter', () => {
+describe('Catalog Users Repository Adapter', () => {
     beforeEach(() => {
         inMemoryUsersRepository = new InMemoryUsersRepository();
-        sut = new UsersRepositoryAdapter(inMemoryUsersRepository);
+        sut = new CatalogUsersRepositoryAdapter(inMemoryUsersRepository);
     });
 
     it('should adapt a seller user into an AccountUser DTO', async () => {

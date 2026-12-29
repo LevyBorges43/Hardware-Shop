@@ -1,18 +1,18 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { InMemoryCartRepository } from "#test/repo/in-memory-cart-repository.ts";
-import { InMemoryUserGateway } from "#test/repo/in-memory-user-gateway.ts";
+import { InMemoryOrdersUserGateway } from "#test/repo/in-memory-orders-user-gateway.ts";
 import { DeleteProductFromCartUseCase } from "./delete-product-from-cart.ts";
 import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
 import { Cart } from "../../enterprise/entities/cart.ts";
 import { CartProduct } from "../../enterprise/entities/cart-product.ts";
 
-let inMemoryUserGateway: InMemoryUserGateway
+let inMemoryUserGateway: InMemoryOrdersUserGateway
 let inMemoryCartRepository: InMemoryCartRepository
 let sut: DeleteProductFromCartUseCase
 
 describe('Delete Product From Cart Use Case', () => {
     beforeEach(() => {
-        inMemoryUserGateway = new InMemoryUserGateway()
+        inMemoryUserGateway = new InMemoryOrdersUserGateway()
         inMemoryCartRepository = new InMemoryCartRepository()
         sut = new DeleteProductFromCartUseCase(inMemoryUserGateway, inMemoryCartRepository)
     })

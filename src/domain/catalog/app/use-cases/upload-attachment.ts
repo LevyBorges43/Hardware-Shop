@@ -2,7 +2,7 @@ import { type Either, left, right } from "#src/core/either.ts";
 import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
 import { UserNotAllowedError } from "#src/core/errors/user-not-allowed-error.ts";
 import type { AttachmentRepository } from "../repo/attachment-repository.ts";
-import type { UsersRepository } from "#src/domain/accounts/app/repo/users-repository.ts";
+import type { UserGateway } from "../gateways/user-gateway.ts";
 import { Attachment } from "#src/domain/catalog/enterprise/entities/attachment.ts";
 import type { Uploader } from "../storage/uploader.ts";
 
@@ -23,16 +23,16 @@ type UploadAttachmentUseCaseResponse = Either<
 export class UploadAttachmentUseCase {
   private uploader: Uploader;
   private attachmentRepository: AttachmentRepository;
-  private usersRepository: UsersRepository;
+  private userGateway: UserGateway;
 
   constructor(
     uploader: Uploader,
     attachmentRepository: AttachmentRepository,
-    usersRepository: UsersRepository,
+    userGateway: UserGateway,
   ) {
     this.uploader = uploader;
     this.attachmentRepository = attachmentRepository;
-    this.usersRepository = usersRepository;
+    this.userGateway = userGateway;
   }
 
   async execute({
@@ -41,13 +41,13 @@ export class UploadAttachmentUseCase {
     fileType,
     body,
   }: UploadAttachmentUseCaseRequest): Promise<UploadAttachmentUseCaseResponse> {
-    const user = await this.usersRepository.findById(userId);
+    const user = await this.userGateway.findById(userId);
 
     if (!user) {
       return left(new ResourceNotFoundError());
     }
 
-    if (user.role.value !== "Seller") {
+    if (!user.isSeller) {
       return left(new UserNotAllowedError());
     }
 

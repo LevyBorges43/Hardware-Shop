@@ -1,37 +1,37 @@
-import { InMemoryUsersRepository } from "#test/repo/in-memory-users-repository.ts";
+import { InMemoryCatalogUserGateway } from "#test/repo/in-memory-catalog-user-gateway.ts";
 import { InMemoryQuestionRepository } from "#test/repo/in-memory-question-repository.ts";
 import { beforeEach, describe, expect, it } from "vitest";
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
 import { ListSellerProductQuestionsUseCase } from "./list-seller-product-questions.ts";
-import { makeUser } from "#test/factories/makeUser.ts";
-import { Role } from "#src/domain/accounts/enterprise/value-objects/role.ts";
 import { makeQuestion } from "#test/factories/makeQuestion.ts";
 
-let inMemoryUserRepository: InMemoryUsersRepository
+let inMemoryUserGateway: InMemoryCatalogUserGateway
 let inMemoryQuestionRepository: InMemoryQuestionRepository
 let sut: ListSellerProductQuestionsUseCase
 
 describe('List Seller Product Questions Use Case', () => {
     beforeEach(() => {
-        inMemoryUserRepository = new InMemoryUsersRepository()
+        inMemoryUserGateway = new InMemoryCatalogUserGateway()
         inMemoryQuestionRepository = new InMemoryQuestionRepository()
-        sut = new ListSellerProductQuestionsUseCase(inMemoryUserRepository, inMemoryQuestionRepository)
+        sut = new ListSellerProductQuestionsUseCase(inMemoryUserGateway, inMemoryQuestionRepository)
     })
 
     it('should be able to list questions.', async () => {
-        const sellerUser = await makeUser({
-            role: Role.fromString('seller')
+        inMemoryUserGateway.users.push({
+            id: 'seller-1',
+            isSeller: true,
         })
 
-        await inMemoryUserRepository.create(sellerUser)
+        const sellerId = new UniqueEntityId('seller-1')
 
         const question1 = await makeQuestion({
-            authorId: sellerUser.id,
+            authorId: sellerId,
         })
         const question2 = await makeQuestion({
-            authorId: sellerUser.id,
+            authorId: sellerId,
         })
         const question3 = await makeQuestion({
-            authorId: sellerUser.id,
+            authorId: sellerId,
         })
 
         await inMemoryQuestionRepository.create(question1)
@@ -39,7 +39,7 @@ describe('List Seller Product Questions Use Case', () => {
         await inMemoryQuestionRepository.create(question3)
 
         const result = await sut.execute({
-            userId: sellerUser.id.toString(),
+            userId: 'seller-1',
             page: 1
         })
 
@@ -59,14 +59,13 @@ describe('List Seller Product Questions Use Case', () => {
     })
 
     it('should not be able to list questions if user is not a seller.', async () => {
-        const clientUser = await makeUser({
-            role: Role.fromString('client')
+        inMemoryUserGateway.users.push({
+            id: 'client-1',
+            isSeller: false,
         })
 
-        await inMemoryUserRepository.create(clientUser)
-
         const result = await sut.execute({
-            userId: clientUser.id.toString(),
+            userId: 'client-1',
             page: 1
         })
 

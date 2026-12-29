@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { RejectOrderUseCase } from './reject-order.ts'
 import { InMemoryOrderRepository } from '#test/repo/in-memory-order-repository.ts'
-import { InMemoryUserGateway } from '#test/repo/in-memory-user-gateway.ts'
+import { InMemoryOrdersUserGateway } from '#test/repo/in-memory-orders-user-gateway.ts'
 import { makeOrder } from '#test/factories/make-order.ts'
 import { makeOrderItem } from '#test/factories/make-order-item.ts'
 import { UniqueEntityId } from '#src/core/unique-entity-id.ts'
@@ -11,12 +11,12 @@ import { OrderNotPendingError } from '#src/core/errors/order-not-pending-error.t
 
 describe('Reject Order Use Case', () => {
     let orderRepository: InMemoryOrderRepository
-    let userGateway: InMemoryUserGateway
+    let userGateway: InMemoryOrdersUserGateway
     let sut: RejectOrderUseCase
 
     beforeEach(() => {
         orderRepository = new InMemoryOrderRepository()
-        userGateway = new InMemoryUserGateway()
+        userGateway = new InMemoryOrdersUserGateway()
         sut = new RejectOrderUseCase(orderRepository, userGateway)
     })
 
