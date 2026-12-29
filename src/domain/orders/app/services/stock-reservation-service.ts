@@ -1,6 +1,6 @@
 import { type Either, left, right } from "#src/core/either.ts";
 import { InsufficientStockError } from "#src/core/errors/insufficient-stock-error.ts";
-import type { ProductRepository } from "#src/domain/catalog/app/repo/product-repository.ts";
+import type { ProductGateway } from "../gateways/product-gateway.ts";
 
 export interface StockReservationItem {
     productId: string;
@@ -13,10 +13,10 @@ export type StockReservationResult = Either<
 >
 
 export class StockReservationService {
-    private productRepository: ProductRepository;
+    private productGateway: ProductGateway;
 
-    constructor(productRepository: ProductRepository) {
-      this.productRepository = productRepository;
+    constructor(productGateway: ProductGateway) {
+      this.productGateway = productGateway;
     }
 
     async reserve(items: StockReservationItem[]): Promise<StockReservationResult> {
@@ -24,14 +24,14 @@ export class StockReservationService {
 
         try {
             for (const item of items) {
-                const decremented = await this.productRepository.decrementStock(
+                const decremented = await this.productGateway.decrementStock(
                     item.productId,
                     item.quantity
                 )
 
                 if (!decremented) {
                     await this.release(reservedItems)
-                    const latestProduct = await this.productRepository.findById(item.productId)
+                    const latestProduct = await this.productGateway.findById(item.productId)
                     return left(new InsufficientStockError(latestProduct?.stock ?? 0))
                 }
 
@@ -47,7 +47,7 @@ export class StockReservationService {
 
     async release(items: StockReservationItem[]): Promise<void> {
         for (const { productId, quantity } of items) {
-            await this.productRepository.incrementStock(productId, quantity)
+            await this.productGateway.incrementStock(productId, quantity)
         }
     }
 }

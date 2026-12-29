@@ -1,27 +1,28 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { InMemoryCartRepository } from "#test/repo/in-memory-cart-repository.ts";
-import { InMemoryProductsRepository } from "#test/repo/in-memory-product-repository.ts";
+import { InMemoryProductGateway } from "#test/repo/in-memory-product-gateway.ts";
 import { AddProductToCartUseCase } from "./add-prodcut-to-cart.ts";
-import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
-import { makeProduct } from "#test/factories/makeProduct.ts";
 import { InsufficientStockError } from "#src/core/errors/insufficient-stock-error.ts";
 
 let inMemoryCartRepository: InMemoryCartRepository
-let inMemoryProductRepository: InMemoryProductsRepository
+let inMemoryProductGateway: InMemoryProductGateway
 let sut: AddProductToCartUseCase
 
 describe('Add Product To Cart Use Case', () => {
   beforeEach(() => {
     inMemoryCartRepository = new InMemoryCartRepository()
-    inMemoryProductRepository = new InMemoryProductsRepository()
-    sut = new AddProductToCartUseCase(inMemoryCartRepository, inMemoryProductRepository)
+    inMemoryProductGateway = new InMemoryProductGateway()
+    sut = new AddProductToCartUseCase(inMemoryCartRepository, inMemoryProductGateway)
   })
 
   it('should be able to add a product to the cart', async () => {
-    const product = makeProduct({ price: 1300 },
-      new UniqueEntityId('product-1'))
-
-    inMemoryProductRepository.products.push(product)
+    inMemoryProductGateway.products.push({
+      id: 'product-1',
+      sellerId: 'seller-1',
+      name: 'RTX 4070',
+      price: 1300,
+      stock: 10,
+    })
 
     const result = await sut.execute({
       userId: 'user-1',
@@ -38,8 +39,13 @@ describe('Add Product To Cart Use Case', () => {
   })
 
   it('should be able to add a product to the cart and update the quantity if the product already exists', async () => {
-    const product = makeProduct({ price: 1300 }, new UniqueEntityId('product-1'))
-    inMemoryProductRepository.products.push(product)
+    inMemoryProductGateway.products.push({
+      id: 'product-1',
+      sellerId: 'seller-1',
+      name: 'RTX 4070',
+      price: 1300,
+      stock: 10,
+    })
 
     await sut.execute({
       userId: 'user-1',
@@ -72,10 +78,22 @@ describe('Add Product To Cart Use Case', () => {
   })
 
   it('should be able to add multiple products to the cart', async () => {
-    const product1 = makeProduct({ price: 1300 }, new UniqueEntityId('product-1'))
-    const product2 = makeProduct({ price: 500 }, new UniqueEntityId('product-2'))
-
-    inMemoryProductRepository.products.push(product1, product2)
+    inMemoryProductGateway.products.push(
+      {
+        id: 'product-1',
+        sellerId: 'seller-1',
+        name: 'RTX 4070',
+        price: 1300,
+        stock: 10,
+      },
+      {
+        id: 'product-2',
+        sellerId: 'seller-1',
+        name: 'SSD NVMe 1TB',
+        price: 500,
+        stock: 10,
+      },
+    )
 
     await sut.execute({
       userId: 'user-1',
@@ -97,8 +115,13 @@ describe('Add Product To Cart Use Case', () => {
   })
 
   it('should not be able to add a product quantity greater than available stock', async () => {
-    const product = makeProduct({ price: 1300, stock: 3 }, new UniqueEntityId('product-1'))
-    inMemoryProductRepository.products.push(product)
+    inMemoryProductGateway.products.push({
+      id: 'product-1',
+      sellerId: 'seller-1',
+      name: 'RTX 4070',
+      price: 1300,
+      stock: 3,
+    })
 
     const result = await sut.execute({
       userId: 'user-1',
@@ -112,8 +135,13 @@ describe('Add Product To Cart Use Case', () => {
   })
 
   it('should not be able to exceed available stock when adding to an existing cart item', async () => {
-    const product = makeProduct({ price: 1300, stock: 3 }, new UniqueEntityId('product-1'))
-    inMemoryProductRepository.products.push(product)
+    inMemoryProductGateway.products.push({
+      id: 'product-1',
+      sellerId: 'seller-1',
+      name: 'RTX 4070',
+      price: 1300,
+      stock: 3,
+    })
 
     await sut.execute({
       userId: 'user-1',

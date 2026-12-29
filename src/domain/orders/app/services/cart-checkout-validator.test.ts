@@ -4,23 +4,26 @@ import { InsufficientStockError } from '#src/core/errors/insufficient-stock-erro
 import { PriceMismatchError } from '#src/core/errors/price-mismatch-error.ts'
 import { ResourceNotFoundError } from '#src/core/errors/resource-not-found-error.ts'
 import { CartProduct } from '#src/domain/orders/enterprise/entities/cart-product.ts'
-import { makeProduct } from '../../../../../test/factories/makeProduct.ts'
-import { InMemoryProductsRepository } from '../../../../../test/repo/in-memory-product-repository.ts'
+import { InMemoryProductGateway } from '#test/repo/in-memory-product-gateway.ts'
 import { CartCheckoutValidator } from './cart-checkout-validator.ts'
 
 describe('CartCheckoutValidator', () => {
-    let productRepository: InMemoryProductsRepository
+    let productGateway: InMemoryProductGateway
     let sut: CartCheckoutValidator
 
     beforeEach(() => {
-        productRepository = new InMemoryProductsRepository()
-        sut = new CartCheckoutValidator(productRepository)
+        productGateway = new InMemoryProductGateway()
+        sut = new CartCheckoutValidator(productGateway)
     })
 
     it('should validate all cart items when products exist with matching price and stock', async () => {
-        productRepository.products.push(
-            makeProduct({ price: 100, stock: 5, name: 'Keyboard' }, new UniqueEntityId('product-1'))
-        )
+        productGateway.products.push({
+            id: 'product-1',
+            sellerId: 'seller-1',
+            name: 'Keyboard',
+            price: 100,
+            stock: 5,
+        })
 
         const result = await sut.validate([
             CartProduct.create({
@@ -34,7 +37,7 @@ describe('CartCheckoutValidator', () => {
         expect(result).toBeRight()
         if (result.isLeft()) return
         expect(result.value).toHaveLength(1)
-        expect(result.value[0].product.id.toString()).toBe('product-1')
+        expect(result.value[0].product.id).toBe('product-1')
     })
 
     it('should return ResourceNotFoundError when a product does not exist', async () => {
@@ -53,9 +56,13 @@ describe('CartCheckoutValidator', () => {
     })
 
     it('should return InsufficientStockError when requested quantity exceeds stock', async () => {
-        productRepository.products.push(
-            makeProduct({ price: 100, stock: 1 }, new UniqueEntityId('product-1'))
-        )
+        productGateway.products.push({
+            id: 'product-1',
+            sellerId: 'seller-1',
+            name: 'Keyboard',
+            price: 100,
+            stock: 1,
+        })
 
         const result = await sut.validate([
             CartProduct.create({
@@ -72,9 +79,13 @@ describe('CartCheckoutValidator', () => {
     })
 
     it('should return PriceMismatchError when cart item price differs from product price', async () => {
-        productRepository.products.push(
-            makeProduct({ price: 100, stock: 5 }, new UniqueEntityId('product-1'))
-        )
+        productGateway.products.push({
+            id: 'product-1',
+            sellerId: 'seller-1',
+            name: 'Keyboard',
+            price: 100,
+            stock: 5,
+        })
 
         const result = await sut.validate([
             CartProduct.create({

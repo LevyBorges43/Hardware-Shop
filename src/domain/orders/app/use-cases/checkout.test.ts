@@ -2,9 +2,8 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { CheckoutUseCase } from './checkout.ts'
 import { InMemoryOrderRepository } from '../../../../../test/repo/in-memory-order-repository.ts';
 import { InMemoryPaymentGateway } from '../../../../../test/repo/in-memory-payment-gateway.ts';
-import { InMemoryProductsRepository } from '../../../../../test/repo/in-memory-product-repository.ts';
+import { InMemoryProductGateway } from '#test/repo/in-memory-product-gateway.ts';
 import { InMemoryCartRepository } from '../../../../../test/repo/in-memory-cart-repository.ts';
-import { makeProduct } from '../../../../../test/factories/makeProduct.ts';
 import { UniqueEntityId } from '#src/core/unique-entity-id.ts';
 import { ResourceNotFoundError } from '#src/core/errors/resource-not-found-error.ts';
 import { InsufficientStockError } from '#src/core/errors/insufficient-stock-error.ts';
@@ -17,7 +16,7 @@ import { CartProduct } from '#src/domain/orders/enterprise/entities/cart-product
 describe('Checkout', () => {
     let orderRepository: InMemoryOrderRepository
     let paymentGateway: InMemoryPaymentGateway
-    let productRepository: InMemoryProductsRepository
+    let productGateway: InMemoryProductGateway
     let cartRepository: InMemoryCartRepository
     let sut: CheckoutUseCase
 
@@ -26,13 +25,10 @@ describe('Checkout', () => {
         stock = 10,
         id = 'product-1',
         name = 'Sample Product',
-        authorId = 'seller-1'
+        sellerId = 'seller-1'
     ) {
-        const product = makeProduct(
-            { price, stock, name, authorId: new UniqueEntityId(authorId) },
-            new UniqueEntityId(id)
-        )
-        productRepository.products.push(product)
+        const product = { id, sellerId, name, price, stock }
+        productGateway.products.push(product)
         return product
     }
 
@@ -60,12 +56,12 @@ describe('Checkout', () => {
     beforeEach(() => {
         orderRepository = new InMemoryOrderRepository()
         paymentGateway = new InMemoryPaymentGateway()
-        productRepository = new InMemoryProductsRepository()
+        productGateway = new InMemoryProductGateway()
         cartRepository = new InMemoryCartRepository()
         sut = new CheckoutUseCase(
             orderRepository,
             paymentGateway,
-            productRepository,
+            productGateway,
             cartRepository
         )
     })
@@ -433,8 +429,8 @@ describe('Checkout', () => {
         ])
         const processSpy = vi.spyOn(paymentGateway, 'processPayment')
 
-        const originalDecrement = productRepository.decrementStock.bind(productRepository)
-        vi.spyOn(productRepository, 'decrementStock').mockImplementation(async (productId, quantity) => {
+        const originalDecrement = productGateway.decrementStock.bind(productGateway)
+        vi.spyOn(productGateway, 'decrementStock').mockImplementation(async (productId, quantity) => {
             if (productId === 'product-2') {
                 product2.stock = 1
             }

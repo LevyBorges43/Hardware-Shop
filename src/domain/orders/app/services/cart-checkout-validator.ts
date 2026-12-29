@@ -2,12 +2,11 @@ import { type Either, left, right } from "#src/core/either.ts";
 import { InsufficientStockError } from "#src/core/errors/insufficient-stock-error.ts";
 import { PriceMismatchError } from "#src/core/errors/price-mismatch-error.ts";
 import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
-import type { ProductRepository } from "#src/domain/catalog/app/repo/product-repository.ts";
+import type { CatalogProduct, ProductGateway } from "../gateways/product-gateway.ts";
 import { CartProduct } from "#src/domain/orders/enterprise/entities/cart-product.ts";
-import { Product } from "#src/domain/catalog/enterprise/entities/product.ts";
 
 export interface ValidatedCheckoutItem {
-    product: Product;
+    product: CatalogProduct;
     cartItem: CartProduct;
 }
 
@@ -17,17 +16,17 @@ export type CartCheckoutValidationResult = Either<
 >
 
 export class CartCheckoutValidator {
-    private productRepository: ProductRepository;
+    private productGateway: ProductGateway;
 
-    constructor(productRepository: ProductRepository) {
-      this.productRepository = productRepository;
+    constructor(productGateway: ProductGateway) {
+      this.productGateway = productGateway;
     }
 
     async validate(cartItems: CartProduct[]): Promise<CartCheckoutValidationResult> {
         const validatedItems: ValidatedCheckoutItem[] = []
 
         for (const cartItem of cartItems) {
-            const product = await this.productRepository.findById(
+            const product = await this.productGateway.findById(
                 cartItem.productId.toString()
             )
 

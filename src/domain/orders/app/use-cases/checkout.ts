@@ -5,7 +5,7 @@ import { PaymentDeclinedError } from "#src/core/errors/payment-declined-error.ts
 import { PriceMismatchError } from "#src/core/errors/price-mismatch-error.ts";
 import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
 import type { CartRepository } from "#src/domain/orders/app/repo/cart-repository.ts";
-import type { ProductRepository } from "#src/domain/catalog/app/repo/product-repository.ts";
+import type { ProductGateway } from "../gateways/product-gateway.ts";
 import { Cart } from "#src/domain/orders/enterprise/entities/cart.ts";
 import { Order } from "../../enterprise/entities/order.ts";
 import { OrderSplitter } from "../../enterprise/services/order-splitter.ts";
@@ -39,7 +39,7 @@ export class CheckoutUseCase {
     constructor(
         orderRepository: OrderRepository,
         paymentGateway: PaymentGateway,
-        productRepository: ProductRepository,
+        productGateway: ProductGateway,
         cartRepository: CartRepository,
         cartValidator?: CartCheckoutValidator,
         stockReservation?: StockReservationService
@@ -47,8 +47,8 @@ export class CheckoutUseCase {
       this.orderRepository = orderRepository;
       this.paymentGateway = paymentGateway;
       this.cartRepository = cartRepository;
-        this.cartValidator = cartValidator ?? new CartCheckoutValidator(productRepository)
-        this.stockReservation = stockReservation ?? new StockReservationService(productRepository)
+        this.cartValidator = cartValidator ?? new CartCheckoutValidator(productGateway)
+        this.stockReservation = stockReservation ?? new StockReservationService(productGateway)
     }
 
     async execute({
@@ -73,7 +73,7 @@ export class CheckoutUseCase {
 
         const reservationResult = await this.stockReservation.reserve(
             validatedItems.map(({ product, cartItem }) => ({
-                productId: product.id.toString(),
+                productId: product.id,
                 quantity: cartItem.quantity,
             }))
         )

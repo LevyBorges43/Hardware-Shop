@@ -22,13 +22,13 @@ export class OrderSplitter {
         let totalAmount = 0
 
         for (const { product, cartItem } of validatedItems) {
-            const sellerId = product.authorId.toString()
+            const sellerId = product.sellerId
             const sellerItems = itemsBySeller.get(sellerId) ?? []
 
             sellerItems.push(
                 OrderItem.create({
                     clientId: new UniqueEntityId(clientId),
-                    productId: product.id,
+                    productId: new UniqueEntityId(product.id),
                     productName: product.name,
                     quantity: cartItem.quantity,
                     price: product.price,
