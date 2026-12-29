@@ -1,8 +1,8 @@
 import type { EventHandler } from "#src/core/events/event-handler.ts";
 import { SendNotificationUseCase } from "../use-case/send-notification.ts";
 import { DomainEvents } from "#src/core/events/domain-events.ts";
-import { AnswerQuestionsCreatedEvent } from "#src/domain/marketplace/enterprise/events/answer-question-created.ts";
-import type { QuestionRepository } from "#src/domain/marketplace/app/repo/question-repository.ts";
+import { AnswerQuestionsCreatedEvent } from "#src/domain/catalog/enterprise/events/answer-question-created.ts";
+import type { QuestionRepository } from "#src/domain/catalog/app/repo/question-repository.ts";
 import { EventType } from "../../enterprise/value-objects/event-type.ts";
 
 export class OnAnswerQuestionCreated implements EventHandler {

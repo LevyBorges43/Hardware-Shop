@@ -1,5 +1,5 @@
-import type { ProductRepository } from "#src/domain/marketplace/app/repo/product-repository.ts";
-import { Product } from "#src/domain/marketplace/enterprise/entities/product.ts";
+import type { ProductRepository } from "#src/domain/catalog/app/repo/product-repository.ts";
+import { Product } from "#src/domain/catalog/enterprise/entities/product.ts";
 import { db } from "../libs/prisma.ts";
 import { PrismaProductMapper } from "../mappers/prisma-product-mapper.ts";
 import type { PaginationParams } from "#src/core/repo/pagination-params.ts";

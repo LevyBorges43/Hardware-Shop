@@ -1,4 +1,4 @@
-import { SearchProductUseCase } from "#src/domain/marketplace/app/use-cases/search-product.ts";
+import { SearchProductUseCase } from "#src/domain/catalog/app/use-cases/search-product.ts";
 import { PrismaProductRepository } from "#src/infra/db/repo/prisma-product-repository.ts";
 
 export function makeSearchProductUseCase(){

@@ -1,5 +1,5 @@
-import type { QuestionRepository } from "#src/domain/marketplace/app/repo/question-repository.ts";
-import { Question } from "#src/domain/marketplace/enterprise/entities/question.ts";
+import type { QuestionRepository } from "#src/domain/catalog/app/repo/question-repository.ts";
+import { Question } from "#src/domain/catalog/enterprise/entities/question.ts";
 import type { PaginationParams } from "#src/core/repo/pagination-params.ts";
 import { DomainEvents } from "#src/core/events/domain-events.ts";
 

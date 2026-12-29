@@ -1,5 +1,5 @@
 import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
-import { Question } from "#src/domain/marketplace/enterprise/entities/question.ts";
+import { Question } from "#src/domain/catalog/enterprise/entities/question.ts";
 import type { Question as PrismaQuestion } from "#generated/prisma";
 
 export class PrismaQuestionMapper {

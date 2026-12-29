@@ -1,4 +1,4 @@
-import { DeleteProductUseCase } from "#src/domain/marketplace/app/use-cases/delete-product.ts";
+import { DeleteProductUseCase } from "#src/domain/catalog/app/use-cases/delete-product.ts";
 import { PrismaProductRepository } from "#src/infra/db/repo/prisma-product-repository.ts";
 import { PrismaUsersRepository } from "#src/infra/db/repo/prisma-users-repository.ts";
 

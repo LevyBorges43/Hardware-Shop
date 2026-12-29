@@ -1,6 +1,6 @@
 import { type Either, left, right } from "#src/core/either.ts";
 import { InsufficientStockError } from "#src/core/errors/insufficient-stock-error.ts";
-import type { ProductRepository } from "#src/domain/marketplace/app/repo/product-repository.ts";
+import type { ProductRepository } from "#src/domain/catalog/app/repo/product-repository.ts";
 
 export interface StockReservationItem {
     productId: string;

@@ -4,9 +4,9 @@ import { makeQuestion } from "#test/factories/makeQuestion.ts";
 import { makeAnswerQuestion } from "#test/factories/make-answer.ts";
 import { makeOrder } from "#test/factories/make-order.ts";
 import { makeOrderItem } from "#test/factories/make-order-item.ts";
-import { QuestionCreatedEvent } from "#src/domain/marketplace/enterprise/events/question-created-event.ts";
-import { AnswerQuestionsCreatedEvent } from "#src/domain/marketplace/enterprise/events/answer-question-created.ts";
-import { OrderCreatedEvent } from "#src/domain/payment/enterprise/events/order-created-event.ts";
+import { QuestionCreatedEvent } from "#src/domain/catalog/enterprise/events/question-created-event.ts";
+import { AnswerQuestionsCreatedEvent } from "#src/domain/catalog/enterprise/events/answer-question-created.ts";
+import { OrderCreatedEvent } from "#src/domain/orders/enterprise/events/order-created-event.ts";
 import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
 
 describe("OutboxEventMapper", () => {

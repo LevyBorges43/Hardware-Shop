@@ -1,5 +1,5 @@
-import type { OrderRepository } from '../../src/domain/payment/app/repo/order-repository.ts';
-import { Order } from '../../src/domain/payment/enterprise/entities/order.ts';
+import type { OrderRepository } from '../../src/domain/orders/app/repo/order-repository.ts';
+import { Order } from '../../src/domain/orders/enterprise/entities/order.ts';
 import { DomainEvents } from '#src/core/events/domain-events.ts';
 import { InMemoryProductsRepository } from './in-memory-product-repository.ts';
 

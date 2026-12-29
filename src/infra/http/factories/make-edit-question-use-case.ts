@@ -1,4 +1,4 @@
-import { EditQuestionUseCase } from "#src/domain/marketplace/app/use-cases/edit-question.ts";
+import { EditQuestionUseCase } from "#src/domain/catalog/app/use-cases/edit-question.ts";
 import { PrismaQuestionRepository } from "#src/infra/db/repo/prisma-question-repository.ts";
 
 export function makeEditQuestionUseCase(){

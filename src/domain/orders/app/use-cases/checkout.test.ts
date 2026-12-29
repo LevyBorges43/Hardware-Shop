@@ -11,8 +11,8 @@ import { InsufficientStockError } from '#src/core/errors/insufficient-stock-erro
 import { PriceMismatchError } from '#src/core/errors/price-mismatch-error.ts';
 import { PaymentConfigurationError } from '#src/core/errors/payment-configuration-error.ts';
 import { PaymentDeclinedError } from '#src/core/errors/payment-declined-error.ts';
-import { Cart } from '#src/domain/marketplace/enterprise/entities/cart.ts';
-import { CartProduct } from '#src/domain/marketplace/enterprise/entities/cart-product.ts';
+import { Cart } from '#src/domain/orders/enterprise/entities/cart.ts';
+import { CartProduct } from '#src/domain/orders/enterprise/entities/cart-product.ts';
 
 describe('Checkout', () => {
     let orderRepository: InMemoryOrderRepository

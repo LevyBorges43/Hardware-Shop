@@ -1,7 +1,7 @@
 import { DomainEvents } from "#src/core/events/domain-events.ts";
 import type { EventHandler } from "#src/core/events/event-handler.ts";
-import type { ProductRepository } from "#src/domain/marketplace/app/repo/product-repository.ts";
-import { QuestionCreatedEvent } from "#src/domain/marketplace/enterprise/events/question-created-event.ts";
+import type { ProductRepository } from "#src/domain/catalog/app/repo/product-repository.ts";
+import { QuestionCreatedEvent } from "#src/domain/catalog/enterprise/events/question-created-event.ts";
 import { SendNotificationUseCase } from "../use-case/send-notification.ts";
 import { EventType } from "../../enterprise/value-objects/event-type.ts";
 

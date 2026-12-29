@@ -1,4 +1,4 @@
-import { Question } from "#src/domain/marketplace/enterprise/entities/question.ts";
+import { Question } from "#src/domain/catalog/enterprise/entities/question.ts";
 
 export class QuestionPresenter {
   static toHTTP(question: Question) {

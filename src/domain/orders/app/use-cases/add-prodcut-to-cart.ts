@@ -2,7 +2,7 @@ import type { Either } from "#src/core/either.ts"
 import { Cart } from "../../enterprise/entities/cart.ts"
 import { CartProduct } from "../../enterprise/entities/cart-product.ts";
 import type { CartRepository } from "../repo/cart-repository.ts"
-import type { ProductRepository } from "../repo/product-repository.ts";
+import type { ProductRepository } from "#src/domain/catalog/app/repo/product-repository.ts";
 import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
 import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
 import { InsufficientStockError } from "#src/core/errors/insufficient-stock-error.ts";

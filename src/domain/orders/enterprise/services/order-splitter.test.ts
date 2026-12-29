@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { UniqueEntityId } from '#src/core/unique-entity-id.ts'
-import { CartProduct } from '#src/domain/marketplace/enterprise/entities/cart-product.ts'
+import { CartProduct } from '#src/domain/orders/enterprise/entities/cart-product.ts'
 import { makeProduct } from '../../../../../test/factories/makeProduct.ts'
 import { OrderSplitter } from './order-splitter.ts'
 

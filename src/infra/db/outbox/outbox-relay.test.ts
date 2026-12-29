@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { OutboxRelay } from "./outbox-relay.ts";
 import { db } from "../libs/prisma.ts";
 import { DomainEvents } from "#src/core/events/domain-events.ts";
-import { QuestionCreatedEvent } from "#src/domain/marketplace/enterprise/events/question-created-event.ts";
+import { QuestionCreatedEvent } from "#src/domain/catalog/enterprise/events/question-created-event.ts";
 
 function makeRawOutbox(overrides: Record<string, unknown> = {}) {
   return {

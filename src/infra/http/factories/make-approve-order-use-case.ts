@@ -1,4 +1,4 @@
-import { ApproveOrderUseCase } from "#src/domain/payment/app/use-cases/approve-order.ts";
+import { ApproveOrderUseCase } from "#src/domain/orders/app/use-cases/approve-order.ts";
 import { PrismaOrderRepository } from "#src/infra/db/repo/prisma-order-repository.ts";
 import { PrismaUsersRepository } from "#src/infra/db/repo/prisma-users-repository.ts";
 

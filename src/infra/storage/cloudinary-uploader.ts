@@ -4,7 +4,7 @@ import type {
   Uploader,
   UploadParams,
   UploadResult,
-} from "#src/domain/marketplace/app/storage/uploader.ts";
+} from "#src/domain/catalog/app/storage/uploader.ts";
 import { env } from "#src/infra/http/env/index.ts";
 
 cloudinary.config({

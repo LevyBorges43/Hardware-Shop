@@ -1,8 +1,8 @@
 import type { EventHandler } from "#src/core/events/event-handler.ts";
-import type { OrderRepository } from "#src/domain/payment/app/repo/order-repository.ts";
+import type { OrderRepository } from "#src/domain/orders/app/repo/order-repository.ts";
 import { SendNotificationUseCase } from "../use-case/send-notification.ts";
 import { DomainEvents } from "#src/core/events/domain-events.ts";
-import { OrderCreatedEvent } from "#src/domain/payment/enterprise/events/order-created-event.ts";
+import { OrderCreatedEvent } from "#src/domain/orders/enterprise/events/order-created-event.ts";
 import { EventType } from "../../enterprise/value-objects/event-type.ts";
 
 export class OnOrderCreated implements EventHandler {

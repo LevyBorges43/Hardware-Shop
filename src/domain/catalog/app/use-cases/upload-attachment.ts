@@ -3,7 +3,7 @@ import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error
 import { UserNotAllowedError } from "#src/core/errors/user-not-allowed-error.ts";
 import type { AttachmentRepository } from "../repo/attachment-repository.ts";
 import type { UsersRepository } from "#src/domain/accounts/app/repo/users-repository.ts";
-import { Attachment } from "#src/domain/marketplace/enterprise/entities/attachment.ts";
+import { Attachment } from "#src/domain/catalog/enterprise/entities/attachment.ts";
 import type { Uploader } from "../storage/uploader.ts";
 
 interface UploadAttachmentUseCaseRequest {

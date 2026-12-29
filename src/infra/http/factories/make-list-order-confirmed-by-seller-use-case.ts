@@ -1,4 +1,4 @@
-import { ListOrderConfirmedBySellerUseCase } from "#src/domain/payment/app/use-cases/list-order-confirmed-by-seller.ts";
+import { ListOrderConfirmedBySellerUseCase } from "#src/domain/orders/app/use-cases/list-order-confirmed-by-seller.ts";
 import { PrismaOrderRepository } from "#src/infra/db/repo/prisma-order-repository.ts";
 
 export function makeListOrderConfirmedBySellerUseCase() {

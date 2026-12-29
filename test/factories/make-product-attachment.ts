@@ -1,4 +1,4 @@
-import { ProductAttachment, type ProductAttachmentProps } from "#src/domain/marketplace/enterprise/entities/product-attachment.ts"
+import { ProductAttachment, type ProductAttachmentProps } from "#src/domain/catalog/enterprise/entities/product-attachment.ts"
 import { UniqueEntityId } from "#src/core/unique-entity-id.ts"
 
 export function makeProductAttachment(

@@ -1,4 +1,4 @@
-import { Question, type QuestionProps } from "#src/domain/marketplace/enterprise/entities/question.ts";
+import { Question, type QuestionProps } from "#src/domain/catalog/enterprise/entities/question.ts";
 import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
 
 export async function makeQuestion(override: Partial<QuestionProps> = {}) {

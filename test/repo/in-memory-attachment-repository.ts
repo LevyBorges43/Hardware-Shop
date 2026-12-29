@@ -1,5 +1,5 @@
-import type { AttachmentRepository } from "#src/domain/marketplace/app/repo/attachment-repository.ts";
-import { Attachment } from "#src/domain/marketplace/enterprise/entities/attachment.ts";
+import type { AttachmentRepository } from "#src/domain/catalog/app/repo/attachment-repository.ts";
+import { Attachment } from "#src/domain/catalog/enterprise/entities/attachment.ts";
 
 export class InMemoryAttachmentRepository implements AttachmentRepository {
   public items: Attachment[] = [];

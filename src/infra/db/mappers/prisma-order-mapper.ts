@@ -1,6 +1,6 @@
 import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
-import { Order } from "#src/domain/payment/enterprise/entities/order.ts";
-import { OrderItem } from "#src/domain/payment/enterprise/entities/order-item.ts";
+import { Order } from "#src/domain/orders/enterprise/entities/order.ts";
+import { OrderItem } from "#src/domain/orders/enterprise/entities/order-item.ts";
 import type {
   Order as PrismaOrder,
   OrderItem as PrismaOrderItem,

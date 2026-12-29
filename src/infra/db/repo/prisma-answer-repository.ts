@@ -1,7 +1,7 @@
 import { DomainEvents } from "#src/core/events/domain-events.ts";
 import type { PaginationParams } from "#src/core/repo/pagination-params.ts";
-import type { AnswerQuestionRepository } from "#src/domain/marketplace/app/repo/answer-question-repository.ts";
-import { AnswerQuestion } from "#src/domain/marketplace/enterprise/entities/answer-question.ts";
+import type { AnswerQuestionRepository } from "#src/domain/catalog/app/repo/answer-question-repository.ts";
+import { AnswerQuestion } from "#src/domain/catalog/enterprise/entities/answer-question.ts";
 import { db } from "../libs/prisma.ts";
 import { PrismaAnswerMapper } from "../mappers/prisma-answer-mapper.ts";
 import { OutboxEventMapper } from "../outbox/outbox-event-mapper.ts";

@@ -1,6 +1,6 @@
 import { DomainEvents } from "#src/core/events/domain-events.ts";
-import type { QuestionRepository } from "#src/domain/marketplace/app/repo/question-repository.ts";
-import { Question } from "#src/domain/marketplace/enterprise/entities/question.ts";
+import type { QuestionRepository } from "#src/domain/catalog/app/repo/question-repository.ts";
+import { Question } from "#src/domain/catalog/enterprise/entities/question.ts";
 import { db } from "../libs/prisma.ts";
 import { PrismaQuestionMapper } from "../mappers/prisma-question-mapper.ts";
 import { OutboxEventMapper } from "../outbox/outbox-event-mapper.ts";

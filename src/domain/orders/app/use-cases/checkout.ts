@@ -4,9 +4,9 @@ import { PaymentConfigurationError } from "#src/core/errors/payment-configuratio
 import { PaymentDeclinedError } from "#src/core/errors/payment-declined-error.ts";
 import { PriceMismatchError } from "#src/core/errors/price-mismatch-error.ts";
 import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
-import type { CartRepository } from "#src/domain/marketplace/app/repo/cart-repository.ts";
-import type { ProductRepository } from "#src/domain/marketplace/app/repo/product-repository.ts";
-import { Cart } from "#src/domain/marketplace/enterprise/entities/cart.ts";
+import type { CartRepository } from "#src/domain/orders/app/repo/cart-repository.ts";
+import type { ProductRepository } from "#src/domain/catalog/app/repo/product-repository.ts";
+import { Cart } from "#src/domain/orders/enterprise/entities/cart.ts";
 import { Order } from "../../enterprise/entities/order.ts";
 import { OrderSplitter } from "../../enterprise/services/order-splitter.ts";
 import type { PaymentGateway } from "../gateways/payment-gateway.ts";

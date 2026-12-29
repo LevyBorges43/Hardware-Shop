@@ -1,5 +1,5 @@
-import type { ProductAttachmentRepository } from "#src/domain/marketplace/app/repo/product-attachment-repository.ts";
-import { ProductAttachment } from "#src/domain/marketplace/enterprise/entities/product-attachment.ts";
+import type { ProductAttachmentRepository } from "#src/domain/catalog/app/repo/product-attachment-repository.ts";
+import { ProductAttachment } from "#src/domain/catalog/enterprise/entities/product-attachment.ts";
 import { db } from "../libs/prisma.ts";
 import { PrismaProductAttachmentMapper } from "../mappers/prisma-product-attachment-mapper.ts";
 

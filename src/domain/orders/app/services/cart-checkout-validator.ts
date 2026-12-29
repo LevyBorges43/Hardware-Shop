@@ -2,9 +2,9 @@ import { type Either, left, right } from "#src/core/either.ts";
 import { InsufficientStockError } from "#src/core/errors/insufficient-stock-error.ts";
 import { PriceMismatchError } from "#src/core/errors/price-mismatch-error.ts";
 import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
-import type { ProductRepository } from "#src/domain/marketplace/app/repo/product-repository.ts";
-import { CartProduct } from "#src/domain/marketplace/enterprise/entities/cart-product.ts";
-import { Product } from "#src/domain/marketplace/enterprise/entities/product.ts";
+import type { ProductRepository } from "#src/domain/catalog/app/repo/product-repository.ts";
+import { CartProduct } from "#src/domain/orders/enterprise/entities/cart-product.ts";
+import { Product } from "#src/domain/catalog/enterprise/entities/product.ts";
 
 export interface ValidatedCheckoutItem {
     product: Product;

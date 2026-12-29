@@ -1,4 +1,4 @@
-import { Product, type ProductProps } from "#src/domain/marketplace/enterprise/entities/product.ts"
+import { Product, type ProductProps } from "#src/domain/catalog/enterprise/entities/product.ts"
 import { UniqueEntityId } from "#src/core/unique-entity-id.ts"
 
 export function makeProduct(

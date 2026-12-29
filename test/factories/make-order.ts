@@ -1,4 +1,4 @@
-import { Order, type OrderProps } from "#src/domain/payment/enterprise/entities/order.ts"
+import { Order, type OrderProps } from "#src/domain/orders/enterprise/entities/order.ts"
 import { UniqueEntityId } from "#src/core/unique-entity-id.ts"
 import { makeOrderItem } from "./make-order-item.ts"
 

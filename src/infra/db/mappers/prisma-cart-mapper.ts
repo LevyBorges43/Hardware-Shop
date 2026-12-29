@@ -1,7 +1,7 @@
 import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
-import { Cart } from "#src/domain/marketplace/enterprise/entities/cart.ts";
-import { CartProduct } from "#src/domain/marketplace/enterprise/entities/cart-product.ts";
-import { CartProductList } from "#src/domain/marketplace/enterprise/entities/cart-product-list.ts";
+import { Cart } from "#src/domain/orders/enterprise/entities/cart.ts";
+import { CartProduct } from "#src/domain/orders/enterprise/entities/cart-product.ts";
+import { CartProductList } from "#src/domain/orders/enterprise/entities/cart-product-list.ts";
 import type {
   Cart as PrismaCart,
   CartProduct as PrismaCartProduct,

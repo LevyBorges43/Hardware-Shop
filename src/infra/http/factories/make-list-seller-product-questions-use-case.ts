@@ -1,4 +1,4 @@
-import { ListSellerProductQuestionsUseCase } from "#src/domain/marketplace/app/use-cases/list-seller-product-questions.ts";
+import { ListSellerProductQuestionsUseCase } from "#src/domain/catalog/app/use-cases/list-seller-product-questions.ts";
 import { PrismaQuestionRepository } from "#src/infra/db/repo/prisma-question-repository.ts";
 import { PrismaUsersRepository } from "#src/infra/db/repo/prisma-users-repository.ts";
 

@@ -1,4 +1,4 @@
-import { DeleteQuestionUseCase } from "#src/domain/marketplace/app/use-cases/delete-question.ts";
+import { DeleteQuestionUseCase } from "#src/domain/catalog/app/use-cases/delete-question.ts";
 import { PrismaQuestionRepository } from "#src/infra/db/repo/prisma-question-repository.ts";
 
 export function makeDeleteQuestionUseCase(){

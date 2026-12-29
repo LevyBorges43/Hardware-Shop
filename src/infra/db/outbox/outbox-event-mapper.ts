@@ -1,12 +1,12 @@
 import type { DomainEvent } from "#src/core/events/domain-event.ts";
 import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
-import { Question } from "#src/domain/marketplace/enterprise/entities/question.ts";
-import { AnswerQuestion } from "#src/domain/marketplace/enterprise/entities/answer-question.ts";
-import { QuestionCreatedEvent } from "#src/domain/marketplace/enterprise/events/question-created-event.ts";
-import { AnswerQuestionsCreatedEvent } from "#src/domain/marketplace/enterprise/events/answer-question-created.ts";
-import { OrderCreatedEvent } from "#src/domain/payment/enterprise/events/order-created-event.ts";
-import { Order } from "#src/domain/payment/enterprise/entities/order.ts";
-import { OrderItem } from "#src/domain/payment/enterprise/entities/order-item.ts";
+import { Question } from "#src/domain/catalog/enterprise/entities/question.ts";
+import { AnswerQuestion } from "#src/domain/catalog/enterprise/entities/answer-question.ts";
+import { QuestionCreatedEvent } from "#src/domain/catalog/enterprise/events/question-created-event.ts";
+import { AnswerQuestionsCreatedEvent } from "#src/domain/catalog/enterprise/events/answer-question-created.ts";
+import { OrderCreatedEvent } from "#src/domain/orders/enterprise/events/order-created-event.ts";
+import { Order } from "#src/domain/orders/enterprise/entities/order.ts";
+import { OrderItem } from "#src/domain/orders/enterprise/entities/order-item.ts";
 import type { Outbox as PrismaOutbox } from "#generated/prisma";
 
 export class OutboxEventMapper {

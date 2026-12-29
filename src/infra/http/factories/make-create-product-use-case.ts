@@ -1,4 +1,4 @@
-import { CreateProductUseCase } from "#src/domain/marketplace/app/use-cases/create-product.ts"
+import { CreateProductUseCase } from "#src/domain/catalog/app/use-cases/create-product.ts"
 import { PrismaProductRepository } from "#src/infra/db/repo/prisma-product-repository.ts"
 import { PrismaUsersRepository } from "#src/infra/db/repo/prisma-users-repository.ts"
 

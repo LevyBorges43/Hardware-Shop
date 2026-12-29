@@ -1,4 +1,4 @@
-import { CreateQuestionUseCase } from "#src/domain/marketplace/app/use-cases/create-question.ts";
+import { CreateQuestionUseCase } from "#src/domain/catalog/app/use-cases/create-question.ts";
 import { PrismaProductRepository } from "#src/infra/db/repo/prisma-product-repository.ts";
 import { PrismaQuestionRepository } from "#src/infra/db/repo/prisma-question-repository.ts";
 

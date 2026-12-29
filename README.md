@@ -154,10 +154,10 @@ O domínio foi segregado em quatro **Bounded Contexts** bem definidos:
 
 1. **Accounts Context (`src/domain/accounts`)**:
    - Autenticação, criação e gestão de contas de usuários (`User`), papéis (`Role`: `Client` e `Seller`), atualização de e-mail/senha, consulta de perfil e promoção para vendedor.
-2. **Marketplace Context (`src/domain/marketplace`)**:
-   - Catálogo de Produtos (`Product`), Especificações técnicas (`ProductSpecs`), Anexos (`ProductAttachment`), Perguntas (`Question`), Respostas (`AnswerQuestion`) e Carrinho de Compras (`Cart`).
-3. **Payment Context (`src/domain/payment`)**:
-   - Pedidos (`Order`), Itens do Pedido (`OrderItem`), Gateway de Pagamento (`PaymentGateway`), Processamento com Stripe e Gestão de Estados do Pedido (`PENDING`, `CONFIRMED`, `CANCELED`).
+2. **Catalog Context (`src/domain/catalog`)**:
+   - Catálogo de Produtos (`Product`), Especificações técnicas (`ProductSpecs`), Anexos (`ProductAttachment`), Perguntas (`Question`) e Respostas (`AnswerQuestion`).
+3. **Orders Context (`src/domain/orders`)**:
+   - Carrinho de Compras (`Cart`), Pedidos (`Order`), Itens do Pedido (`OrderItem`), Gateway de Pagamento (`PaymentGateway`), Processamento com Stripe e Gestão de Estados do Pedido (`PENDING`, `CONFIRMED`, `CANCELED`).
 4. **Notification Context (`src/domain/notification`)**:
    - Notificações direcionadas (`Notification`), Registro de Ouvintes de Eventos (`Subscribers`) e Disparo de Alertas a Clientes e Vendedores.
 

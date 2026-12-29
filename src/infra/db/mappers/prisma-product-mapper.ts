@@ -2,9 +2,9 @@ import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
 import {
   Product,
   type ProductSpecs,
-} from "#src/domain/marketplace/enterprise/entities/product.ts";
-import { ProductAttachmentList } from "#src/domain/marketplace/enterprise/entities/product-attachment-list.ts";
-import { ProductAttachment } from "#src/domain/marketplace/enterprise/entities/product-attachment.ts";
+} from "#src/domain/catalog/enterprise/entities/product.ts";
+import { ProductAttachmentList } from "#src/domain/catalog/enterprise/entities/product-attachment-list.ts";
+import { ProductAttachment } from "#src/domain/catalog/enterprise/entities/product-attachment.ts";
 import type {
   Product as PrismaProduct,
   ProductAttachment as PrismaProductAttachment,

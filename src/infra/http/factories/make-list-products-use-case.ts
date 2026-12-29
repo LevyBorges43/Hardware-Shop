@@ -1,4 +1,4 @@
-import { ListProductsUseCase } from "#src/domain/marketplace/app/use-cases/list-products.ts";
+import { ListProductsUseCase } from "#src/domain/catalog/app/use-cases/list-products.ts";
 import { PrismaProductRepository } from "#src/infra/db/repo/prisma-product-repository.ts";
 
 export function makeListProductsUseCase() {

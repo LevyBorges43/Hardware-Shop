@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PrismaAttachmentMapper } from "./prisma-attachment-mapper.ts";
-import { Attachment } from "#src/domain/marketplace/enterprise/entities/attachment.ts";
+import { Attachment } from "#src/domain/catalog/enterprise/entities/attachment.ts";
 import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
 
 describe("PrismaAttachmentMapper", () => {
