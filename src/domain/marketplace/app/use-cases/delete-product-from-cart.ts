@@ -1,6 +1,6 @@
 import type { CartRepository } from "../repo/cart-repository.ts";
 import { type Either, left, right } from "#src/core/either.ts";
-import type { UsersRepository } from "../repo/users-repository.ts";
+import type { UsersRepository } from "#src/domain/accounts/app/repo/users-repository.ts";
 import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
 
 interface DeleteProductFromCartUseCaseRequest {

@@ -1,13 +1,13 @@
 import type { Either } from "#src/core/either.ts";
 import { UserAlreadyExistsError } from "#src/core/errors/user-already-exists-error.ts";
-import type { UsersRepository } from "../repo/users-repository.ts";
+import type { UsersRepository } from "#src/domain/accounts/app/repo/users-repository.ts";
 import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
 import { left } from "#src/core/either.ts";
 import { right } from "#src/core/either.ts";
 import { User } from "../../enterprise/entities/user.ts";
 import { SameOldCredentialsError } from "#src/core/errors/same-old-credentials-error.ts";
 import { InvalidCredentialError } from "#src/core/errors/invalid-credential-error.ts";
-import type { Bcrypt } from "../../infra/cryptography/bcrypt.ts";
+import type { Bcrypt } from "../cryptography/bcrypt.ts";
 
 export interface ChangeUserEmailUseCaseRequest {
   userId: string;

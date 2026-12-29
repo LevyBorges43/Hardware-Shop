@@ -1,4 +1,4 @@
-import { User, type UserProps } from "#src/domain/marketplace/enterprise/entities/user.ts"
+import { User, type UserProps } from "#src/domain/accounts/enterprise/entities/user.ts"
 import { hash } from "bcryptjs"
 
 export async function makeUser(override: Partial<UserProps> = {}) {

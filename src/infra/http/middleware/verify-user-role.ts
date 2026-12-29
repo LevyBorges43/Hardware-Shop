@@ -1,6 +1,6 @@
 import type { FastifyReply, FastifyRequest } from "fastify";
-import type { UsersRepository } from "#src/domain/marketplace/app/repo/users-repository.ts";
-import { Role } from "#src/domain/marketplace/enterprise/value-objects/role.ts";
+import type { UsersRepository } from "#src/domain/accounts/app/repo/users-repository.ts";
+import { Role } from "#src/domain/accounts/enterprise/value-objects/role.ts";
 import { PrismaUsersRepository } from "#src/infra/db/repo/prisma-users-repository.ts";
 
 export function verifyUserRole(

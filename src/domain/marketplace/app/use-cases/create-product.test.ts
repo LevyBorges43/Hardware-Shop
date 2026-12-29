@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { InMemoryProductsRepository } from "#test/repo/in-memory-product-repository.ts";
 import { CreateProductUseCase } from "./create-product.ts";
 import { makeUser } from "#test/factories/makeUser.ts";
-import { Role } from "../../enterprise/value-objects/role.ts";
+import { Role } from "#src/domain/accounts/enterprise/value-objects/role.ts";
 
 let inMemoryUsersRepository: InMemoryUsersRepository;
 let inMemoryProductsRepository: InMemoryProductsRepository;

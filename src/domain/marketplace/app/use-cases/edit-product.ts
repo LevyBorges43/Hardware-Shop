@@ -7,7 +7,7 @@ import {
   type ProductCategory,
   type ProductSpecs,
 } from "../../enterprise/entities/product.ts";
-import type { UsersRepository } from "../repo/users-repository.ts";
+import type { UsersRepository } from "#src/domain/accounts/app/repo/users-repository.ts";
 import type { ProductRepository } from "../repo/product-repository.ts";
 import type { ProductAttachmentRepository } from "../repo/product-attachment-repository.ts";
 

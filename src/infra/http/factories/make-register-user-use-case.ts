@@ -1,4 +1,4 @@
-import { RegisterUserUseCase } from "#src/domain/marketplace/app/use-cases/register.ts";
+import { RegisterUserUseCase } from "#src/domain/accounts/app/use-cases/register.ts";
 import { BcryptAdapter } from "#src/infra/cryptography/hash/bcrypt-adapter.ts";
 import { PrismaUsersRepository } from "#src/infra/db/repo/prisma-users-repository.ts";
 

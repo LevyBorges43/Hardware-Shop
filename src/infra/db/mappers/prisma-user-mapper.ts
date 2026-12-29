@@ -1,5 +1,5 @@
-import { User } from "#src/domain/marketplace/enterprise/entities/user.ts";
-import { Role } from "#src/domain/marketplace/enterprise/value-objects/role.ts";
+import { User } from "#src/domain/accounts/enterprise/entities/user.ts";
+import { Role } from "#src/domain/accounts/enterprise/value-objects/role.ts";
 import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
 
 type PrismaUserRole = "Client" | "Seller";

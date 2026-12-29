@@ -1,7 +1,7 @@
 import type { OrderRepository } from "../repo/order-repository.ts";
 import { type Either, left, right } from "#src/core/either.ts";
 import { Order } from "../../enterprise/entities/order.ts";
-import type { UsersRepository } from "#src/domain/marketplace/app/repo/users-repository.ts";
+import type { UsersRepository } from "#src/domain/accounts/app/repo/users-repository.ts";
 import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
 import { ResourceDoesNotBelongError } from "#src/core/errors/resource-does-not-belong-error.ts";
 import { OrderNotPendingError } from "#src/core/errors/order-not-pending-error.ts";

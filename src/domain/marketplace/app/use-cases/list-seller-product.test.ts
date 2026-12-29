@@ -1,5 +1,5 @@
 import { InMemoryProductsRepository } from "#test/repo/in-memory-product-repository.ts";
-import { Role } from "../../enterprise/value-objects/role.ts";
+import { Role } from "#src/domain/accounts/enterprise/value-objects/role.ts";
 import { beforeEach, describe, expect, it } from "vitest";
 import { ListSellerPoductsUseCase } from "./list-seller-products.ts";
 import { makeUser } from "#test/factories/makeUser.ts";

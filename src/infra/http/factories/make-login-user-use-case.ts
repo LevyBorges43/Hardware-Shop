@@ -1,4 +1,4 @@
-import { LoginUseCase } from "#src/domain/marketplace/app/use-cases/login.ts";
+import { LoginUseCase } from "#src/domain/accounts/app/use-cases/login.ts";
 import { BcryptAdapter } from "#src/infra/cryptography/hash/bcrypt-adapter.ts";
 import { PrismaUsersRepository } from "#src/infra/db/repo/prisma-users-repository.ts";
 

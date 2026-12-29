@@ -90,6 +90,11 @@ graph TD
     end
 
     subgraph Domain ["🔹 Domain Layer (Business Logic)"]
+        subgraph AccountsContext ["Accounts Context"]
+            UserEntity["User (Entity) & Role (VO)"]
+            AccountsUseCases["Auth & Account Use Cases (Register, Login, Profile, etc.)"]
+            BcryptPort["Bcrypt (Interface)"]
+        end
         subgraph MarketplaceContext ["Marketplace Context"]
             ProductAgg["Product (Aggregate)"]
             QuestionAgg["Question (Aggregate)"]
@@ -117,8 +122,10 @@ graph TD
         CloudinaryStorage["CloudinaryUploader"]
     end
 
+    HTTP --> AccountsUseCases
     HTTP --> MarketplaceUseCases
     HTTP --> CheckoutUseCase
+    AccountsUseCases --> PrismaRepo
     MarketplaceUseCases --> PrismaRepo
     CheckoutUseCase --> StripeGateway
     CheckoutUseCase --> PrismaRepo
@@ -143,13 +150,15 @@ graph TD
 
 ### Domain-Driven Design (DDD) & Bounded Contexts
 
-O domínio foi segregado em três **Bounded Contexts** bem definidos:
+O domínio foi segregado em quatro **Bounded Contexts** bem definidos:
 
-1. **Marketplace Context (`src/domain/marketplace`)**:
-   - Gestão de Usuários (`User`), Catálogo de Produtos (`Product`), Especificações técnicas (`ProductSpecs`), Anexos (`ProductAttachment`), Perguntas (`Question`), Respostas (`AnswerQuestion`) e Carrinho de Compras (`Cart`).
-2. **Payment Context (`src/domain/payment`)**:
+1. **Accounts Context (`src/domain/accounts`)**:
+   - Autenticação, criação e gestão de contas de usuários (`User`), papéis (`Role`: `Client` e `Seller`), atualização de e-mail/senha, consulta de perfil e promoção para vendedor.
+2. **Marketplace Context (`src/domain/marketplace`)**:
+   - Catálogo de Produtos (`Product`), Especificações técnicas (`ProductSpecs`), Anexos (`ProductAttachment`), Perguntas (`Question`), Respostas (`AnswerQuestion`) e Carrinho de Compras (`Cart`).
+3. **Payment Context (`src/domain/payment`)**:
    - Pedidos (`Order`), Itens do Pedido (`OrderItem`), Gateway de Pagamento (`PaymentGateway`), Processamento com Stripe e Gestão de Estados do Pedido (`PENDING`, `CONFIRMED`, `CANCELED`).
-3. **Notification Context (`src/domain/notification`)**:
+4. **Notification Context (`src/domain/notification`)**:
    - Notificações direcionadas (`Notification`), Registro de Ouvintes de Eventos (`Subscribers`) e Disparo de Alertas a Clientes e Vendedores.
 
 ---

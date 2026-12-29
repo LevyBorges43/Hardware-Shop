@@ -1,8 +1,8 @@
 import { type Either, left, right } from "../../../../core/either.ts";
 import { User } from "../../enterprise/entities/user.ts";
-import type { UsersRepository } from "../repo/users-repository.ts";
+import type { UsersRepository } from "#src/domain/accounts/app/repo/users-repository.ts";
 import { UserAlreadyExistsError } from "../../../../core/errors/user-already-exists-error.ts";
-import type { Bcrypt } from "../../infra/cryptography/bcrypt.ts";
+import type { Bcrypt } from "../cryptography/bcrypt.ts";
 
 interface RegisterUseCaseRequest {
   name: string;

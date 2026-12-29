@@ -1,9 +1,9 @@
-import type { UsersRepository } from "../repo/users-repository.ts";
+import type { UsersRepository } from "#src/domain/accounts/app/repo/users-repository.ts";
 import { type Either, left, right } from "#src/core/either.ts";
 import { InvalidCredentialError } from "#src/core/errors/invalid-credential-error.ts";
 import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
 import { SameOldCredentialsError } from "#src/core/errors/same-old-credentials-error.ts";
-import type { Bcrypt } from "../../infra/cryptography/bcrypt.ts";
+import type { Bcrypt } from "../cryptography/bcrypt.ts";
 
 interface ChangeUserPasswordUseCaseRequest {
   userId: string;

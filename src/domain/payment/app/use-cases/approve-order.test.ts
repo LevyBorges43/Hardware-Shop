@@ -5,7 +5,7 @@ import { InMemoryUsersRepository } from '../../../../../test/repo/in-memory-user
 import { makeOrder } from '../../../../../test/factories/make-order.ts'
 import { makeOrderItem } from '../../../../../test/factories/make-order-item.ts'
 import { makeUser } from '../../../../../test/factories/makeUser.ts'
-import { Role } from '#src/domain/marketplace/enterprise/value-objects/role.ts'
+import { Role } from '#src/domain/accounts/enterprise/value-objects/role.ts'
 import { ResourceNotFoundError } from '#src/core/errors/resource-not-found-error.ts'
 import { UserNotAllowedError } from '#src/core/errors/user-not-allowed-error.ts'
 import { ResourceDoesNotBelongError } from '#src/core/errors/resource-does-not-belong-error.ts'

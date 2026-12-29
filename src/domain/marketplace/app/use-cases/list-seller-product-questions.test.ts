@@ -3,7 +3,7 @@ import { InMemoryQuestionRepository } from "#test/repo/in-memory-question-reposi
 import { beforeEach, describe, expect, it } from "vitest";
 import { ListSellerProductQuestionsUseCase } from "./list-seller-product-questions.ts";
 import { makeUser } from "#test/factories/makeUser.ts";
-import { Role } from "../../enterprise/value-objects/role.ts";
+import { Role } from "#src/domain/accounts/enterprise/value-objects/role.ts";
 import { makeQuestion } from "#test/factories/makeQuestion.ts";
 
 let inMemoryUserRepository: InMemoryUsersRepository

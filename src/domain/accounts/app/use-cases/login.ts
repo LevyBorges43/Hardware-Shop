@@ -1,10 +1,9 @@
 import { type Either, left, right } from "#src/core/either.ts";
-import type { UsersRepository } from "../repo/users-repository.ts";
+import type { UsersRepository } from "#src/domain/accounts/app/repo/users-repository.ts";
 import { InvalidCredentialError } from "#src/core/errors/invalid-credential-error.ts";
 
 import { User } from "../../enterprise/entities/user.ts";
-import { compare } from "bcryptjs";
-import type { Bcrypt } from "../../infra/cryptography/bcrypt.ts";
+import type { Bcrypt } from "../cryptography/bcrypt.ts";
 
 interface LoginUseCaseRequest {
   email: string;

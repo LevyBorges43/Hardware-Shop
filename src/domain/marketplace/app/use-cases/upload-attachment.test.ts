@@ -3,7 +3,7 @@ import { InMemoryAttachmentRepository } from "#test/repo/in-memory-attachment-re
 import { InMemoryUsersRepository } from "#test/repo/in-memory-users-repository.ts";
 import { FakeUploader } from "#test/repo/fake-uploader.ts";
 import { makeUser } from "#test/factories/makeUser.ts";
-import { Role } from "../../enterprise/value-objects/role.ts";
+import { Role } from "#src/domain/accounts/enterprise/value-objects/role.ts";
 import { UserNotAllowedError } from "#src/core/errors/user-not-allowed-error.ts";
 import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
 import { UploadAttachmentUseCase } from "./upload-attachment.ts";

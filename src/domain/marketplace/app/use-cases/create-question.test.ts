@@ -3,7 +3,7 @@ import { InMemoryProductsRepository } from "#test/repo/in-memory-product-reposit
 import { CreateQuestionUseCase } from "./create-question.ts"
 import { beforeEach, describe, it, expect } from "vitest"
 import { makeUser } from "#test/factories/makeUser.ts"
-import { Role } from "../../enterprise/value-objects/role.ts"
+import { Role } from "#src/domain/accounts/enterprise/value-objects/role.ts"
 import { InMemoryUsersRepository } from "#test/repo/in-memory-users-repository.ts"
 import { makeProduct } from "#test/factories/makeProduct.ts"
 import { randomUUID } from "node:crypto"

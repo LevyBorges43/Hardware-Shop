@@ -5,7 +5,7 @@ import {
   type ProductCategory,
   type ProductSpecs,
 } from "../../enterprise/entities/product.ts";
-import type { UsersRepository } from "../repo/users-repository.ts";
+import type { UsersRepository } from "#src/domain/accounts/app/repo/users-repository.ts";
 import { UserNotAllowedError } from "#src/core/errors/user-not-allowed-error.ts";
 import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
 import { ProductAttachment } from "../../enterprise/entities/product-attachment.ts";

@@ -1,7 +1,7 @@
-import type { UsersRepository } from "#src/domain/marketplace/app/repo/users-repository.ts";
+import type { UsersRepository } from "#src/domain/accounts/app/repo/users-repository.ts";
 import { db } from "../libs/prisma.ts";
 import { PrismaUserMapper } from "#src/infra/db/mappers/prisma-user-mapper.ts";
-import { User } from "#src/domain/marketplace/enterprise/entities/user.ts";
+import { User } from "#src/domain/accounts/enterprise/entities/user.ts";
 
 export class PrismaUsersRepository implements UsersRepository {
   async create(user: User): Promise<User> {

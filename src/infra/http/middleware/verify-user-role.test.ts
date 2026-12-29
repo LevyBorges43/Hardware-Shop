@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { FastifyReply, FastifyRequest } from "fastify";
 import { verifyUserRole } from "./verify-user-role.ts";
-import { Role } from "#src/domain/marketplace/enterprise/value-objects/role.ts";
+import { Role } from "#src/domain/accounts/enterprise/value-objects/role.ts";
 import { InMemoryUsersRepository } from "#test/repo/in-memory-users-repository.ts";
 import { makeUser } from "#test/factories/makeUser.ts";
 

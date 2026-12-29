@@ -8,7 +8,7 @@ import { makeUser } from '../../../../../test/factories/makeUser.ts'
 import { ResourceDoesNotBelongError } from '#src/core/errors/resource-does-not-belong-error.ts'
 import { ResourceNotFoundError } from '#src/core/errors/resource-not-found-error.ts'
 import { OrderNotPendingError } from '#src/core/errors/order-not-pending-error.ts'
-import { Role } from '#src/domain/marketplace/enterprise/value-objects/role.ts'
+import { Role } from '#src/domain/accounts/enterprise/value-objects/role.ts'
 
 describe('Reject Order Use Case', () => {
     let orderRepository: InMemoryOrderRepository

@@ -1,4 +1,4 @@
-import { User } from "#src/domain/marketplace/enterprise/entities/user.ts";
+import { User } from "#src/domain/accounts/enterprise/entities/user.ts";
 
 export class UserPresenter {
   static toHTTP(user: User) {

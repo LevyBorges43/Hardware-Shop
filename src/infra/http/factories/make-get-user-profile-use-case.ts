@@ -1,4 +1,4 @@
-import { GetUserProfileUseCase } from "#src/domain/marketplace/app/use-cases/get-user-profile.ts";
+import { GetUserProfileUseCase } from "#src/domain/accounts/app/use-cases/get-user-profile.ts";
 import { PrismaUsersRepository } from "#src/infra/db/repo/prisma-users-repository.ts";
 
 export function makeGetUserProfileUseCase() {

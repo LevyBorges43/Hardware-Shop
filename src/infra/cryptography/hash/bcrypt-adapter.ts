@@ -1,4 +1,4 @@
-import type { Bcrypt } from "#src/domain/marketplace/infra/cryptography/bcrypt.ts";
+import type { Bcrypt } from "#src/domain/accounts/app/cryptography/bcrypt.ts";
 import { compare, hash } from "bcryptjs";
 
 export class BcryptAdapter implements Bcrypt {
