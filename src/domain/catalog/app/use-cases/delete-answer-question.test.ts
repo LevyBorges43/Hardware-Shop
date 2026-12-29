@@ -1,16 +1,13 @@
 import { InMemoryQuestionRepository } from "#test/repo/in-memory-question-repository.ts"
 import { beforeEach, describe, it, expect } from "vitest"
 import { InMemoryAnswerQuestionsRepository } from "#test/repo/in-memory-answer-questions-repository.ts"
-import { InMemoryUsersRepository } from "#test/repo/in-memory-users-repository.ts"
 import { InMemoryProductsRepository } from "#test/repo/in-memory-product-repository.ts"
-import { Role } from "#src/domain/accounts/enterprise/value-objects/role.ts"
-import { makeUser } from "#test/factories/makeUser.ts"
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts"
 import { makeProduct } from "#test/factories/makeProduct.ts"
 import { makeQuestion } from "#test/factories/makeQuestion.ts"
 import { makeAnswerQuestion } from "#test/factories/make-answer.ts"
 import { DeleteAnswerQuestionUseCase } from "./delete-answer-question.ts"
 
-let inMemoryUserRepository: InMemoryUsersRepository
 let inMemoryProductsRepository: InMemoryProductsRepository
 let inMemoryAnswerQuestionsRepository: InMemoryAnswerQuestionsRepository
 let inMemoryQuestionRepository: InMemoryQuestionRepository
@@ -18,7 +15,6 @@ let sut: DeleteAnswerQuestionUseCase
 
 describe(' Delete Answer Question Use Case', () => {
     beforeEach(() => {
-        inMemoryUserRepository = new InMemoryUsersRepository()
         inMemoryProductsRepository = new InMemoryProductsRepository()
         inMemoryAnswerQuestionsRepository = new InMemoryAnswerQuestionsRepository()
         inMemoryQuestionRepository = new InMemoryQuestionRepository()
@@ -26,31 +22,25 @@ describe(' Delete Answer Question Use Case', () => {
     })
 
     it('should be able to delete a answer question.', async () => {
-        const sellerUser = await makeUser({
-            role: Role.fromString('seller')
-        })
+        const sellerId = new UniqueEntityId()
+        const clientId = new UniqueEntityId()
 
-        const clientUser = await makeUser()
-
-        await inMemoryUserRepository.create(sellerUser)
-        await inMemoryUserRepository.create(clientUser)
-
-        const product = await makeProduct({
-            authorId: sellerUser.id
+        const product =  makeProduct({
+            authorId: sellerId
         })
 
         await inMemoryProductsRepository.create(product)
 
         const question = await makeQuestion({
             productId: product.id,
-            authorId: clientUser.id,
+            authorId: clientId,
             content: "What is the price on the promotion?"
         })
 
         await inMemoryQuestionRepository.create(question)
 
         const answerQuestion = await makeAnswerQuestion({
-            authorId: sellerUser.id,
+            authorId: sellerId,
             questionId: question.id,
             content: '$300'
         })
@@ -58,7 +48,7 @@ describe(' Delete Answer Question Use Case', () => {
         await inMemoryAnswerQuestionsRepository.save(answerQuestion)
 
         const result = await sut.execute({
-            authorId: sellerUser.id.toString(),
+            authorId: sellerId.toString(),
             answerId: answerQuestion.id.toString()
         })
 
@@ -67,31 +57,25 @@ describe(' Delete Answer Question Use Case', () => {
     })
 
     it('should not be able to delete a answer question if does not exist or not found.r.', async () => {
-        const sellerUser = await makeUser({
-            role: Role.fromString('seller')
-        })
+        const sellerId = new UniqueEntityId()
+        const clientId = new UniqueEntityId()
 
-        const clientUser = await makeUser()
-
-        await inMemoryUserRepository.create(sellerUser)
-        await inMemoryUserRepository.create(clientUser)
-
-        const product = await makeProduct({
-            authorId: sellerUser.id
+        const product = makeProduct({
+            authorId: sellerId
         })
 
         await inMemoryProductsRepository.create(product)
 
         const question = await makeQuestion({
             productId: product.id,
-            authorId: clientUser.id,
+            authorId: clientId,
             content: "What is the price on the promotion?"
         })
 
         await inMemoryQuestionRepository.create(question)
 
         const answerQuestion = await makeAnswerQuestion({
-            authorId: sellerUser.id,
+            authorId: sellerId,
             questionId: question.id,
             content: '$300'
         })
@@ -99,7 +83,7 @@ describe(' Delete Answer Question Use Case', () => {
         await inMemoryAnswerQuestionsRepository.save(answerQuestion)
 
         const result = await sut.execute({
-            authorId: sellerUser.id.toString(),
+            authorId: sellerId.toString(),
             answerId: 'non-existing-answer-id'
         })
 
@@ -107,31 +91,25 @@ describe(' Delete Answer Question Use Case', () => {
     })
 
     it('should not be able to delete a answer question if not is the author.', async () => {
-        const sellerUser = await makeUser({
-            role: Role.fromString('seller')
-        })
+        const sellerId = new UniqueEntityId()
+        const clientId = new UniqueEntityId()
 
-        const clientUser = await makeUser()
-
-        await inMemoryUserRepository.create(sellerUser)
-        await inMemoryUserRepository.create(clientUser)
-
-        const product = await makeProduct({
-            authorId: sellerUser.id
+        const product = makeProduct({
+            authorId: sellerId
         })
 
         await inMemoryProductsRepository.create(product)
 
         const question = await makeQuestion({
             productId: product.id,
-            authorId: clientUser.id,
+            authorId: clientId,
             content: "What is the price on the promotion?"
         })
 
         await inMemoryQuestionRepository.create(question)
 
         const answerQuestion = await makeAnswerQuestion({
-            authorId: sellerUser.id,
+            authorId: sellerId,
             questionId: question.id,
             content: '$300'
         })

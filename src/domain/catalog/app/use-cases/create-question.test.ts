@@ -2,45 +2,34 @@ import { InMemoryQuestionRepository } from "#test/repo/in-memory-question-reposi
 import { InMemoryProductsRepository } from "#test/repo/in-memory-product-repository.ts"
 import { CreateQuestionUseCase } from "./create-question.ts"
 import { beforeEach, describe, it, expect } from "vitest"
-import { makeUser } from "#test/factories/makeUser.ts"
-import { Role } from "#src/domain/accounts/enterprise/value-objects/role.ts"
-import { InMemoryUsersRepository } from "#test/repo/in-memory-users-repository.ts"
+import { UniqueEntityId } from "#src/core/unique-entity-id.ts"
 import { makeProduct } from "#test/factories/makeProduct.ts"
 import { randomUUID } from "node:crypto"
 import { UserNotAllowedError } from "#src/core/errors/user-not-allowed-error.ts"
 
-let inMemoryUserRepository: InMemoryUsersRepository
 let inMemoryCommentRepository: InMemoryQuestionRepository
 let inMemoryProductsRepository: InMemoryProductsRepository
 let sut: CreateQuestionUseCase
 
 describe('Create Comment Use Case', () => {
     beforeEach(() => {
-        inMemoryUserRepository = new InMemoryUsersRepository()
         inMemoryCommentRepository = new InMemoryQuestionRepository()
         inMemoryProductsRepository = new InMemoryProductsRepository()
         sut = new CreateQuestionUseCase(inMemoryCommentRepository, inMemoryProductsRepository)
     })
 
     it('should be able to create a question on a product', async () => {
-        const seller = await makeUser({
-            role: Role.fromString('seller')
-        })
-        const buyer = await makeUser({
-            role: Role.fromString('client')
-        })
+        const sellerId = new UniqueEntityId()
+        const buyerId = new UniqueEntityId()
 
-        await inMemoryUserRepository.create(seller)
-        await inMemoryUserRepository.create(buyer)
-
-        const product = await makeProduct({
-            authorId: seller.id
+        const product = makeProduct({
+            authorId: sellerId
         })
 
         await inMemoryProductsRepository.create(product)
 
         const result = await sut.execute({
-            authorId: buyer.id.toString(),
+            authorId: buyerId.toString(),
             productId: product.id.toString(),
             content: 'Comentário teste'
         })
@@ -49,20 +38,16 @@ describe('Create Comment Use Case', () => {
     })
 
     it('should not be able to create a question on own product', async () => {
-        const seller = await makeUser({
-            role: Role.fromString('seller')
-        })
+        const sellerId = new UniqueEntityId()
 
-        await inMemoryUserRepository.create(seller)
-
-        const product = await makeProduct({
-            authorId: seller.id
+        const product = makeProduct({
+            authorId: sellerId
         })
 
         await inMemoryProductsRepository.create(product)
 
         const result = await sut.execute({
-            authorId: seller.id.toString(),
+            authorId: sellerId.toString(),
             productId: product.id.toString(),
             content: 'Comentário teste'
         })
@@ -74,20 +59,16 @@ describe('Create Comment Use Case', () => {
 
 
     it('should be able to create a question on a non-existent product', async () => {
-        const user = await makeUser({
-            role: Role.fromString('seller')
-        })
+        const userId = new UniqueEntityId()
 
-        await inMemoryUserRepository.create(user)
-
-        const product = await makeProduct({
-            authorId: user.id
+        const product = makeProduct({
+            authorId: userId
         })
 
         await inMemoryProductsRepository.create(product)
 
         const result = await sut.execute({
-            authorId: user.id.toString(),
+            authorId: userId.toString(),
             productId: randomUUID(),
             content: 'Comentário teste'
         })

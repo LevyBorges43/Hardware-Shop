@@ -1,4 +1,3 @@
-import { InMemoryUsersRepository } from "../../../../../test/repo/in-memory-users-repository.ts";
 import { beforeEach, describe, expect, it } from "vitest";
 import { InMemoryAnswerQuestionsRepository } from "#test/repo/in-memory-answer-questions-repository.ts";
 import { ListAnswersByProductQuestionsUseCase } from "./list-answers-by-product-questions.ts";
