@@ -16,12 +16,14 @@ datasource db {
 enum Role {
   Client
   Seller
+  Admin
 }
 
 model User {
   id        String   @id @default(uuid())
   name      String
-  email     String   @unique
+  email     String
+  emailHash String   @unique
   password  String
   role      Role     @default(Client)
   createdAt DateTime @default(now())
@@ -32,6 +34,9 @@ model User {
   notifications Notification[]
   orderItems OrderItem[]
   sellerOrders Order[] @relation("SellerOrders")
+  aiConfigs AiConfig[]
+  chatSessions ChatSession[]
+  pendingActions PendingAction[]
 }
 
 model Attachment {
@@ -176,6 +181,81 @@ model OrderItem {
   order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
   client  User    @relation(fields: [clientId], references: [id], onDelete: Cascade)
   product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+model AiConfig {
+  id              String   @id @default(uuid())
+  provider        String   @default("deepseek")
+  baseUrl         String   @default("https://api.deepseek.com")
+  model           String   @default("deepseek-chat")
+  encryptedApiKey String
+  systemPrompt    String?
+  isActive        Boolean  @default(true)
+  updatedById     String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  updatedBy User @relation(fields: [updatedById], references: [id], onDelete: Cascade)
+}
+
+model ChatSession {
+  id        String   @id @default(uuid())
+  userId    String
+  title     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages       ChatMessage[]
+  pendingActions PendingAction[]
+}
+
+enum ChatMessageRole {
+  USER
+  ASSISTANT
+  SYSTEM
+}
+
+model ChatMessage {
+  id        String          @id @default(uuid())
+  sessionId String
+  role      ChatMessageRole
+  content   String
+  createdAt DateTime        @default(now())
+
+  session ChatSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId, createdAt])
+}
+
+enum PendingActionType {
+  ADD_TO_CART
+  REMOVE_FROM_CART
+}
+
+enum PendingActionStatus {
+  PENDING
+  CONFIRMED
+  CANCELED
+  EXPIRED
+}
+
+model PendingAction {
+  id         String              @id @default(uuid())
+  sessionId  String
+  userId     String
+  type       PendingActionType
+  status     PendingActionStatus @default(PENDING)
+  summary    String
+  payload    Json
+  expiresAt  DateTime
+  createdAt  DateTime            @default(now())
+  resolvedAt DateTime?
+
+  session ChatSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  user    User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId, status])
 }
 
 
