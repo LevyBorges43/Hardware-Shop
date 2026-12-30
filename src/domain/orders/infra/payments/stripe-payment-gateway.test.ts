@@ -38,6 +38,44 @@ describe('StripePaymentGateway', () => {
         ).rejects.toBeInstanceOf(PaymentConfigurationError)
     })
 
+    it('should create a confirmed PaymentIntent without redirects and return transactionId on success', async () => {
+        const createMock = vi.fn().mockResolvedValueOnce({
+            id: 'pi_success_123',
+            status: 'succeeded',
+        })
+        const sut = new StripePaymentGateway(makeStripeMock(createMock))
+
+        const result = await sut.processPayment(450000, 'pm_card_visa')
+
+        expect(result).toEqual({ transactionId: 'pi_success_123' })
+        expect(createMock).toHaveBeenCalledWith({
+            amount: 450000,
+            currency: 'brl',
+            payment_method: 'pm_card_visa',
+            confirm: true,
+            automatic_payment_methods: {
+                enabled: true,
+                allow_redirects: 'never',
+            },
+        })
+    })
+
+    it('should throw PaymentDeclinedError when Stripe throws StripeInvalidRequestError', async () => {
+        const createMock = vi.fn().mockRejectedValueOnce(
+            new Stripe.errors.StripeInvalidRequestError({
+                message: 'No such PaymentMethod: pm_invalid',
+                type: 'invalid_request_error',
+            })
+        )
+        const sut = new StripePaymentGateway(makeStripeMock(createMock))
+
+        await expect(
+            sut.processPayment(1000, 'pm_invalid')
+        ).rejects.toThrowError(
+            new PaymentDeclinedError('No such PaymentMethod: pm_invalid')
+        )
+    })
+
     it('should throw PaymentDeclinedError when Stripe throws StripeCardError', async () => {
         const createMock = vi.fn().mockRejectedValueOnce(
             new Stripe.errors.StripeCardError({

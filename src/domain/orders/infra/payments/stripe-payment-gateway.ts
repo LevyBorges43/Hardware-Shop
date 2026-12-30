@@ -17,6 +17,10 @@ export class StripePaymentGateway implements PaymentGateway {
                 currency: 'brl',
                 payment_method: paymentMethodId,
                 confirm: true,
+                automatic_payment_methods: {
+                    enabled: true,
+                    allow_redirects: 'never',
+                },
             })
 
             if (paymentIntent.status !== 'succeeded') {
@@ -34,7 +38,10 @@ export class StripePaymentGateway implements PaymentGateway {
                 throw new PaymentConfigurationError()
             }
 
-            if (error instanceof Stripe.errors.StripeCardError) {
+            if (
+                error instanceof Stripe.errors.StripeCardError ||
+                error instanceof Stripe.errors.StripeInvalidRequestError
+            ) {
                 throw new PaymentDeclinedError(error.message)
             }
 
