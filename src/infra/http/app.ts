@@ -10,6 +10,8 @@ import { productRoutes } from "./routes/product-routes.ts";
 import { cartRoutes } from "./routes/cart-routes.ts";
 import { notificationRoutes } from "./routes/notification-routes.ts";
 import { orderRoutes } from "./routes/order-routes.ts";
+import { adminAiRoutes } from "./routes/admin-ai-routes.ts";
+import { chatRoutes } from "./routes/chat-routes.ts";
 import { registerNotificationSubscribers } from "../events/index.ts";
 
 export const app = fastify({
@@ -63,6 +65,8 @@ app.register(fastifySwagger, {
       { name: "Orders & Checkout", description: "Processamento de pedidos, checkout com Stripe e status" },
       { name: "Notifications", description: "Notificações geradas via Domain Events (perguntas, respostas, pedidos)" },
       { name: "Attachments", description: "Upload de imagens e anexos de produtos (Cloudinary/Storage)" },
+      { name: "Admin AI", description: "Configuração administrativa do assistente de IA (provedor, modelo e API key)" },
+      { name: "AI Assistant", description: "Sessões de chat, consultas de hardware, montagem de PCs e confirmação de ações no carrinho" },
     ],
   },
 });
@@ -86,6 +90,8 @@ app.register(attachmentRoutes);
 app.register(cartRoutes);
 app.register(notificationRoutes);
 app.register(orderRoutes);
+app.register(adminAiRoutes);
+app.register(chatRoutes);
 
 
 
