@@ -9,6 +9,8 @@ const envSchema = z.object({
   CLOUDINARY_API_KEY: z.string(),
   CLOUDINARY_API_SECRET: z.string(),
   STRIPE_SECRET_KEY: z.string().default("dummy_stripe_secret_key"),
+  ADMIN_EMAIL: z.string().email().optional(),
+  AI_ENCRYPTION_KEY: z.string().min(32),
 });
 
 const _env = envSchema.safeParse(process.env);
