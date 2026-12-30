@@ -1,6 +1,7 @@
 export class Role {
   static readonly Client = new Role("Client");
   static readonly Seller = new Role("Seller");
+  static readonly Admin = new Role("Admin");
 
   public readonly value: string;
 
@@ -17,6 +18,10 @@ export class Role {
     return this.value === Role.Client.value;
   }
 
+  public isAdmin(): boolean {
+    return this.value === Role.Admin.value;
+  }
+
   public static fromString(roleReceived: string) {
     const role = roleReceived.toLowerCase();
     if (role === "client") {
@@ -24,6 +29,9 @@ export class Role {
     }
     if (role === "seller") {
       return new Role(Role.Seller.value);
+    }
+    if (role === "admin") {
+      return new Role(Role.Admin.value);
     } else {
       throw new Error(`Invalid role ${roleReceived}`);
     }

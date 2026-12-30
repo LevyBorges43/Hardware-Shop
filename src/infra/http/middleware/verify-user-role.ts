@@ -36,3 +36,4 @@ export function verifyUserRole(
 }
 
 export const verifySellerRole = verifyUserRole(Role.Seller);
+export const verifyAdminRole = verifyUserRole(Role.Admin);
