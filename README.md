@@ -1,19 +1,23 @@
 <div align="center">
-  <h1>⚡ Hardware Shop API 🛒</h1>
-  <p><strong>Plataforma de Marketplace de Hardware</strong></p>
+  <h1>⚡ Hardware Shop API</h1>
+  <p><strong>Marketplace de Hardware com Assistente de IA, Arquitetura Limpa, DDD e Consistência Eventual</strong></p>
 
   <p>
-    <img src="https://img.shields.io/badge/Fastify-v5.8-000000?style=for-the-badge&logo=fastify&logoColor=white" alt="Fastify" />
-    <img src="https://img.shields.io/badge/TypeScript-v5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-    <img src="https://img.shields.io/badge/PostgreSQL-336791?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
-    <img src="https://img.shields.io/badge/Prisma_ORM-2D3748?style=for-the-badge&logo=prisma&logoColor=white" alt="Prisma" />
+    <img src="https://img.shields.io/badge/Node.js-Native_TS-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js Native TypeScript" />
+    <img src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+    <img src="https://img.shields.io/badge/Fastify-5.8-000000?style=for-the-badge&logo=fastify&logoColor=white" alt="Fastify" />
+    <img src="https://img.shields.io/badge/PostgreSQL-ACID-336791?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+    <img src="https://img.shields.io/badge/Prisma_ORM-7.x-2D3748?style=for-the-badge&logo=prisma&logoColor=white" alt="Prisma ORM" />
+    <img src="https://img.shields.io/badge/Stripe-Payments-635BFF?style=for-the-badge&logo=stripe&logoColor=white" alt="Stripe" />
+    <img src="https://img.shields.io/badge/AI_Assistant-OpenAI_Compatible-10A37F?style=for-the-badge&logo=openai&logoColor=white" alt="AI Assistant" />
     <img src="https://img.shields.io/badge/Swagger-OpenAPI_3.0-85EA2D?style=for-the-badge&logo=swagger&logoColor=black" alt="Swagger" />
-    <img src="https://img.shields.io/badge/Stripe-635BFF?style=for-the-badge&logo=stripe&logoColor=white" alt="Stripe" />
-    <img src="https://img.shields.io/badge/Vitest-6E9F18?style=for-the-badge&logo=vitest&logoColor=white" alt="Vitest" />
+    <img src="https://img.shields.io/badge/Vitest-4.1-6E9F18?style=for-the-badge&logo=vitest&logoColor=white" alt="Vitest" />
   </p>
 
   <p>
-    Construído com base nos princípios de <strong>Domain-Driven Design (DDD)</strong>, <strong>Clean Architecture</strong>, <strong>Domain Events</strong> e <strong>Transactional Outbox Pattern</strong> para garantir consistência eventual e alta escalabilidade.
+    API RESTful projetada com <strong>Clean Architecture</strong>, <strong>Domain-Driven Design (DDD)</strong>,
+    <strong>Ports &amp; Adapters (Hexagonal)</strong>, <strong>Transactional Outbox Pattern</strong>,
+    <strong>Criptografia AES-256-GCM</strong> e <strong>Assistente de IA com Tool Calling &amp; Human-in-the-Loop</strong>.
   </p>
 </div>
 
@@ -22,29 +26,20 @@
 ## 📑 Sumário
 
 - [Visão Geral](#-visão-geral)
-- [Tecnologias Utilizadas](#-tecnologias-utilizadas)
+- [Stack Tecnológica](#-stack-tecnológica)
 - [Arquitetura do Projeto](#-arquitetura-do-projeto)
-  - [Clean Architecture & Camadas](#clean-architecture--camadas)
+  - [Visão Macro em Camadas](#visão-macro-em-camadas)
+  - [Clean Architecture & Ports and Adapters](#clean-architecture--ports-and-adapters)
   - [Domain-Driven Design (DDD) & Bounded Contexts](#domain-driven-design-ddd--bounded-contexts)
-- [Design Patterns Aplicados](#-design-patterns-aplicados)
-  - [1. Factory Pattern](#1-factory-pattern)
-  - [2. Aggregate & Aggregate Root](#2-aggregate--aggregate-root)
-  - [3. WatchedList & Attachment Pattern](#3-watchedlist--attachment-pattern)
-  - [4. Transactional Outbox Pattern](#4-transactional-outbox-pattern)
-  - [5. Either Monad (Functional Error Handling)](#5-either-monad-functional-error-handling)
-  - [6. Presenter & Mapper Patterns](#6-presenter--mapper-patterns)
-- [Disparo de Eventos e Mensageria (Pub/Sub)](#-disparo-de-eventos-e-mensageria-pubsub)
-  - [Fluxo de Ciclo de Vida dos Eventos](#fluxo-de-ciclo-de-vida-dos-eventos)
-  - [Como o Outbox Relay Funciona](#como-o-outbox-relay-funciona)
-- [Funcionalidades de Ponta a Ponta](#-funcionalidades-de-ponta-a-ponta)
-  - [Autenticação e Usuários](#1-autenticação-e-usuários)
-  - [Catálogo de Produtos e Imagens](#2-catálogo-de-produtos-e-imagens)
-  - [Sistema de Perguntas e Respostas](#3-sistema-de-perguntas-e-respostas)
-  - [Carrinho de Compras](#4-carrinho-de-compras)
-  - [Checkout e Pagamento (Stripe)](#5-checkout-e-pagamento-stripe)
-  - [Sistema de Notificações](#6-sistema-de-notificações)
-- [Documentação Interativa (Swagger / OpenAPI)](#-documentação-interativa-swagger--openapi)
+  - [Estrutura de Diretórios](#estrutura-de-diretórios)
+- [Design Patterns & Padrões Arquiteturais](#-design-patterns--padrões-arquiteturais)
+- [Fluxos Críticos do Sistema](#-fluxos-críticos-do-sistema)
+  - [1. Domain Events & Transactional Outbox (Pub/Sub)](#1-domain-events--transactional-outbox-pubsub)
+  - [2. Checkout Multi-Vendedor & Reserva de Estoque](#2-checkout-multi-vendedor--reserva-de-estoque)
+  - [3. Assistente de IA com Tool Calling & Human-in-the-Loop](#3-assistente-de-ia-com-tool-calling--human-in-the-loop)
+- [Segurança & Privacidade](#-segurança--privacidade)
 - [Endpoints da API](#-endpoints-da-api)
+- [Documentação Interativa (Swagger / OpenAPI)](#-documentação-interativa-swagger--openapi)
 - [Instalação e Execução](#-instalação-e-execução)
 - [Suíte de Testes](#-suíte-de-testes)
 
@@ -52,432 +47,531 @@
 
 ## 🚀 Visão Geral
 
-O **Hardware Shop** é uma API RESTful de nível empresarial para comércio eletrônico especializado em hardware. O sistema foi projetado para lidar com múltiplos papéis de usuário (`Client` e `Seller`), gerenciamento completo de catálogo de componentes de hardware com especificações dinâmicas, anexos de imagem em nuvem, fluxo de dúvidas com notificações em tempo real, carrinho de compras inteligente e checkout resiliente integrado ao gateway **Stripe**, com consistência transacional garantida pelo padrão **Transactional Outbox**.
+O **Hardware Shop API** é um backend completo para um marketplace especializado em componentes de hardware (GPUs, CPUs, placas-mãe, memórias, periféricos e montagens de PC). Ele foi construído para resolver problemas reais de sistemas distribuídos e e-commerce com alto rigor arquitetural:
+
+- **Multi-papéis com RBAC (`Client`, `Seller`, `Admin`)**: clientes compram, fazem perguntas e usam o assistente de IA; vendedores gerenciam catálogo, estoque, perguntas e pedidos; administradores configuram provedor, modelo e chave da IA.
+- **Catálogo Rico & Mídia em Nuvem**: produtos com especificações técnicas flexíveis em JSON (`specs`), upload de imagens via multipart no **Cloudinary** e controle incremental de anexos.
+- **Checkout Multi-Vendedor Resiliente**: validação contra adulteração de preços, divisão automática de um carrinho em pedidos separados por vendedor (`OrderSplitter`), reserva atômica de estoque com **estorno compensatório automático** em caso de falha ou recusa no **Stripe**.
+- **Consistência Eventual Garantida**: eventos de domínio persistidos na mesma transação ACID do PostgreSQL via **Transactional Outbox**, processados por um relay concorrente (`FOR UPDATE SKIP LOCKED`) com *retry*, *dead-letter* e limpeza automática de retenção.
+- **Assistente de IA Especialista em Hardware**: suporte a qualquer provedor compatível com a API da OpenAI (padrão **DeepSeek**), executando *tools* de leitura automaticamente e exigindo **confirmação explícita do usuário (Human-in-the-Loop)** antes de modificar o carrinho.
+- **Proteção de Dados Sensíveis em Repouso**: e-mails de usuários e chaves de API da IA criptografados com **AES-256-GCM** e busca determinística de e-mails via **Blind Index (HMAC-SHA256)**.
 
 ---
 
-## 🛠 Tecnologias Utilizadas
+## 🛠 Stack Tecnológica
 
-| Tecnologia | Finalidade |
-| :--- | :--- |
-| **Node.js & TypeScript** | Linguagem e ambiente base com tipagem estática e segurança em tempo de compilação |
-| **Fastify** | Framework HTTP web de altíssimo throughput e baixo overhead |
-| **PostgreSQL** | Banco de dados relacional robusto com conformidade ACID total |
-| **Prisma ORM** | Mapeamento objeto-relacional tipado, geração de migrations e queries otimizadas |
-| **@fastify/swagger & @fastify/swagger-ui** | Geração automatizada da especificação OpenAPI 3.0 e UI interativa em `/docs` |
-| **@fastify/jwt** | Autenticação stateless via JSON Web Tokens e controle de autorização baseado em claims |
-| **@fastify/multipart** | Streaming de upload de arquivos binários |
-| **Zod** | Validação em runtime de payloads, schemas de requisição e variáveis de ambiente |
-| **Stripe SDK** | Gateway de pagamentos internacionais com suporte a PaymentIntents e webhooks |
-| **Cloudinary SDK** | Armazenamento e entrega de mídia em nuvem otimizada para imagens de produtos |
-| **BcryptJS** | Algoritmo criptográfico de hashing com salt para segurança de senhas |
-| **Vitest** | Framework de testes unitários e de integração de execução concorrente ultrarrápida |
-| **Tsup & Tsx** | Empacotamento de produção em alta velocidade via esbuild e execução em desenvolvimento |
+| Categoria | Tecnologia | Finalidade |
+| :--- | :--- | :--- |
+| **Runtime & Linguagem** | **Node.js (Native TS) & TypeScript 5.9** | Execução nativa de `.ts` (`erasableSyntaxOnly`, `noEmit`) sem etapa de transpiler/bundler |
+| **HTTP Framework** | **Fastify 5.8** | Servidor HTTP de baixa latência com validação JSON Schema e ecossistema de plugins |
+| **Banco de Dados & ORM** | **PostgreSQL + Prisma 7 (`@prisma/adapter-pg`)** | Persistência ACID relacional com driver adapter nativo e tipagem gerada |
+| **Autenticação & Validação** | **@fastify/jwt, BcryptJS, Zod 4** | Autenticação stateless JWT, hashing de senhas com salt e validação de payloads/env |
+| **Criptografia** | **Node.js `node:crypto` (AES-256-GCM + HMAC-SHA256)** | Criptografia autenticada de segredos/e-mails em repouso e *blind indexing* |
+| **Pagamentos** | **Stripe SDK** | Processamento de pagamentos via `PaymentIntents` |
+| **Armazenamento de Mídia** | **Cloudinary + @fastify/multipart** | Upload e hospedagem otimizada de imagens (JPEG, PNG, WEBP) |
+| **Inteligência Artificial** | **OpenAI SDK (OpenAI-Compatible)** | Integração agnóstica de LLM (DeepSeek, OpenAI, etc.) com *Function/Tool Calling* |
+| **Documentação** | **@fastify/swagger & @fastify/swagger-ui** | Especificação OpenAPI 3.0 interativa disponível em `/docs` (fora de produção) |
+| **Testes** | **Vitest 4.1** | Testes unitários e de integração rápidos com repositórios em memória e *fakes* |
 
 ---
 
 ## 🏛 Arquitetura do Projeto
 
-A aplicação adota a **Clean Architecture** (Arquitetura Limpa) aliada aos preceitos táticos do **Domain-Driven Design (DDD)**. As regras de negócio são totalmente desacopladas de frameworks, bancos de dados e ferramentas externas.
+### Visão Macro em Camadas
 
 ```mermaid
-graph TD
-    subgraph Core ["🔹 Core Layer (Framework-Agnostic)"]
-        Either["Either<Left, Right>"]
-        Aggregate["AggregateRoot & Entity"]
-        WatchedList["WatchedList<T>"]
-        DomainEvents["DomainEvents (In-Memory Bus)"]
+flowchart TD
+    subgraph InfraIn ["🌐 Entrada (HTTP / Presentation)"]
+        Routes["Fastify Routes & OpenAPI Schemas"]
+        Middlewares["Middlewares (JWT, Login, RBAC)"]
+        Controllers["HTTP Controllers"]
+        Factories["Factories (Composition Root)"]
+        Presenters["HTTP Presenters & Error Mapper"]
     end
 
-    subgraph Domain ["🔹 Domain Layer (Business Logic)"]
-        subgraph AccountsContext ["Accounts Context"]
-            UserEntity["User (Entity) & Role (VO)"]
-            AccountsUseCases["Auth & Account Use Cases (Register, Login, Profile, etc.)"]
-            BcryptPort["Bcrypt (Interface)"]
-        end
-        subgraph MarketplaceContext ["Marketplace Context"]
-            ProductAgg["Product (Aggregate)"]
-            QuestionAgg["Question (Aggregate)"]
-            AnswerAgg["AnswerQuestion (Aggregate)"]
-            CartAgg["Cart (Aggregate)"]
-            MarketplaceUseCases["Use Cases (CRUD, Search, etc.)"]
-        end
-        subgraph PaymentContext ["Payment Context"]
-            OrderAgg["Order (Aggregate)"]
-            CheckoutUseCase["CheckoutUseCase"]
-            PaymentGatewayInt["PaymentGateway (Interface)"]
-        end
-        subgraph NotificationContext ["Notification Context"]
-            NotificationEntity["Notification (Entity)"]
-            Subscribers["Event Subscribers (OnQuestion, OnAnswer, OnOrder)"]
-        end
+    subgraph Core ["🔹 Core Layer (Agnóstico de Framework)"]
+        Either["Either (Left / Right)"]
+        BaseEntities["Entity & AggregateRoot"]
+        WatchedList["WatchedList"]
+        DomainEventsBus["DomainEvents (Pub/Sub Bus)"]
+        CoreErrors["Domain Errors & Status Map"]
     end
 
-    subgraph Infra ["🔹 Infrastructure Layer"]
-        HTTP["Fastify HTTP / Controllers / Routes"]
-        PrismaRepo["Prisma Repositories ($transaction)"]
-        OutboxTable["Outbox Table (Postgres)"]
-        OutboxRelayWorker["Outbox Relay Worker (Cron/Interval)"]
-        StripeGateway["StripePaymentGateway"]
-        CloudinaryStorage["CloudinaryUploader"]
+    subgraph Domain ["💎 Domain Layer (5 Bounded Contexts)"]
+        Accounts["Accounts Context\n(User, Role)"]
+        Catalog["Catalog Context\n(Product, Attachment, Question, Answer)"]
+        Orders["Orders Context\n(Cart, Order, OrderSplitter, StockReservation)"]
+        Notification["Notification Context\n(Notification, Event Subscribers)"]
+        AI["AI Assistant Context\n(AiConfig, ChatSession, PendingAction, Tools)"]
     end
 
-    HTTP --> AccountsUseCases
-    HTTP --> MarketplaceUseCases
-    HTTP --> CheckoutUseCase
-    AccountsUseCases --> PrismaRepo
-    MarketplaceUseCases --> PrismaRepo
-    CheckoutUseCase --> StripeGateway
-    CheckoutUseCase --> PrismaRepo
-    PrismaRepo --> OutboxTable
-    OutboxTable --> OutboxRelayWorker
-    OutboxRelayWorker --> DomainEvents
-    DomainEvents --> Subscribers
-    Subscribers --> NotificationEntity
+    subgraph InfraOut ["🗄️ Infraestrutura & Adaptadores (Ports & Adapters)"]
+        ACL["Cross-Context Adapters (ACL)"]
+        PrismaRepos["Prisma Repositories + Mappers"]
+        Crypto["AesGcmSecretCipher & BcryptAdapter"]
+        OutboxTable["PostgreSQL Outbox Table"]
+        OutboxRelay["OutboxRelay (FOR UPDATE SKIP LOCKED)"]
+        External["Stripe | Cloudinary | OpenAI-Compatible LLM"]
+    end
+
+    Routes --> Middlewares --> Controllers --> Factories
+    Factories --> Domain
+    Controllers --> Presenters
+
+    Domain -.-> Core
+    Accounts & Catalog & Orders & AI --> PrismaRepos
+    Catalog & Orders & AI --> ACL --> PrismaRepos
+    Accounts & AI --> Crypto
+    Orders & Catalog & AI --> External
+
+    PrismaRepos -->|"Mesma $transaction ACID"| OutboxTable
+    OutboxTable -->|"Polling + Retry/DLQ"| OutboxRelay
+    OutboxRelay --> DomainEventsBus
+    DomainEventsBus --> Notification
+    Notification --> PrismaRepos
 ```
 
-### Clean Architecture & Camadas
+### Clean Architecture & Ports and Adapters
 
-1. **`core/`**: O núcleo agnóstico. Contém tipos fundamentais, primitivas de DDD (`Entity`, `AggregateRoot`, `UniqueEntityId`, `WatchedList`), mônadas funcionais (`Either`), classes base de eventos de domínio (`DomainEvent`, `DomainEvents`, `EventHandler`) e tratamento global de erros da aplicação.
-2. **`domain/`**: A camada mais interna da regra de negócios corporativa e da aplicação:
-   - **Enterprise Business Rules (Entidades & Value Objects)**: Contêm a lógica invariável pura de negócio.
-   - **Application Business Rules (Use Cases & Interfaces)**: Orquestram o fluxo de dados entre entidades e definem contratos (interfaces de repositórios e gateways) sem dependência direta de banco de dados ou libs externas.
-3. **`infra/`**: A camada externa que implementa os detalhes técnicos:
-   - **`infra/http`**: Servidor Fastify, Rotas, Controllers, Presenters, Middlewares JWT e Schemas OpenAPI.
-   - **`infra/db`**: Conexão Prisma, Mappers de conversão entre registros de banco e entidades de domínio, Implementações concretas de repositórios e mecanismo de Outbox.
-   - **`infra/cryptography`**: Implementação Bcrypt para hashing seguro.
-   - **`infra/events`**: Bootstrap dos inscritos nos eventos de domínio e Outbox Relay.
+A codebase segue rigorosamente a **Regra da Dependência** — camadas internas nunca conhecem detalhes de camadas externas:
+
+1. **`src/core/` (Núcleo Compartilhado)**
+   - Primitivas táticas de DDD (`Entity`, `AggregateRoot`, `UniqueEntityId`, `WatchedList`).
+   - Tratamento funcional de erros (`Either`, `Left`, `Right`), contrato `UseCaseError` e hierarquia de erros de domínio.
+   - Infraestrutura em memória de eventos (`DomainEvent`, `DomainEvents`, `EventHandler`) e utilitários (`PaginationParams`, `Optional`).
+2. **`src/domain/<context>/` (Regras de Negócio)**
+   - **`enterprise/`**: Entidades, Agregados, Value Objects, Eventos de Domínio e Serviços de Domínio puros (regras invariantes).
+   - **`app/`**: Casos de Uso (*Use Cases*), Serviços de Aplicação, *Prompts*, *Tools* e **Portas** (interfaces de repositórios, gateways de pagamento, criptografia, storage e LLM).
+3. **`src/infra/` (Detalhes Técnicos & Adaptadores)**
+   - **`http/`**: Servidor Fastify, rotas com schemas OpenAPI, middlewares de autenticação/RBAC, controllers enxutos, factories (injeção de dependência) e presenters.
+   - **`db/`**: Cliente Prisma com `@prisma/adapter-pg`, repositórios concretos, mappers bidirecionais (`toDomain` / `toPrisma`) e o mecanismo de **Transactional Outbox**.
+   - **`adapters/`**: Adaptadores que implementam os *Gateways* entre contextos delimitados (*Anti-Corruption Layer*).
+   - **`ai/`, `cryptography/`, `libs/`, `storage/`, `events/`**: Provedor LLM OpenAI-compatible, cifra AES-256-GCM, Bcrypt, Stripe, Cloudinary e bootstrap dos *subscribers*.
 
 ### Domain-Driven Design (DDD) & Bounded Contexts
 
-O domínio foi segregado em quatro **Bounded Contexts** bem definidos:
+O domínio foi dividido em **5 Bounded Contexts** desacoplados que se comunicam apenas por **Gateways (ACL)** ou **Domain Events**:
 
-1. **Accounts Context (`src/domain/accounts`)**:
-   - Autenticação, criação e gestão de contas de usuários (`User`), papéis (`Role`: `Client` e `Seller`), atualização de e-mail/senha, consulta de perfil e promoção para vendedor.
-2. **Catalog Context (`src/domain/catalog`)**:
-   - Catálogo de Produtos (`Product`), Especificações técnicas (`ProductSpecs`), Anexos (`ProductAttachment`), Perguntas (`Question`) e Respostas (`AnswerQuestion`).
-3. **Orders Context (`src/domain/orders`)**:
-   - Carrinho de Compras (`Cart`), Pedidos (`Order`), Itens do Pedido (`OrderItem`), Gateway de Pagamento (`PaymentGateway`), Processamento com Stripe e Gestão de Estados do Pedido (`PENDING`, `CONFIRMED`, `CANCELED`).
-4. **Notification Context (`src/domain/notification`)**:
-   - Notificações direcionadas (`Notification`), Registro de Ouvintes de Eventos (`Subscribers`) e Disparo de Alertas a Clientes e Vendedores.
+| Bounded Context | Diretório | Responsabilidade | Principais Modelos & Serviços |
+| :--- | :--- | :--- | :--- |
+| **Accounts** | `src/domain/accounts` | Identidade, autenticação, perfil e papéis de acesso | `User`, `Role` (`Client`, `Seller`, `Admin`) |
+| **Catalog** | `src/domain/catalog` | Produtos de hardware, anexos e sistema de perguntas/respostas | `Product`, `ProductAttachment`, `ProductAttachmentList`, `Attachment`, `Question`, `AnswerQuestion`, `QuestionCreatedEvent`, `AnswerQuestionsCreatedEvent` |
+| **Orders** | `src/domain/orders` | Carrinho, checkout multi-vendedor, estoque e ciclo de vida do pedido | `Cart`, `CartProduct`, `CartProductList`, `Order`, `OrderItem`, `OrderCreatedEvent`, `OrderSplitter`, `CartCheckoutValidator`, `StockReservationService` |
+| **Notification** | `src/domain/notification` | Consumo assíncrono de eventos e persistência de notificações | `Notification`, `EventType`, `OnQuestionCreated`, `OnAnswerQuestionCreated`, `OnOrderCreated` |
+| **AI Assistant** | `src/domain/ai-assistant` | Configuração de IA (Admin), sessões de chat, *tool calling* e ações pendentes | `AiConfig`, `ChatSession`, `ChatMessage`, `PendingAction`, `PendingActionProposalAccumulator`, `AssistantConversationRunner`, `AssistantToolExecutor`, `AiConfigResolver` |
 
----
+### Estrutura de Diretórios
 
-## 💎 Design Patterns Aplicados
-
-### 1. Factory Pattern
-Localizado em `src/infra/http/factories/` e `test/factories/`.
-- **Objetivo**: Centralizar a instanciação de dependências complexas (repositórios Prisma, gateways externos, criptografia) e injetá-las de forma desacoplada nos casos de uso.
-- **Exemplo**: `makeCheckoutUseCase()` instancia `PrismaProductRepository`, `PrismaOrderRepository`, `PrismaUsersRepository`, `PrismaCartRepository` e `StripePaymentGateway`, entregando uma instância pronta para o controller.
-
-### 2. Aggregate & Aggregate Root
-- **Objetivo**: Garantir a consistência e a integridade transacional de um grupo de entidades e objetos de valor relacionados sob uma única raiz (`AggregateRoot`).
-- **Implementações no projeto**:
-  - `Product`: Raiz que gerencia e encapsula o ciclo de vida de suas `ProductAttachment` e `ProductSpecs`.
-  - `Cart`: Raiz que controla as quantidades e valores dos seus itens `CartProduct`, expondo métodos como cálculo de valor total consolidado e quantidade geral.
-  - `Order`: Raiz que encapsula os itens do pedido (`OrderItem`) e o status da compra.
-  - `Question` & `AnswerQuestion`: Raízes responsáveis por gerenciar o ciclo de vida das dúvidas e registrar eventos quando criadas.
-
-### 3. WatchedList & Attachment Pattern
-Localizado em `src/core/entities/watched-list.ts`.
-- **Objetivo**: Rastrear itens adicionados, removidos e mantidos em coleções agregadas (como anexos de produtos ou itens do carrinho), sem a necessidade de apagar e recriar toda a lista no banco de dados.
-- **Benefício**:
-  ```ts
-  // Permite ao mapper do Prisma saber exatamente o que inserir ou remover via delta:
-  const attachments = product.attachments.getItems();
-  const newAttachments = product.attachments.getNewItems();
-  const removedAttachments = product.attachments.getRemovedItems();
-  ```
-
-### 4. Transactional Outbox Pattern
-Localizado em `src/infra/db/outbox/` e nos repositórios Prisma.
-- **Objetivo**: Solucionar o problema do duplo commit (gravar no banco de dados e publicar uma mensagem de evento simultaneamente sem risco de perda).
-- **Como funciona**:
-  1. A alteração de estado do agregado (ex: criação de Pedido ou Pergunta) e a inserção do evento na tabela `Outbox` ocorrem na **mesma transação atômica do PostgreSQL** (`db.$transaction`).
-  2. Um processo de background (`OutboxRelay`) pesquisa eventos com `publishedAt: null`.
-  3. O relay publica o evento para o barramento de eventos (`DomainEvents.dispatch`) e marca o registro como processado com timestamp `publishedAt: new Date()`.
-  4. Garante entrega garantida (**At-Least-Once Delivery**) mesmo em caso de falhas transitórias ou reinicialização do servidor.
-
-### 5. Either Monad (Functional Error Handling)
-Localizado em `src/core/either.ts`.
-- **Objetivo**: Eliminar o lançamento indiscriminado de exceções (`throw new Error`), tornando o fluxo de erro explícito na assinatura dos métodos.
-- **Estrutura**:
-  - `Left<L>`: Representa uma falha de negócio (ex: `ResourceNotFoundError`, `PaymentDeclinedError`, `UserAlreadyExistsError`).
-  - `Right<R>`: Representa o sucesso retornando a carga útil da operação.
-
-### 6. Presenter & Mapper Patterns
-- **Prisma Mappers (`src/infra/db/mappers/`)**: Isola a estrutura de tabelas do Prisma das entidades ricas do domínio, convertendo dados bidirecionalmente (`toDomain` e `toPrisma`).
-- **HTTP Presenters (`src/infra/http/presenters/`)**: Sanitiza e formata os dados das entidades antes de devolvê-los na resposta HTTP (excluindo senhas com hash e formatando IDs e datas em ISO-8601).
+```text
+Hardware-Shop/
+├── prisma/
+│   ├── schema.prisma                   # Modelagem PostgreSQL (Users, Products, Cart, Orders, Outbox, AI...)
+│   └── migrations/                     # Histórico de migrations SQL
+├── src/
+│   ├── core/                           # Primitivas DDD, Either, DomainEvents, Erros e Status Map
+│   ├── domain/
+│   │   ├── accounts/                   # Bounded Context: Contas & RBAC
+│   │   ├── catalog/                    # Bounded Context: Catálogo, Mídia & Q&A
+│   │   ├── orders/                     # Bounded Context: Carrinho, Checkout, Estoque & Pedidos
+│   │   ├── notification/               # Bounded Context: Notificações & Event Subscribers
+│   │   └── ai-assistant/               # Bounded Context: Chat IA, Tools & Pending Actions
+│   └── infra/
+│       ├── adapters/                   # Anti-Corruption Layer entre Bounded Contexts
+│       ├── ai/                         # OpenAiCompatibleLlmProvider
+│       ├── cryptography/               # AesGcmSecretCipher (AES-256-GCM + HMAC) & BcryptAdapter
+│       ├── db/
+│       │   ├── libs/                   # Instância Prisma + @prisma/adapter-pg
+│       │   ├── mappers/                # Conversores Prisma <-> Domain
+│       │   ├── outbox/                 # OutboxRelay (worker) & OutboxEventMapper
+│       │   └── repo/                   # Implementações concretas dos repositórios
+│       ├── events/                     # Registro dos Subscribers e exportação do OutboxRelay
+│       ├── http/
+│       │   ├── controller/             # Controllers HTTP enxutos
+│       │   ├── env/                    # Validação de variáveis de ambiente com Zod
+│       │   ├── factories/              # Composition Root (injeção manual de dependências)
+│       │   ├── middleware/             # verifyJwt, loginRequired, verifySellerRole, requireAdmin
+│       │   ├── presenters/             # Serialização HTTP & HttpErrorPresenter
+│       │   ├── routes/                 # Rotas Fastify + Schemas Swagger/OpenAPI 3.0
+│       │   ├── app.ts                  # Bootstrap da aplicação Fastify
+│       │   └── server.ts               # Inicialização HTTP, OutboxRelay e Graceful Shutdown
+│       ├── libs/                       # Cliente Stripe
+│       └── storage/                    # CloudinaryUploader
+└── test/
+    ├── factories/                      # Test Data Builders (makeUser, makeProduct, makeOrder...)
+    ├── repo/                           # In-Memory Repositories & Fake Gateways/Ciphers/LLMs
+    └── utils/                          # Utilitários de asserção assíncrona (waitFor)
+```
 
 ---
 
-## 📡 Disparo de Eventos e Mensageria (Pub/Sub)
+## 💎 Design Patterns & Padrões Arquiteturais
 
-A aplicação utiliza um padrão **Publish/Subscribe (Pub/Sub)** desacoplado em memória, orquestrado pela classe `DomainEvents` em conjunto com o `Transactional Outbox`.
+A aplicação combina padrões clássicos (GoF), padrões táticos de DDD e padrões de sistemas distribuídos:
 
-### Fluxo de Ciclo de Vida dos Eventos
+### 1. Hexagonal Architecture (Ports & Adapters) e Anti-Corruption Layer (ACL)
+- **Onde está**: `src/domain/*/app/gateways/` (Portas) e `src/infra/adapters/` (Adaptadores).
+- **Por que é usado**: Evita acoplamento direto entre contextos delimitados. O contexto `orders` não importa repositórios de `catalog` nem `accounts`; ele depende das interfaces `ProductGateway` e `UserGateway`, implementadas por `ProductRepositoryAdapter` e `OrdersUsersRepositoryAdapter`. O mesmo ocorre no contexto `ai-assistant` via `AiProductCatalogAdapter` e `AiShoppingCartAdapter`.
+- **Benefício**: Cada contexto define apenas o contrato mínimo de dados que precisa, facilitando testes isolados e eventual extração para microsserviços.
+
+### 2. Repository Pattern & Data Mapper Pattern
+- **Onde está**: `src/domain/*/app/repo/`, `src/infra/db/repo/`, `src/infra/db/mappers/` e `test/repo/`.
+- **Por que é usado**: Desacopla completamente a lógica de negócio do Prisma ORM. Os *Mappers* traduzem entre modelos de persistência e entidades ricas de domínio (`toDomain` / `toPrisma`), inclusive encapsulando criptografia de campos no `PrismaUserMapper`. Em testes, os repositórios Prisma são substituídos por implementações *In-Memory* sem tocar no banco de dados.
+
+### 3. Factory Pattern (Composition Root) & Test Data Builders
+- **Onde está**: `src/infra/http/factories/` e `test/factories/`.
+- **Por que é usado**: Centraliza a montagem do grafo de dependências (repositórios, adaptadores ACL, gateways externos, cifra AES-GCM e casos de uso) sem acoplar controllers à instanciação de classes concretas. Nos testes, fábricas como `makeProduct`, `makeOrder` e `makeUser` simplificam a criação de cenários complexos.
+
+### 4. Aggregate & Aggregate Root (DDD)
+- **Onde está**: `src/core/entities/aggregate-root.ts` e entidades raízes (`Product`, `Cart`, `Order`, `Question`, `AnswerQuestion`).
+- **Por que é usado**: Garante fronteiras de consistência transacional e encapsula o registro de eventos de domínio (`addDomainEvent`) no momento exato em que o estado do agregado muda.
+
+### 5. Value Object Pattern
+- **Onde está**: `Role` (`src/domain/accounts/enterprise/value-objects/role.ts`), `EventType` (`src/domain/notification/enterprise/value-objects/event-type.ts`) e `UniqueEntityId` (`src/core/unique-entity-id.ts`).
+- **Por que é usado**: Substitui tipos primitivos soltos por objetos imutáveis (`Object.freeze`) com validação embutida e semântica de domínio (`role.isSeller()`, `role.isAdmin()`, `Role.fromString(...)`).
+
+### 6. WatchedList Pattern (Rastreamento de Deltas)
+- **Onde está**: `src/core/entities/watched-list.ts`, `ProductAttachmentList` e `CartProductList`.
+- **Por que é usado**: Rastreia exatamente quais itens foram adicionados (`getNewItems()`) ou removidos (`getRemovedItems()`) em coleções agregadas durante uma edição, evitando apagar e recriar toda a relação no PostgreSQL.
+
+### 7. Domain Services & Application Services
+- **Onde está**: `enterprise/services/` e `app/services/`.
+- **Exemplos reais**:
+  - `OrderSplitter`: serviço de domínio puro que particiona itens validados do carrinho por `sellerId` e constrói os agregados `Order`.
+  - `CartCheckoutValidator`: valida existência, estoque e integridade de preço (`PriceMismatchError`) antes da cobrança.
+  - `StockReservationService`: reserva e libera estoque de forma coordenada.
+  - `PendingActionProposalAccumulator`: acumula e deduplica múltiplas propostas de carrinho em um turno de conversa da IA.
+  - `AssistantConversationRunner` & `AiConfigResolver`: orquestram o loop multi-iteração de *tool calling* e resolução/descriptografia da configuração ativa da IA.
+
+### 8. Transactional Outbox Pattern com Lock Concorrente, Retry & Dead-Letter
+- **Onde está**: `src/infra/db/outbox/outbox-relay.ts`, `outbox-event-mapper.ts` e repositórios Prisma.
+- **Por que é usado**: Resolve o problema do *dual-write* (persistir no banco e publicar evento sem risco de perda). O agregado e o registro na tabela `Outbox` são gravados na **mesma transação ACID (`db.$transaction`)**. O `OutboxRelay` usa `SELECT ... FOR UPDATE SKIP LOCKED` para evitar duplicidade sob concorrência, aplica retentativas até `maxAttempts = 5` (marcando `failedAt` e `lastError` em caso de falha permanente) e executa limpeza automática de eventos publicados após 7 dias.
+
+### 9. Compensating Transaction (Saga-Style Rollback)
+- **Onde está**: `CheckoutUseCase` + `StockReservationService`.
+- **Por que é usado**: Como a cobrança ocorre em um serviço externo (Stripe) fora da transação do banco, o estoque é decrementado atomicamente antes do pagamento. Se qualquer item falhar por falta de estoque ou se o pagamento no Stripe for recusado/falhar, o sistema executa automaticamente `stockReservation.release(...)`, devolvendo todas as unidades reservadas.
+
+### 10. Strategy / Command & Registry Pattern (AI Tool Calling)
+- **Onde está**: `src/domain/ai-assistant/app/tools/`.
+- **Por que é usado**: Cada capacidade do assistente implementa a interface `AssistantTool` (`name` + `execute(args, context)`). O `AssistantToolExecutor` atua como um *Registry/Invoker* (`Map<string, AssistantTool>`), despachando dinamicamente as chamadas da LLM para `SearchProductsTool`, `GetProductDetailsTool`, `GetCartTool`, `ProposeAddToCartTool` e `ProposeRemoveFromCartTool`, respeitando o Princípio Aberto/Fechado (OCP).
+
+### 11. Human-in-the-Loop (HITL) & State Machine
+- **Onde está**: `PendingAction` (`src/domain/ai-assistant/enterprise/entities/pending-action.ts`), `ConfirmPendingActionUseCase` e `CancelPendingActionUseCase`.
+- **Por que é usado**: Impede que a IA realize mutações silenciosas no carrinho do usuário. Operações de escrita geram uma `PendingAction` com máquina de estados explícita (`PENDING` → `CONFIRMED` | `CANCELED` | `EXPIRED`, com TTL padrão de **15 minutos**). Na confirmação, todos os itens passam por pré-validação de estoque em lote antes de aplicar qualquer alteração.
+
+### 12. Either Monad (Functional Error Handling)
+- **Onde está**: `src/core/either.ts`.
+- **Por que é usado**: Torna falhas esperadas de negócio explícitas no sistema de tipos (`Either<DomainError, Result>`), evitando o uso de `throw` para controle de fluxo e forçando tratamento tipado nos controllers.
+
+### 13. Presenter Pattern & Centralized Error Mapping
+- **Onde está**: `src/infra/http/presenters/` e `src/core/errors/erros-status-map.ts`.
+- **Por que é usado**: Separa a representação de saída HTTP das entidades internas (ex.: ocultando hashes de senha no `UserPresenter` e mascarando API keys como `sk-****1234` no `AiConfigPresenter`). O `HttpErrorPresenter` consulta o `errorStatusMap` para traduzir 19 erros de domínio em códigos HTTP semânticos (`400`, `401`, `403`, `404`, `409`, `410`, `502`, `503`).
+
+---
+
+## 🔄 Fluxos Críticos do Sistema
+
+### 1. Domain Events & Transactional Outbox (Pub/Sub)
 
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Cliente as 👤 Cliente
-    participant Controller as 🌐 HTTP Controller
+    actor User as 👤 Usuário
+    participant Controller as 🌐 Controller
     participant UseCase as ⚙️ Use Case
     participant Aggregate as 📦 Aggregate Root
     participant Repo as 🗄️ Prisma Repository
-    participant DB as 🐘 PostgreSQL ($transaction)
-    participant Relay as 🔄 Outbox Relay
-    participant Bus as 📢 DomainEvents (Bus)
-    participant Subscriber as 📬 Notification Subscriber
+    participant DB as 🐘 PostgreSQL
+    participant Relay as 🔄 OutboxRelay
+    participant Bus as 📢 DomainEvents
+    participant Sub as 📬 Subscriber
 
-    Cliente->>Controller: POST /products/:id/question
-    Controller->>UseCase: execute({ authorId, productId, content })
+    User->>Controller: POST /products/:id/question
+    Controller->>UseCase: execute(...)
     UseCase->>Aggregate: Question.create(...)
     Aggregate->>Aggregate: addDomainEvent(QuestionCreatedEvent)
-    UseCase->>Repo: save(question)
-    
+    UseCase->>Repo: create(question)
+
     rect rgb(30, 41, 59)
-        note right of Repo: Transação Atômica ACID
-        Repo->>DB: INSERT INTO questions ...
-        Repo->>DB: INSERT INTO outbox (aggregateId, eventType, payload) ...
+        Note over Repo,DB: Transação Atômica ACID (db.$transaction)
+        Repo->>DB: INSERT INTO "Question" ...
+        Repo->>DB: INSERT INTO "Outbox" (aggregateId, eventType, payload)
     end
-    
-    Repo->>Bus: dispatchEventsForAggregate(question.id)
+
+    Repo->>Bus: clearEventsForAggregate(question.id)
     UseCase-->>Controller: Right({ question })
-    Controller-->>Cliente: 201 Created
+    Controller-->>User: 201 Created
 
-    loop Polling Assíncrono
-        Relay->>DB: SELECT * FROM outbox WHERE publishedAt IS NULL
+    loop Polling Assíncrono (a cada 5s)
+        Relay->>DB: SELECT ... FROM "Outbox" WHERE publishedAt IS NULL AND failedAt IS NULL FOR UPDATE SKIP LOCKED
         Relay->>Bus: DomainEvents.dispatch(domainEvent)
-        Bus->>Subscriber: OnQuestionCreated.handle(event)
-        Subscriber->>DB: INSERT INTO notifications (recipientId = sellerId, ...)
-        Relay->>DB: UPDATE outbox SET publishedAt = NOW()
+        Bus->>Sub: OnQuestionCreated.handle(event)
+        Sub->>DB: INSERT INTO "Notification" (recipientId = sellerId, ...)
+        alt Sucesso
+            Relay->>DB: UPDATE "Outbox" SET publishedAt = NOW(), lastError = NULL
+        else Falha (Retry até 5x -> Dead-Letter)
+            Relay->>DB: UPDATE "Outbox" SET attempts = attempts + 1, lastError = ..., failedAt = (se attempts >= 5)
+        end
     end
 ```
 
-### Eventos e Ouvintes Registrados
+#### Eventos de Domínio & Subscribers Registrados
 
-| Evento de Domínio | Disparado Por | Inscrito (Subscriber) | Ação Executada |
+| Evento de Domínio | Origem | Subscriber | Efeito Colateral |
 | :--- | :--- | :--- | :--- |
-| `QuestionCreatedEvent` | Criação de pergunta pelo cliente | `OnQuestionCreated` | Busca o vendedor autor do produto e cria uma notificação informando a nova dúvida. |
-| `AnswerQuestionsCreatedEvent` | Criação de resposta pelo vendedor | `OnAnswerQuestionCreated` | Busca o autor original da dúvida e cria uma notificação informando a resposta. |
-| `OrderCreatedEvent` | Conclusão de checkout de pedido | `OnOrderCreated` | Itera pelos produtos do pedido e notifica os respectivos vendedores com os detalhes da venda. |
+| `QuestionCreatedEvent` | Criação de pergunta sobre um produto | `OnQuestionCreated` | Notifica o vendedor dono do produto sobre a nova dúvida |
+| `AnswerQuestionsCreatedEvent` | Resposta do vendedor a uma pergunta | `OnAnswerQuestionCreated` | Notifica o cliente autor da pergunta sobre a resposta recebida |
+| `OrderCreatedEvent` | Criação de pedido no checkout | `OnOrderCreated` | Notifica o vendedor responsável pelo pedido recém-criado |
 
 ---
 
-## 🧩 Funcionalidades de Ponta a Ponta
+### 2. Checkout Multi-Vendedor & Reserva de Estoque
 
-### 1. Autenticação e Usuários
-- **Cadastro (`/users/register`)**: Criação de contas com hash seguro de senha (Bcrypt) e atribuição da role inicial `Client`.
-- **Autenticação (`/users/login`)**: Validação de credenciais e geração de token JWT assinado.
-- **Gerenciamento de Perfil**:
-  - Consulta aos dados do usuário logado (`/me`).
-  - Atualização segura de senha (`/users/change-password`) com verificação de credencial antiga.
-  - Atualização de e-mail (`/users/change-email`) com revalidação de senha.
-  - Promoção unidirecional de conta (`/users/upgrade-to-seller`) de `Client` para `Seller`.
-
-### 2. Catálogo de Produtos e Imagens
-- **Upload de Imagens (`/attachments`)**: Suporte a upload multipart (JPEG, PNG, WEBP) processado e hospedado no **Cloudinary**.
-- **Gestão de Produtos (Vendedor)**:
-  - Criação de produtos (`/products/create`) com controle de estoque, preço em centavos, categoria, especificações técnicas dinâmicas em JSON (`specs`) e IDs de anexos.
-  - Edição e remoção de produtos (`/products/:id/edit`, `/products/:id/delete`) com verificação estrita de posse (um vendedor não pode alterar produtos de outro).
-- **Busca e Listagem**:
-  - Listagem paginada geral de produtos (`/products/list`).
-  - Busca textual por termo em nome/descrição (`/products/search?search=rtx`).
-  - Listagem dos produtos cadastrados pelo vendedor logado (`/products/by-seller`).
-
-### 3. Sistema de Perguntas e Respostas
-- **Perguntas**:
-  - Clientes enviam dúvidas sobre produtos (`POST /products/:id/question`).
-  - Disparo automático do evento `QuestionCreatedEvent`.
-  - Edição e remoção de dúvidas pelo próprio autor.
-  - Listagem paginada de dúvidas por produto ou por vendedor (`/products/seller/questions`).
-- **Respostas**:
-  - Vendedores respondem dúvidas em seus produtos (`POST /products/:productId/question/:questionId/answer`).
-  - Disparo automático do evento `AnswerQuestionsCreatedEvent`.
-  - Edição e remoção de respostas.
-  - Listagem paginada de respostas por pergunta.
-
-### 4. Carrinho de Compras
-- **Adicionar Itens (`POST /cart/add/:productId`)**: Adiciona novos produtos ou incrementa quantidades em carrinhos existentes de forma atômica.
-- **Consulta do Carrinho (`GET /cart/items`)**: Retorna os itens detalhados, calculando o total acumulado de itens e o valor financeiro consolidado em centavos.
-- **Remover Itens (`DELETE /cart/:productId/delete`)**: Remove produtos individualmente do carrinho.
-
-### 5. Checkout e Pagamento (Stripe)
-- **Fluxo de Checkout (`POST /orders/checkout`)**:
-  1. Valida existência e preço do produto.
-  2. Executa a cobrança no **Stripe Payment Gateway** utilizando o `paymentMethodId`.
-  3. Cria a entidade agregada `Order` com status `PENDING` e vincula os `OrderItem`.
-  4. Emite `OrderCreatedEvent` e persiste a transação junto ao Outbox no PostgreSQL.
-- **Gestão de Pedidos**:
-  - Histórico de compras do cliente (`GET /orders/history`).
-  - Listagem de pedidos pendentes para o vendedor (`GET /orders/seller/pending`).
-  - Listagem de pedidos confirmados para o vendedor (`GET /orders/seller/confirmed`).
-  - Aprovação e cancelamento de pedidos (`PATCH /orders/:id/approve`, `PATCH /orders/:id/reject`).
-
-### 6. Sistema de Notificações
-- Notificações geradas automaticamente por eventos de domínio armazenadas no banco de dados.
-- Endpoints dedicados para consulta:
-  - Notificações de perguntas recebidas (`GET /notifications/questions`).
-  - Notificações de respostas recebidas (`GET /notifications/answers`).
+```mermaid
+flowchart LR
+    A["POST /orders/checkout"] --> B["Busca Carrinho do Cliente"]
+    B --> C["CartCheckoutValidator\n(Valida produto, estoque e preço)"]
+    C -->|"PriceMismatch / Stock"| Err1["❌ 400 / 404 (Either.Left)"]
+    C -->|"Válido"| D["OrderSplitter.splitBySeller\n(Agrupa itens por vendedor)"]
+    D --> E["StockReservationService.reserve\n(Decrementa estoque atomicamente)"]
+    E -->|"Falta de estoque"| Rollback1["↩️ Release itens já reservados"]
+    E -->|"Reservado"| F["StripePaymentGateway.processPayment\n(Valor total consolidado)"]
+    F -->|"Pagamento Recusado / Erro"| Rollback2["↩️ Release total do estoque"]
+    F -->|"Aprovado"| G["Cria 1 Order por vendedor\n+ Grava OrderCreatedEvent no Outbox"]
+    G --> H["Limpa Carrinho & Retorna 201"]
+```
 
 ---
 
-## 📖 Documentação Interativa (Swagger / OpenAPI)
+### 3. Assistente de IA com Tool Calling & Human-in-the-Loop
 
-A API possui documentação interativa gerada automaticamente com conformidade ao padrão **OpenAPI 3.0**.
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Client as 👤 Cliente
+    participant API as 🌐 Chat Routes / UseCase
+    participant Runner as 🤖 AssistantConversationRunner
+    participant LLM as 🧠 OpenAI-Compatible LLM
+    participant Tools as 🛠️ AssistantToolExecutor
+    participant Acc as 📋 ProposalAccumulator
+    participant DB as 🐘 PostgreSQL
 
-Ao iniciar a aplicação, acesse no navegador:
+    Client->>API: POST /chat/sessions/:id/messages ("Monte um PC com RTX e adicione ao carrinho")
+    API->>DB: Salva mensagem USER & carrega histórico
+    API->>Runner: run({ aiConfig, decryptedApiKey, history })
 
+    loop Até 6 iterações de Tool Calling
+        Runner->>LLM: chat(messages, HARDWARE_ASSISTANT_TOOLS)
+        alt LLM solicita Tool de Leitura
+            LLM-->>Runner: toolCall: search_products / get_product_details / get_cart
+            Runner->>Tools: execute(toolCall)
+            Tools-->>Runner: Resultado real do catálogo/carrinho (JSON)
+        else LLM solicita Tool de Mutação
+            LLM-->>Runner: toolCall: propose_add_to_cart / propose_remove_from_cart
+            Runner->>Tools: execute(toolCall)
+            Tools->>Acc: Acumula itens e valida estoque
+            Tools-->>Runner: Confirmação de proposta acumulada
+        else Resposta Final em Texto
+            LLM-->>Runner: content (recomendações e resumo)
+        end
+    end
+
+    Runner->>Acc: buildPendingAction() (TTL 15 min)
+    Runner-->>API: { replyContent, pendingAction }
+    API->>DB: Persiste mensagem ASSISTANT e PendingAction (status: PENDING)
+    API-->>Client: 200 OK { message, pendingAction }
+
+    Note over Client,API: Human-in-the-Loop: carrinho só muda após ação explícita do cliente
+    Client->>API: POST /chat/actions/:actionId/confirm (ou /cancel)
+    API->>DB: Pré-valida estoque em lote, aplica no carrinho, marca CONFIRMED e registra mensagem SYSTEM
+    API-->>Client: 200 OK { action, cart }
 ```
-http://localhost:3333/docs
-```
 
-A interface do Swagger UI oferece:
-- Visualização de todos os schemas de requisição e resposta com exemplos reais.
-- Descrição de restrições de validação (tamanhos de string, formatos de e-mail, UUIDs, enums).
-- Botão **Authorize** para inserção do token JWT (`Bearer <seu-token>`) e teste interativo direto dos endpoints protegidos.
+---
+
+## 🔐 Segurança & Privacidade
+
+- **Criptografia em Repouso (AES-256-GCM)**: Implementada em `AesGcmSecretCipher` com IV aleatório de 12 bytes e *Authentication Tag* (formato `iv:authTag:ciphertext` em Base64) derivada via SHA-256 de `AI_ENCRYPTION_KEY` (mínimo 32 caracteres). Protege:
+  - **E-mails de usuários (`User.email`)** no banco de dados.
+  - **Chaves de API dos provedores de IA (`AiConfig.encryptedApiKey`)**.
+- **Blind Indexing (HMAC-SHA256)**: E-mails normalizados recebem um hash keyed (`User.emailHash`, escopado por contexto `"user-email"`), permitindo validação de unicidade e login sem expor e-mails em texto claro na base.
+- **Autenticação & RBAC**: Autenticação via JWT (`@fastify/jwt`) combinada com validação de papel em banco de dados (`verifySellerRole`, `requireAdmin`) para impedir escalonamento de privilégio via tokens desatualizados.
+- **Mascaramento de Segredos**: O `AiConfigPresenter` nunca retorna a chave de API completa — apenas uma versão mascarada (`sk-****1234`).
+- **Hardening de Produção**: A UI do Swagger (`/docs`) é automaticamente desabilitada quando `NODE_ENV=production`, variáveis de ambiente são validadas no boot via **Zod** e o servidor trata `SIGINT`/`SIGTERM` com **Graceful Shutdown** (parando o `OutboxRelay` e fechando conexões Fastify).
 
 ---
 
 ## 📋 Endpoints da API
 
-### 👤 Usuários e Autenticação (`/user`, `/users`, `/me`)
+### 👤 Usuários e Autenticação
 
-| Método | Rota | Autenticação | Descrição |
+| Método | Rota | Acesso | Descrição |
 | :--- | :--- | :---: | :--- |
-| `POST` | `/users/register` | Não | Registra um novo usuário no sistema |
-| `POST` | `/users/login` | Não | Realiza login e retorna o token JWT |
-| `PATCH` | `/users/change-password` | Sim (JWT) | Altera a senha do usuário logado |
-| `PATCH` | `/users/change-email` | Sim (JWT) | Altera o e-mail do usuário logado |
-| `PATCH` | `/users/upgrade-to-seller` | Sim (JWT) | Promove a conta do usuário de `Client` para `Seller` (unidirecional) |
-| `GET` | `/me` | Sim (JWT) | Retorna os dados do perfil logado |
+| `POST` | `/users/register` | Público | Registra novo usuário com papel padrão `Client` |
+| `POST` | `/users/login` | Público | Autentica usuário e retorna token JWT |
+| `GET` | `/me` | JWT | Retorna perfil do usuário autenticado |
+| `PATCH` | `/users/change-password` | JWT | Altera a senha validando a senha atual |
+| `PATCH` | `/users/change-email` | JWT | Altera o e-mail validando a senha atual |
+| `PATCH` | `/users/upgrade-to-seller` | JWT | Promove a conta de `Client` para `Seller` (unidirecional) |
 
-### 📦 Produtos (`/product`)
+### 📦 Catálogo de Produtos & Anexos
 
-| Método | Rota | Autenticação | Descrição |
+| Método | Rota | Acesso | Descrição |
 | :--- | :--- | :---: | :--- |
-| `POST` | `/products/create` | Sim (Seller) | Cadastra um novo produto de hardware |
-| `GET` | `/products/list` | Não | Lista produtos de forma paginada |
-| `GET` | `/products/search` | Não | Pesquisa produtos por nome ou descrição |
-| `GET` | `/products/by-seller` | Sim (Seller) | Lista os produtos do vendedor autenticado |
-| `PATCH` | `/products/:productId/edit` | Sim (Seller) | Atualiza dados de um produto |
-| `DELETE` | `/products/:productId/delete` | Sim (Seller) | Remove um produto do catálogo |
+| `POST` | `/attachments` | Seller | Upload multipart de imagem (JPEG/PNG/WEBP) para Cloudinary |
+| `POST` | `/products/create` | Seller | Cadastra produto com preço em centavos, estoque, `specs` JSON e anexos |
+| `GET` | `/products/list` | Público | Lista produtos paginados (`?page=1`) |
+| `GET` | `/products/search` | Público | Busca produtos por termo (`?search=RTX`) |
+| `GET` | `/products/by-seller` | Seller | Lista produtos cadastrados pelo vendedor autenticado |
+| `PATCH` | `/products/:productId/edit` | Seller | Atualiza parcialmente um produto (com verificação de posse) |
+| `DELETE` | `/products/:productId/delete` | Seller | Remove um produto do vendedor autenticado |
 
-### ❓ Perguntas e Respostas (`/product`)
+### ❓ Perguntas e Respostas
 
-| Método | Rota | Autenticação | Descrição |
+| Método | Rota | Acesso | Descrição |
 | :--- | :--- | :---: | :--- |
-| `POST` | `/products/:productId/question` | Sim (JWT) | Cria uma pergunta sobre o produto |
-| `GET` | `/products/:productId/questions` | Não | Lista perguntas de um produto |
-| `PUT` | `/products/questions/:questionId/edit` | Sim (JWT) | Edita o conteúdo de uma pergunta |
-| `DELETE` | `/products/questions/:questionId/delete` | Sim (JWT) | Deleta uma pergunta |
-| `GET` | `/products/seller/questions` | Sim (Seller) | Lista todas as perguntas recebidas pelo vendedor |
-| `POST` | `/products/:productId/question/:questionId/answer` | Sim (Seller) | Responde a uma pergunta de produto |
-| `GET` | `/products/questions/:questionId/answers` | Não | Lista respostas de uma pergunta |
-| `PUT` | `/products/answers/:answerId/edit` | Sim (Seller) | Edita o conteúdo de uma resposta |
-| `DELETE` | `/products/answers/:answerId/delete` | Sim (Seller) | Deleta uma resposta |
+| `POST` | `/products/:productId/question` | JWT | Cria pergunta sobre um produto (dispara `QuestionCreatedEvent`) |
+| `GET` | `/products/:productId/questions` | Público | Lista perguntas paginadas de um produto |
+| `PUT` | `/products/questions/:questionId/edit` | JWT | Edita uma pergunta (apenas autor) |
+| `DELETE` | `/products/questions/:questionId/delete` | JWT | Remove uma pergunta (apenas autor) |
+| `GET` | `/products/seller/questions` | Seller | Lista perguntas recebidas nos produtos do vendedor |
+| `POST` | `/products/:productId/question/:questionId/answer` | Seller | Responde pergunta (dispara `AnswerQuestionsCreatedEvent`) |
+| `GET` | `/products/questions/:questionId/answers` | Público | Lista respostas paginadas de uma pergunta |
+| `PUT` | `/products/answers/:answerId/edit` | Seller | Edita uma resposta (apenas autor) |
+| `DELETE` | `/products/answers/:answerId/delete` | Seller | Remove uma resposta (apenas autor) |
 
-### 🛒 Carrinho (`/cart`)
+### 🛒 Carrinho de Compras
 
-| Método | Rota | Autenticação | Descrição |
+| Método | Rota | Acesso | Descrição |
 | :--- | :--- | :---: | :--- |
-| `POST` | `/cart/add/:productId` | Sim (JWT) | Adiciona produto ao carrinho do cliente |
-| `GET` | `/cart/items` | Sim (JWT) | Obtém os itens e totais do carrinho |
-| `DELETE` | `/cart/:productId/delete` | Sim (JWT) | Remove produto do carrinho |
+| `POST` | `/cart/add/:productId` | JWT | Adiciona item ou incrementa quantidade no carrinho |
+| `GET` | `/cart/items` | JWT | Retorna itens, quantidade total e valor consolidado (centavos) |
+| `DELETE` | `/cart/:productId/delete` | JWT | Remove um item específico do carrinho |
 
-### 💳 Pedidos e Checkout (`/orders`)
+### 💳 Pedidos e Checkout
 
-| Método | Rota | Autenticação | Descrição |
+| Método | Rota | Acesso | Descrição |
 | :--- | :--- | :---: | :--- |
-| `POST` | `/orders/checkout` | Sim (JWT) | Processa pagamento via Stripe e cria o pedido |
-| `GET` | `/orders/history` | Sim (JWT) | Retorna o histórico de pedidos do cliente |
-| `GET` | `/orders/seller/pending` | Sim (Seller) | Lista pedidos pendentes recebidos pelo vendedor |
-| `GET` | `/orders/seller/confirmed` | Sim (Seller) | Lista pedidos confirmados do vendedor |
-| `PATCH` | `/orders/:orderId/approve` | Sim (JWT) | Aprova um pedido (status CONFIRMED) |
-| `PATCH` | `/orders/:orderId/reject` | Sim (JWT) | Cancela/Rejeita um pedido (status CANCELED) |
+| `POST` | `/orders/checkout` | JWT | Valida carrinho, reserva estoque, cobra no Stripe e cria pedidos por vendedor |
+| `GET` | `/orders/history` | JWT | Lista histórico de pedidos do cliente autenticado |
+| `GET` | `/orders/seller/pending` | Seller | Lista pedidos `PENDING` recebidos pelo vendedor |
+| `GET` | `/orders/seller/confirmed` | Seller | Lista pedidos `CONFIRMED` do vendedor |
+| `PATCH` | `/orders/:orderId/approve` | Seller | Aprova pedido (`PENDING` → `CONFIRMED`) |
+| `PATCH` | `/orders/:orderId/reject` | JWT | Cancela/rejeita pedido (`CANCELED`) |
 
-### 🔔 Notificações (`/notifications`)
+### 🔔 Notificações
 
-| Método | Rota | Autenticação | Descrição |
+| Método | Rota | Acesso | Descrição |
 | :--- | :--- | :---: | :--- |
-| `GET` | `/notifications/questions` | Sim (Seller) | Lista notificações de novas perguntas recebidas |
-| `GET` | `/notifications/answers` | Sim (Client) | Lista notificações de respostas recebidas |
+| `GET` | `/notifications/questions` | Seller | Lista notificações de novas perguntas recebidas |
+| `GET` | `/notifications/answers` | JWT | Lista notificações de respostas recebidas às perguntas do cliente |
 
-### 📎 Anexos e Mídia (`/attachments`)
+### 🤖 Assistente de IA & Configuração Admin
 
-| Método | Rota | Autenticação | Descrição |
+| Método | Rota | Acesso | Descrição |
 | :--- | :--- | :---: | :--- |
-| `POST` | `/attachments` | Sim (JWT) | Faz upload multipart de imagem para o Cloudinary |
+| `GET` | `/admin/ai-config` | Admin | Consulta a configuração ativa da IA (com API key mascarada) |
+| `PUT` | `/admin/ai-config` | Admin | Configura provedor, `baseUrl`, modelo, API key (AES-GCM), `systemPrompt` e status |
+| `POST` | `/chat/sessions` | JWT | Inicia nova sessão de chat com o assistente de hardware |
+| `GET` | `/chat/sessions` | JWT | Lista todas as sessões de chat do usuário |
+| `GET` | `/chat/sessions/:sessionId/messages` | JWT | Retorna histórico de mensagens e ações pendentes válidas da sessão |
+| `POST` | `/chat/sessions/:sessionId/messages` | JWT | Envia mensagem ao assistente (executa tools e gera `PendingAction` se aplicável) |
+| `POST` | `/chat/actions/:actionId/confirm` | JWT | Confirma e executa em lote uma ação pendente no carrinho |
+| `POST` | `/chat/actions/:actionId/cancel` | JWT | Cancela uma ação pendente e registra o cancelamento no histórico |
+
+---
+
+## 📖 Documentação Interativa (Swagger / OpenAPI)
+
+Em ambiente de desenvolvimento (`NODE_ENV !== "production"`), a especificação **OpenAPI 3.0** interativa fica disponível automaticamente em:
+
+```text
+http://localhost:3333/docs
+```
+
+Recursos disponíveis no Swagger UI:
+- Schemas completos de entrada/saída com exemplos reais para todas as 10 tags da API.
+- Autenticação interativa via botão **Authorize** (`Bearer <token>`).
+- Teste direto de endpoints sem ferramentas externas.
 
 ---
 
 ## ⚙️ Instalação e Execução
 
 ### Pré-requisitos
-- **Node.js** >= 18.x
-- **PostgreSQL** instalado ou executando via Docker
-- Conta configurada no **Stripe** e **Cloudinary** (para operações de gateway e storage)
 
-### 1. Clonar o repositório
+- **Node.js** `>= 22.6` (recomendado `>= 24.x`, com suporte nativo à execução de TypeScript)
+- **PostgreSQL** em execução (local ou via Docker)
+- Credenciais **Cloudinary** (para upload de imagens) e **Stripe** (para checkout)
+- Chave de API de um provedor **OpenAI-compatible** (ex.: DeepSeek ou OpenAI) para utilizar o Assistente de IA
+
+### 1. Clonar o repositório e instalar dependências
+
 ```bash
 git clone https://github.com/LBDev06/Hardware-Shop.git
 cd Hardware-Shop
-```
-
-### 2. Instalar as dependências
-```bash
 npm install
 ```
 
-### 3. Configurar as Variáveis de Ambiente
-Crie um arquivo `.env` na raiz do projeto com base no modelo:
+### 2. Configurar variáveis de ambiente
+
+Copie `.env.example` para `.env` e preencha os valores:
+
+```bash
+cp .env.example .env
+```
 
 ```env
 # Banco de Dados
-DATABASE_URL="postgresql://usuario:senha@localhost:5432/hardware_shop?schema=public"
+DATABASE_URL="postgresql://admin:123456@localhost:5432/hardware_shop?schema=public"
 
 # Servidor & Autenticação
+NODE_ENV="dev"
 PORT=3333
-JWT_SECRET="seu_jwt_secret_super_seguro_aqui"
-
-# Gateway de Pagamento (Stripe)
-STRIPE_SECRET_KEY="sk_test_..."
+JWT_SECRET="hardware_shop_jwt_secret"
 
 # Armazenamento de Imagens (Cloudinary)
 CLOUDINARY_CLOUD_NAME="seu_cloud_name"
 CLOUDINARY_API_KEY="sua_api_key"
 CLOUDINARY_API_SECRET="seu_api_secret"
+
+# Gateway de Pagamento (Stripe)
+STRIPE_SECRET_KEY="sk_test_..."
+
+# Admin & Criptografia (AES-256-GCM — mínimo 32 caracteres)
+ADMIN_EMAIL="admin@hardwareshop.com"
+AI_ENCRYPTION_KEY="substitua_por_uma_chave_secreta_forte_com_32_ou_mais_caracteres"
 ```
 
-### 4. Executar as Migrations do Banco de Dados
+### 3. Gerar o Prisma Client e rodar as migrations
+
 ```bash
+npx prisma generate
 npx prisma migrate dev
 ```
 
-### 5. Iniciar a Aplicação
+### 4. Iniciar a aplicação
 
-Modo Desenvolvimento:
 ```bash
+# Modo desenvolvimento (watch nativo do Node.js)
 npm run dev
-```
 
-Modo Produção:
-```bash
-npm run build
+# Modo produção (execução nativa sem etapa de build)
 npm start
+
+# Verificação estática de tipos (TypeScript)
+npm run typecheck
 ```
 
 ---
 
 ## 🧪 Suíte de Testes
 
-O projeto conta com ampla cobertura de testes unitários e de integração utilizando **Vitest**, testando use cases, entidades, agregados, mappers, outbox relay e subscribers de eventos de domínio de forma isolada e com repositórios em memória (*In-Memory Repositories*).
+O projeto conta com **72 arquivos de testes** automatizados com **Vitest**, cobrindo casos de uso, serviços de domínio, entidades, value objects, mappers, adaptadores ACL, criptografia AES-GCM, middlewares RBAC, presenters, *tool calling* da IA e o fluxo completo do **Transactional Outbox** — utilizando *In-Memory Repositories*, *Fake Gateways* e *Test Data Builders* em `test/`.
 
 ```bash
-# Executar todos os testes uma única vez
+# Executar toda a suíte de testes
 npm test
 
-# Executar testes em modo watch (interativo)
+# Executar em modo watch (interativo)
 npm run test:watch
 ```
