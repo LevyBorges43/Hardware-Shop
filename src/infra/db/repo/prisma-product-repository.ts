@@ -1,4 +1,8 @@
-import type { ProductRepository } from "#src/domain/catalog/app/repo/product-repository.ts";
+import type {
+  ProductRepository,
+  ProductSearchFilters,
+} from "#src/domain/catalog/app/repo/product-repository.ts";
+import type { Prisma } from "#generated/prisma";
 import { Product } from "#src/domain/catalog/enterprise/entities/product.ts";
 import { db } from "../libs/prisma.ts";
 import { PrismaProductMapper } from "../mappers/prisma-product-mapper.ts";
@@ -135,6 +139,57 @@ export class PrismaProductRepository implements ProductRepository {
       if (products.length === 0) return null
 
       return products.map(PrismaProductMapper.toDomain)
+    }
+
+    async searchProductsWithFilters(filters: ProductSearchFilters): Promise<Product[]> {
+      const where: Prisma.ProductWhereInput = {};
+
+      if (filters.query && filters.query.trim().length > 0) {
+        const term = filters.query.trim();
+        where.OR = [
+          { name: { contains: term, mode: "insensitive" } },
+          { description: { contains: term, mode: "insensitive" } },
+          { category: { contains: term, mode: "insensitive" } },
+        ];
+      }
+
+      if (filters.category && filters.category.trim().length > 0) {
+        where.category = {
+          contains: filters.category.trim(),
+          mode: "insensitive",
+        };
+      }
+
+      if (filters.minPrice !== undefined || filters.maxPrice !== undefined) {
+        where.price = {
+          ...(filters.minPrice !== undefined ? { gte: filters.minPrice } : {}),
+          ...(filters.maxPrice !== undefined ? { lte: filters.maxPrice } : {}),
+        };
+      }
+
+      if (filters.inStockOnly) {
+        where.stock = { gt: 0 };
+      }
+
+      let orderBy: Prisma.ProductOrderByWithRelationInput = { createdAt: "desc" };
+      if (filters.sortBy === "price_asc") {
+        orderBy = { price: "asc" };
+      } else if (filters.sortBy === "price_desc") {
+        orderBy = { price: "desc" };
+      }
+
+      const limit = Math.min(Math.max(filters.limit ?? 20, 1), 50);
+
+      const products = await db.product.findMany({
+        where,
+        orderBy,
+        take: limit,
+        include: {
+          attachments: true,
+        },
+      });
+
+      return products.map(PrismaProductMapper.toDomain);
     }
 
     async findManyProductsBySellerId(sellerId: string, params: PaginationParams): Promise<Product[] | null> {

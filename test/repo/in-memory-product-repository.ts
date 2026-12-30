@@ -1,5 +1,8 @@
 import type { PaginationParams } from "#src/core/repo/pagination-params.ts";
-import type { ProductRepository } from "#src/domain/catalog/app/repo/product-repository.ts";
+import type {
+    ProductRepository,
+    ProductSearchFilters,
+} from "#src/domain/catalog/app/repo/product-repository.ts";
 import { Product } from "#src/domain/catalog/enterprise/entities/product.ts";
 
 export class InMemoryProductsRepository implements ProductRepository {
@@ -57,6 +60,49 @@ export class InMemoryProductsRepository implements ProductRepository {
     async searchProduct(query: string): Promise<Product[]> {
         const product = this.products.filter(product => product.name.toLowerCase().includes(query.toLowerCase()))
         return product
+    }
+
+    async searchProductsWithFilters(filters: ProductSearchFilters): Promise<Product[]> {
+        let filtered = [...this.products]
+
+        if (filters.query && filters.query.trim().length > 0) {
+            const term = filters.query.trim().toLowerCase()
+            filtered = filtered.filter((product) =>
+                product.name.toLowerCase().includes(term) ||
+                product.description.toLowerCase().includes(term) ||
+                product.category.toLowerCase().includes(term)
+            )
+        }
+
+        if (filters.category && filters.category.trim().length > 0) {
+            const category = filters.category.trim().toLowerCase()
+            filtered = filtered.filter((product) =>
+                product.category.toLowerCase().includes(category)
+            )
+        }
+
+        if (filters.minPrice !== undefined) {
+            filtered = filtered.filter((product) => product.price >= filters.minPrice!)
+        }
+
+        if (filters.maxPrice !== undefined) {
+            filtered = filtered.filter((product) => product.price <= filters.maxPrice!)
+        }
+
+        if (filters.inStockOnly) {
+            filtered = filtered.filter((product) => product.stock > 0)
+        }
+
+        if (filters.sortBy === "price_asc") {
+            filtered.sort((a, b) => a.price - b.price)
+        } else if (filters.sortBy === "price_desc") {
+            filtered.sort((a, b) => b.price - a.price)
+        } else {
+            filtered.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
+        }
+
+        const limit = Math.min(Math.max(filters.limit ?? 20, 1), 50)
+        return filtered.slice(0, limit)
     }
 
     async findManyProductsBySellerId(sellerId: string, { page }: PaginationParams): Promise<Product[] | null> {
