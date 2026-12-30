@@ -4,6 +4,7 @@ import { InsufficientStockError } from "#src/core/errors/insufficient-stock-erro
 import { PendingActionAlreadyResolvedError } from "#src/core/errors/pending-action-already-resolved-error.ts";
 import { PendingActionExpiredError } from "#src/core/errors/pending-action-expired-error.ts";
 import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
+import { UserNotAllowedError } from "#src/core/errors/user-not-allowed-error.ts";
 import { ChatMessage } from "../../enterprise/entities/chat-message.ts";
 import type { PendingAction } from "../../enterprise/entities/pending-action.ts";
 import type { ProductCatalogGateway } from "../gateways/product-catalog-gateway.ts";
@@ -24,7 +25,8 @@ export type ConfirmPendingActionUseCaseResponse = Either<
   | ForbiddenError
   | PendingActionExpiredError
   | PendingActionAlreadyResolvedError
-  | InsufficientStockError,
+  | InsufficientStockError
+  | UserNotAllowedError,
   {
     action: PendingAction;
     cart: CartSnapshot | null;

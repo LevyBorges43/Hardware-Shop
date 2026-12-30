@@ -3,6 +3,7 @@ import { InMemoryCartRepository } from "#test/repo/in-memory-cart-repository.ts"
 import { InMemoryProductGateway } from "#test/repo/in-memory-product-gateway.ts";
 import { AddProductToCartUseCase } from "./add-prodcut-to-cart.ts";
 import { InsufficientStockError } from "#src/core/errors/insufficient-stock-error.ts";
+import { UserNotAllowedError } from "#src/core/errors/user-not-allowed-error.ts";
 
 let inMemoryCartRepository: InMemoryCartRepository
 let inMemoryProductGateway: InMemoryProductGateway
@@ -158,5 +159,25 @@ describe('Add Product To Cart Use Case', () => {
     expect(result).toBeLeft()
     expect(result.value).toBeInstanceOf(InsufficientStockError)
     expect(inMemoryCartRepository.carts[0].getTotalQuantity).toBe(2)
+  })
+
+  it('should not be able to allow a seller to add their own product to the cart', async () => {
+    inMemoryProductGateway.products.push({
+      id: 'product-1',
+      sellerId: 'seller-1',
+      name: 'RTX 4070',
+      price: 1300,
+      stock: 10,
+    })
+
+    const result = await sut.execute({
+      userId: 'seller-1',
+      productId: 'product-1',
+      quantity: 1
+    })
+
+    expect(result).toBeLeft()
+    expect(result.value).toBeInstanceOf(UserNotAllowedError)
+    expect(inMemoryCartRepository.carts).toHaveLength(0)
   })
 })

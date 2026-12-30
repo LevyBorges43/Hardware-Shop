@@ -6,6 +6,7 @@ import type { ProductGateway } from "../gateways/product-gateway.ts";
 import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
 import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
 import { InsufficientStockError } from "#src/core/errors/insufficient-stock-error.ts";
+import { UserNotAllowedError } from "#src/core/errors/user-not-allowed-error.ts";
 import { left, right } from "#src/core/either.ts";
 
 interface AddProductToCartUseCaseRequest {
@@ -15,7 +16,7 @@ interface AddProductToCartUseCaseRequest {
 }
 
 type AddProductToCartUseCaseResponse = Either<
-    ResourceNotFoundError | InsufficientStockError,
+    ResourceNotFoundError | InsufficientStockError | UserNotAllowedError,
     { cart: Cart }
 >
 
@@ -49,6 +50,10 @@ export class AddProductToCartUseCase {
 
         if (!product) {
             return left(new ResourceNotFoundError())
+        }
+
+        if (product.sellerId === userId) {
+            return left(new UserNotAllowedError())
         }
 
         const existingItem = cart.items

@@ -1,6 +1,7 @@
 import type { Either } from "#src/core/either.ts";
 import type { InsufficientStockError } from "#src/core/errors/insufficient-stock-error.ts";
 import type { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
+import type { UserNotAllowedError } from "#src/core/errors/user-not-allowed-error.ts";
 
 export interface CartSnapshotItem {
   productId: string;
@@ -24,7 +25,7 @@ export interface ShoppingCartGateway {
     quantity: number;
   }): Promise<
     Either<
-      ResourceNotFoundError | InsufficientStockError,
+      ResourceNotFoundError | InsufficientStockError | UserNotAllowedError,
       { cart: CartSnapshot }
     >
   >;
