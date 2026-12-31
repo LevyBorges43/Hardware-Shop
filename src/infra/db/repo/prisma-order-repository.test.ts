@@ -3,6 +3,7 @@ import { PrismaOrderRepository } from "./prisma-order-repository.ts";
 import { makeOrder } from "#test/factories/make-order.ts";
 import { makeOrderItem } from "#test/factories/make-order-item.ts";
 import { db } from "../libs/prisma.ts";
+import { outboxRelay } from "../outbox/outbox-relay.ts";
 import { UniqueEntityId } from "#src/core/unique-entity-id.ts";
 
 describe("PrismaOrderRepository", () => {
@@ -44,6 +45,8 @@ describe("PrismaOrderRepository", () => {
       });
     });
 
+    const notifySpy = vi.spyOn(outboxRelay, "notify");
+
     await sut.create(order);
 
     expect(createSpy).toHaveBeenCalledWith({
@@ -68,6 +71,7 @@ describe("PrismaOrderRepository", () => {
     });
     expect(outboxSpy).toHaveBeenCalled();
     expect(order.domainEvents).toHaveLength(0);
+    expect(notifySpy).toHaveBeenCalledTimes(1);
   });
 
   it("should find an order by id", async () => {

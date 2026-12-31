@@ -4,11 +4,13 @@ import { Question } from "#src/domain/catalog/enterprise/entities/question.ts";
 import { db } from "../libs/prisma.ts";
 import { PrismaQuestionMapper } from "../mappers/prisma-question-mapper.ts";
 import { OutboxEventMapper } from "../outbox/outbox-event-mapper.ts";
+import { outboxRelay } from "../outbox/outbox-relay.ts";
 import type { PaginationParams } from "#src/core/repo/pagination-params.ts";
 
 export class PrismaQuestionRepository implements QuestionRepository {
     async save(question: Question): Promise<void> {
         const data = PrismaQuestionMapper.toPrisma(question);
+        const hasEvents = question.domainEvents.length > 0;
 
         await db.$transaction(async (tx) => {
             await tx.question.upsert({
@@ -28,6 +30,10 @@ export class PrismaQuestionRepository implements QuestionRepository {
         });
 
         DomainEvents.clearEventsForAggregate(question.id);
+
+        if (hasEvents) {
+            outboxRelay.notify();
+        }
     }
 
     async findById(id: string): Promise<Question | null> {

@@ -147,10 +147,11 @@ model Outbox {
   attempts    Int       @default(0)
   lastError   String?
   failedAt    DateTime?
+  lockedUntil DateTime?
   publishedAt DateTime?
   createdAt   DateTime  @default(now())
 
-  @@index([publishedAt, failedAt, createdAt])
+  @@index([publishedAt, failedAt, lockedUntil, createdAt])
 }
 
 enum OrderStatus {

@@ -78,6 +78,8 @@ describe("Outbox pattern on Question and Answer events dispatch", () => {
       });
     });
 
+    const notifySpy = vi.spyOn(outboxRelay, "notify");
+
     await prismaQuestionRepository.save(question);
 
     expect(questionUpsertSpy).toHaveBeenCalled();
@@ -88,6 +90,7 @@ describe("Outbox pattern on Question and Answer events dispatch", () => {
       }),
     });
     expect(question.domainEvents).toHaveLength(0);
+    expect(notifySpy).toHaveBeenCalledTimes(1);
     expect(inMemoryNotificationsRepository.items).toHaveLength(0);
   });
 
@@ -126,6 +129,8 @@ describe("Outbox pattern on Question and Answer events dispatch", () => {
       });
     });
 
+    const notifySpy = vi.spyOn(outboxRelay, "notify");
+
     await prismaAnswerRepository.save(answer);
 
     expect(answerUpsertSpy).toHaveBeenCalled();
@@ -136,6 +141,7 @@ describe("Outbox pattern on Question and Answer events dispatch", () => {
       }),
     });
     expect(answer.domainEvents).toHaveLength(0);
+    expect(notifySpy).toHaveBeenCalledTimes(1);
     expect(inMemoryNotificationsRepository.items).toHaveLength(0);
   });
 
@@ -161,22 +167,21 @@ describe("Outbox pattern on Question and Answer events dispatch", () => {
       createdAt: new Date(),
     };
 
-    const queryRawSpy = vi.fn().mockResolvedValue([rawOutboxQuestion]);
-    const outboxUpdateSpy = vi.fn().mockResolvedValue({
-      ...rawOutboxQuestion,
-      publishedAt: new Date(),
-    });
-
-    vi.spyOn(db, "$transaction").mockImplementation(async (callback: any) => {
-      return callback({
-        $queryRaw: queryRawSpy,
-        outbox: { update: outboxUpdateSpy },
-      });
-    });
+    const queryRawSpy = vi
+      .spyOn(db, "$queryRaw")
+      .mockResolvedValue([rawOutboxQuestion] as any);
+    const outboxUpdateSpy = vi
+      .spyOn(db.outbox, "update")
+      .mockResolvedValue({
+        ...rawOutboxQuestion,
+        publishedAt: new Date(),
+      } as any);
 
     const publishedCount = await outboxRelay.publishPendingEvents();
 
     expect(publishedCount).toBe(1);
+    expect(queryRawSpy).toHaveBeenCalledTimes(1);
+    expect(outboxUpdateSpy).toHaveBeenCalledTimes(1);
 
     await waitFor(() => {
       expect(inMemoryNotificationsRepository.items).toHaveLength(1);

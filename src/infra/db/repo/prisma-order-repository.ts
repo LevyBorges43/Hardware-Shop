@@ -4,10 +4,12 @@ import { Order } from "#src/domain/orders/enterprise/entities/order.ts";
 import { db } from "../libs/prisma.ts";
 import { PrismaOrderMapper } from "../mappers/prisma-order-mapper.ts";
 import { OutboxEventMapper } from "../outbox/outbox-event-mapper.ts";
+import { outboxRelay } from "../outbox/outbox-relay.ts";
 
 export class PrismaOrderRepository implements OrderRepository {
   async create(order: Order): Promise<void> {
     const data = PrismaOrderMapper.toPrisma(order);
+    const hasEvents = order.domainEvents.length > 0;
 
     await db.$transaction(async (tx) => {
       await tx.order.create({
@@ -35,10 +37,15 @@ export class PrismaOrderRepository implements OrderRepository {
     });
 
     DomainEvents.clearEventsForAggregate(order.id);
+
+    if (hasEvents) {
+      outboxRelay.notify();
+    }
   }
 
   async save(order: Order): Promise<void> {
     const data = PrismaOrderMapper.toPrisma(order);
+    const hasEvents = order.domainEvents.length > 0;
 
     await db.$transaction(async (tx) => {
       await tx.order.upsert({
@@ -72,6 +79,10 @@ export class PrismaOrderRepository implements OrderRepository {
     });
 
     DomainEvents.clearEventsForAggregate(order.id);
+
+    if (hasEvents) {
+      outboxRelay.notify();
+    }
   }
 
   async cancelIfPending(id: string): Promise<boolean> {

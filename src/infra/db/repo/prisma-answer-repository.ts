@@ -5,10 +5,12 @@ import { AnswerQuestion } from "#src/domain/catalog/enterprise/entities/answer-q
 import { db } from "../libs/prisma.ts";
 import { PrismaAnswerMapper } from "../mappers/prisma-answer-mapper.ts";
 import { OutboxEventMapper } from "../outbox/outbox-event-mapper.ts";
+import { outboxRelay } from "../outbox/outbox-relay.ts";
 
 export class PrismaAnswerRepository implements AnswerQuestionRepository {
     async save(answerQuestion: AnswerQuestion): Promise<void> {
         const data = PrismaAnswerMapper.toPrisma(answerQuestion)
+        const hasEvents = answerQuestion.domainEvents.length > 0
 
         await db.$transaction(async (tx) => {
             await tx.answer.upsert({
@@ -28,6 +30,10 @@ export class PrismaAnswerRepository implements AnswerQuestionRepository {
         })
 
         DomainEvents.clearEventsForAggregate(answerQuestion.id)
+
+        if (hasEvents) {
+            outboxRelay.notify()
+        }
     }
     
     async findById(id: string): Promise<AnswerQuestion | null> {

@@ -12,6 +12,7 @@ import { notificationRoutes } from "./routes/notification-routes.ts";
 import { orderRoutes } from "./routes/order-routes.ts";
 import { adminAiRoutes } from "./routes/admin-ai-routes.ts";
 import { chatRoutes } from "./routes/chat-routes.ts";
+import { healthRoutes } from "./routes/health-routes.ts";
 import { registerNotificationSubscribers } from "../events/index.ts";
 
 export const app = fastify({
@@ -67,6 +68,7 @@ app.register(fastifySwagger, {
       { name: "Attachments", description: "Upload de imagens e anexos de produtos (Cloudinary/Storage)" },
       { name: "Admin AI", description: "Configuração administrativa do assistente de IA (provedor, modelo e API key)" },
       { name: "AI Assistant", description: "Sessões de chat, consultas de hardware, montagem de PCs e confirmação de ações no carrinho" },
+      { name: "Health", description: "Verificação de disponibilidade da API sem consultas ao banco" },
     ],
   },
 });
@@ -92,6 +94,7 @@ app.register(notificationRoutes);
 app.register(orderRoutes);
 app.register(adminAiRoutes);
 app.register(chatRoutes);
+app.register(healthRoutes);
 
 
 
