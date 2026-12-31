@@ -25,6 +25,18 @@ export class InMemoryOrderRepository implements OrderRepository {
         DomainEvents.dispatchEventsForAggregate(order.id);
     }
 
+    async cancelIfPending(id: string): Promise<boolean> {
+        const order = this.items.find((o) => o.id.toString() === id);
+
+        if (!order || !order.isPending()) {
+            return false;
+        }
+
+        order.cancel();
+        DomainEvents.dispatchEventsForAggregate(order.id);
+        return true;
+    }
+
     async findById(id: string): Promise<Order | null> {
         const order = this.items.find((o) => o.id.toString() === id);
 

@@ -51,7 +51,7 @@ export class PrismaProductRepository implements ProductRepository {
 
     // Correção 4: incremento atômico no banco para rollback seguro de estoque sem sobrescrever compras concorrentes
     async incrementStock(productId: string, quantity: number): Promise<void> {
-      await db.product.update({
+      await db.product.updateMany({
         where: {
           id: productId,
         },

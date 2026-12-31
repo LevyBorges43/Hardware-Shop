@@ -74,6 +74,20 @@ export class PrismaOrderRepository implements OrderRepository {
     DomainEvents.clearEventsForAggregate(order.id);
   }
 
+  async cancelIfPending(id: string): Promise<boolean> {
+    const result = await db.order.updateMany({
+      where: {
+        id,
+        status: "PENDING",
+      },
+      data: {
+        status: "CANCELED",
+      },
+    });
+
+    return result.count > 0;
+  }
+
   async findById(id: string): Promise<Order | null> {
     const order = await db.order.findUnique({
       where: {

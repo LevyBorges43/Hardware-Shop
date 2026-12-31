@@ -2,6 +2,8 @@ import type { OrderRepository } from "../repo/order-repository.ts";
 import { type Either, left, right } from "#src/core/either.ts";
 import { Order } from "../../enterprise/entities/order.ts";
 import type { UserGateway } from "../gateways/user-gateway.ts";
+import type { ProductGateway } from "../gateways/product-gateway.ts";
+import { StockReservationService } from "../services/stock-reservation-service.ts";
 import { ResourceNotFoundError } from "#src/core/errors/resource-not-found-error.ts";
 import { ResourceDoesNotBelongError } from "#src/core/errors/resource-does-not-belong-error.ts";
 import { OrderNotPendingError } from "#src/core/errors/order-not-pending-error.ts";
@@ -21,13 +23,18 @@ type RejectOrderUseCaseResponse = Either<
 export class RejectOrderUseCase {
     private orderRepository: OrderRepository;
     private userGateway: UserGateway;
+    private stockReservation: StockReservationService;
 
     constructor(
         orderRepository: OrderRepository,
         userGateway: UserGateway,
+        productGateway: ProductGateway,
+        stockReservation?: StockReservationService,
     ) {
       this.orderRepository = orderRepository;
       this.userGateway = userGateway;
+      this.stockReservation =
+        stockReservation ?? new StockReservationService(productGateway);
     }
 
     async execute({
@@ -61,8 +68,20 @@ export class RejectOrderUseCase {
             return left(new OrderNotPendingError('Only pending orders can be canceled.'))
         }
 
+        const canceled = await this.orderRepository.cancelIfPending(order.id.toString())
+
+        if (!canceled) {
+            return left(new OrderNotPendingError('Only pending orders can be canceled.'))
+        }
+
         order.cancel()
-        await this.orderRepository.save(order)
+
+        await this.stockReservation.release(
+            order.items.map((item) => ({
+                productId: item.productId.toString(),
+                quantity: item.quantity,
+            })),
+        )
 
         return right({
             order
