@@ -50,6 +50,27 @@ export class Cart extends AggregateRoot<CartProps> {
         }
     }
 
+    public updateItemQuantity(productId: string, quantity: number, price?: number): boolean {
+        const item = this.items.getItems().find(item => item.productId.toString() === productId)
+
+        if (!item) {
+            return false
+        }
+
+        if (quantity <= 0) {
+            this.items.remove(item)
+            return true
+        }
+
+        item.updateQuantity(quantity)
+
+        if (price !== undefined) {
+            item.updatePrice(price)
+        }
+
+        return true
+    }
+
     clear() {
         this.items.update([])
     }
