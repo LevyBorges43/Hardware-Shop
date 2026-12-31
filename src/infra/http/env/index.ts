@@ -1,10 +1,15 @@
 import "dotenv/config";
+import { parseEnv } from "@neon/env";
 import { z } from "zod";
+import neonConfig from "../../../../neon.ts";
+
+const neonEnv = parseEnv(neonConfig, ["DATABASE_URL"]);
 
 const envSchema = z.object({
   NODE_ENV: z.enum(["dev", "test", "production"]).default("dev"),
   JWT_SECRET: z.string(),
   PORT: z.coerce.number(),
+  DATABASE_URL_UNPOOLED: z.string().optional(),
   DIRECT_URL: z.string().optional(),
   DB_POOL_MAX: z.coerce.number().int().positive().default(10),
   DB_POOL_IDLE_TIMEOUT_MS: z.coerce.number().int().positive().default(15000),
@@ -27,4 +32,7 @@ if (_env.success === false) {
   throw new Error("Invalid environment variables");
 }
 
-export const env = _env.data;
+export const env = {
+  ..._env.data,
+  DATABASE_URL: neonEnv.postgres.databaseUrl,
+};

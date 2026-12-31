@@ -12,6 +12,7 @@
   "scripts": {
     "dev": "node --watch src/infra/http/server.ts",
     "start": "node src/infra/http/server.ts",
+    "build": "prisma generate && tsc --noEmit",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest"
@@ -39,6 +40,8 @@
     "@fastify/multipart": "^10.0.0",
     "@fastify/swagger": "^9.8.1",
     "@fastify/swagger-ui": "^6.1.1",
+    "@neon/config": "^1.20.2",
+    "@neon/env": "^2.2.3",
     "@prisma/adapter-pg": "^7.8.0",
     "bcryptjs": "^3.0.3",
     "cloudinary": "^2.10.0",
